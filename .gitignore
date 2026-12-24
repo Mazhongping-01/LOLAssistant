@@ -1,0 +1,6 @@
+node_modules/
+project.private.config.json
+.DS_Store
+*.log
+cloudfunctions/*/node_modules/
+scripts/sync_pipeline/output/

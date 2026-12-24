@@ -1,0 +1,79 @@
+<view class="page-container">
+  <view class="hex-card auth-card">
+    <text class="auth-title">🛠️ 维护者审核与自净控制台</text>
+    <text class="auth-sub">{{authNote}}</text>
+  </view>
+
+  <block wx:if="{{isAdmin}}">
+    <!-- 1. 自动下架阈值热配置 -->
+    <view class="section-header">
+      <text class="section-title">自动移除阈值（踩 - 赞 > N）</text>
+    </view>
+    <view class="hex-card threshold-row">
+      <input
+        class="th-input"
+        type="number"
+        value="{{thresholdInput}}"
+        bindinput="onThresholdInput"
+      />
+      <view class="th-save-btn" bindtap="onSaveThreshold">保存生效</view>
+    </view>
+
+    <!-- 2. 因点踩过多自动锁定下架的条目 -->
+    <view class="section-header">
+      <text class="section-title">已锁定下架条目（{{removedList.length}}）</text>
+      <text class="section-sub">锁定后仅此处可手动恢复</text>
+    </view>
+    <view class="hex-card" wx:for="{{removedList}}" wx:key="rowKey">
+      <view class="rm-row">
+        <view>
+          <text class="rm-id">{{item.targetId}}</text>
+          <text class="rm-stats">v{{item.gamePatch}} · 类型：{{item.targetType}} · 👍 {{item.likes}} / 👎 {{item.dislikes}}</text>
+        </view>
+        <view
+          class="btn-outline rm-btn"
+          bindtap="onRestoreRemoved"
+          data-id="{{item.targetId}}"
+          data-patch="{{item.gamePatch}}"
+        >
+          恢复上架
+        </view>
+      </view>
+    </view>
+    <view class="hex-card empty-mini" wx:if="{{removedList.length === 0}}">
+      当前没有被点踩自动下架的套路或出装
+    </view>
+
+    <!-- 3. 玩家一键投喂 / 多源采集待审队列 -->
+    <view class="section-header">
+      <text class="section-title">投喂与采集草稿队列（{{submissions.length}}）</text>
+    </view>
+    <view class="hex-card" wx:for="{{submissions}}" wx:key="id">
+      <view class="sub-top">
+        <text class="sub-champ">{{item.championHint || '未指定英雄'}}</text>
+        <text class="sub-status status-{{item.status}}">{{item.status}}</text>
+      </view>
+      <text class="sub-time">{{item.createdAt}}</text>
+      <text class="sub-raw">{{item.rawText}}</text>
+      <text class="sub-url" wx:if="{{item.sourceUrl}}">来源：{{item.sourceUrl}}</text>
+
+      <view class="sub-actions" wx:if="{{item.status === 'pending_review'}}">
+        <view
+          class="act-reject"
+          bindtap="onReviewSub"
+          data-id="{{item.id}}"
+          data-decision="rejected"
+        >驳回</view>
+        <view
+          class="act-approve"
+          bindtap="onReviewSub"
+          data-id="{{item.id}}"
+          data-decision="approved"
+        >审核通过并上线</view>
+      </view>
+    </view>
+    <view class="hex-card empty-mini" wx:if="{{submissions.length === 0}}">
+      暂无待审核的玩家投喂草稿
+    </view>
+  </block>
+</view>

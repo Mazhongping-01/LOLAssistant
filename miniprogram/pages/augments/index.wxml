@@ -1,0 +1,322 @@
+<view class="page-container">
+  <!-- 顶部切换：选卡决策 vs 海克斯图鉴 -->
+  <view class="segmented">
+    <view
+      class="segmented-item {{activeTab === 'decision' ? 'active' : ''}}"
+      bindtap="onSwitchTab"
+      data-tab="decision"
+    >
+      ⚡ 3~4 选一决策
+    </view>
+    <view
+      class="segmented-item {{activeTab === 'codex' ? 'active' : ''}}"
+      bindtap="onSwitchTab"
+      data-tab="codex"
+    >
+      📖 全量海克斯图鉴
+    </view>
+  </view>
+
+  <!-- ==================== Tab 1：3~4 选一决策 ==================== -->
+  <block wx:if="{{activeTab === 'decision'}}">
+    <!-- 当前英雄栏 + 3/4 槽位切换 -->
+    <view class="hex-card champ-bar-card">
+      <view class="champ-pick-left" bindtap="onOpenChampPicker">
+        <view class="avatar-box mini-avatar" wx:if="{{selectedChampion}}">
+          <text class="avatar-fallback">{{selectedChampion.title[0]}}</text>
+          <image class="avatar-img" src="{{selectedChampion.avatarUrl}}" mode="aspectFill" />
+        </view>
+        <view class="mini-avatar-empty" wx:else>?</view>
+        <view>
+          <text class="pick-champ-title">{{selectedChampion ? selectedChampion.title : '点击选择当前英雄'}}</text>
+          <text class="pick-champ-sub">
+            {{selectedChampion ? '点击切换英雄 · 专属契合卡自动置顶' : '选定英雄可精准计算专属与联动评分'}}
+          </text>
+        </view>
+      </view>
+
+      <view class="slot-mode-toggle">
+        <text
+          class="sm-btn {{slotCount === 3 ? 'active' : ''}}"
+          bindtap="onSwitchSlotCount"
+          data-count="3"
+        >3选1</text>
+        <text
+          class="sm-btn {{slotCount === 4 ? 'active' : ''}}"
+          bindtap="onSwitchSlotCount"
+          data-count="4"
+        >4选1</text>
+      </view>
+    </view>
+
+    <!-- 本局已拿海克斯 + 敌方体系直改卡片（与实时对局伴侣双向同步并参与选卡评分） -->
+    <view class="hex-card live-ctx-card">
+      <view class="ctx-row-head">
+        <text class="ctx-lbl">本局已拿（{{ownedAugments.length}}/4）：</text>
+        <view class="ctx-actions">
+          <text class="ctx-link" wx:if="{{ownedAugments.length < 4}}" bindtap="onOpenAddOwnedPicker">+ 补录已拿</text>
+          <text class="ctx-link gold" wx:if="{{selectedChampion}}" bindtap="onGoLiveCompanion">查看变阵出装 →</text>
+        </view>
+      </view>
+
+      <view class="owned-chips" wx:if="{{ownedAugments.length > 0}}">
+        <view
+          class="owned-chip rarity-{{item.tier}}"
+          wx:for="{{ownedAugments}}"
+          wx:key="id"
+          bindtap="onRemoveOwnedAugment"
+          data-id="{{item.id}}"
+        >
+          <text>{{item.name}} ×</text>
+        </view>
+      </view>
+
+      <view class="ctx-enemy-row">
+        <text class="ctx-enemy-lbl">敌方阵容（动态加权克制卡）：</text>
+        <scroll-view class="ctx-enemy-scroll" scroll-x>
+          <view class="ctx-enemy-pills">
+            <text
+              class="ctx-epill {{item.active ? 'active' : ''}}"
+              wx:for="{{enemyCompViews}}"
+              wx:key="key"
+              bindtap="onToggleEnemyComp"
+              data-tag="{{item.key}}"
+            >{{item.label}}</text>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <!-- 混合拍照识别按钮 -->
+    <view class="camera-cta" bindtap="onPhotoRecognize">
+      <text class="camera-title">📷 拍照 / 传图识别屏幕 {{slotCount}} 张海克斯</text>
+      <text class="camera-sub">OCR 极速匹配为主 · 反光斜拍自动切换 Gemini 视觉识别</text>
+    </view>
+    <text class="engine-note" wx:if="{{recognizeEngineNote}}">{{recognizeEngineNote}}</text>
+
+    <!-- 候选槽位标题栏（支持一键清空本轮） -->
+    <view class="slots-toolbar" wx:if="{{hasFilledCandidate}}">
+      <text class="slots-tb-tip">第 2~4 槽自动跟随同轮品阶</text>
+      <text class="slots-tb-reset" bindtap="onResetCandidateSlots">清空候选槽</text>
+    </view>
+
+    <!-- 3 或 4 张候选海克斯槽位 -->
+    <view class="decision-slots slots-{{slotCount}}">
+      <view
+        class="dec-slot {{item ? 'dec-slot-filled rarity-' + item.tier : ''}}"
+        wx:for="{{slotAugments}}"
+        wx:key="index"
+        bindtap="onOpenSlotPicker"
+        data-index="{{index}}"
+      >
+        <block wx:if="{{item}}">
+          <text class="slot-idx">{{tierLabels[item.tier]}}</text>
+          <text class="slot-name">{{item.name}}</text>
+          <text class="slot-sp" wx:if="{{item.specialBonuses && item.specialBonuses.length}}">✨ 特殊加成</text>
+          <text class="slot-x" catchtap="onClearSlot" data-index="{{index}}">×</text>
+        </block>
+        <block wx:else>
+          <text class="slot-add">+</text>
+          <text class="slot-hint">卡片 {{index + 1}}</text>
+        </block>
+      </view>
+    </view>
+
+    <!-- 实时评估结果 -->
+    <block wx:if="{{evaluation}}">
+      <view class="advice-box {{evaluation.shouldReroll ? 'advice-reroll' : 'advice-pick'}}">
+        <text class="advice-title">{{evaluation.shouldReroll ? '🔄 刷新建议' : '🏆 推荐直接锁定'}}</text>
+        <text class="advice-text">{{evaluation.rerollAdvice}}</text>
+      </view>
+
+      <view
+        class="hex-card result-card {{item.isRecommended ? 'result-best' : ''}}"
+        wx:for="{{evaluation.options}}"
+        wx:key="augmentId"
+      >
+        <view class="res-top">
+          <view class="res-left">
+            <text class="res-badge" wx:if="{{item.isRecommended}}">首选</text>
+            <text class="tier-chip rarity-{{item.augment.tier}}">{{tierLabels[item.augment.tier]}}</text>
+            <text class="res-name">{{item.augment.name}}</text>
+          </view>
+          <view class="res-score-box">
+            <text class="res-grade">{{item.grade}}</text>
+            <text class="res-score">{{item.totalScore}}分</text>
+          </view>
+        </view>
+
+        <view class="res-reasons">
+          <text class="res-reason" wx:for="{{item.reasons}}" wx:for-item="r" wx:key="*this">· {{r}}</text>
+        </view>
+
+        <view class="res-footer">
+          <view class="pick-live-btn" bindtap="onPickIntoLiveSession" data-id="{{item.augment.id}}">
+            ✓ 我拿了这张（收入本局并清空候选槽）
+          </view>
+        </view>
+      </view>
+    </block>
+  </block>
+
+  <!-- ==================== Tab 2：全量海克斯图鉴 ==================== -->
+  <block wx:if="{{activeTab === 'codex'}}">
+    <view class="search-bar">
+      <text class="search-icon">⌕</text>
+      <input
+        class="search-input"
+        placeholder="搜海克斯名称 / 别名 / 效果关键词"
+        placeholder-class="search-placeholder"
+        value="{{codexQuery}}"
+        bindinput="onCodexInput"
+      />
+    </view>
+
+    <scroll-view class="filter-scroll" scroll-x>
+      <view
+        class="filter-pill {{codexTier === 'all' ? 'active' : ''}}"
+        bindtap="onSelectCodexTier"
+        data-tier="all"
+      >全部品阶</view>
+      <view
+        class="filter-pill {{codexTier === 'prismatic' ? 'active' : ''}}"
+        bindtap="onSelectCodexTier"
+        data-tier="prismatic"
+      >棱彩阶</view>
+      <view
+        class="filter-pill {{codexTier === 'gold' ? 'active' : ''}}"
+        bindtap="onSelectCodexTier"
+        data-tier="gold"
+      >黄金阶</view>
+      <view
+        class="filter-pill {{codexTier === 'silver' ? 'active' : ''}}"
+        bindtap="onSelectCodexTier"
+        data-tier="silver"
+      >白银阶</view>
+      <view
+        class="filter-pill {{onlySpecialBonus ? 'active' : ''}}"
+        bindtap="onToggleSpecialOnly"
+      >✨ 仅看特殊加成</view>
+    </scroll-view>
+
+    <view class="hex-card codex-card" wx:for="{{codexList}}" wx:key="id">
+      <view class="codex-head">
+        <view class="codex-title-wrap">
+          <text class="tier-chip rarity-{{item.tier}}">{{tierLabels[item.tier]}}</text>
+          <text class="codex-name">{{item.name}}</text>
+        </view>
+        <text class="codex-score">强度 {{item.baseScore}}</text>
+      </view>
+      <text class="codex-desc">{{item.description}}</text>
+      <view class="special-box" wx:if="{{item.specialBonuses && item.specialBonuses.length}}">
+        <text wx:for="{{item.specialBonuses}}" wx:for-item="sb" wx:key="modeTag">
+          ✨ {{sb.modeTag}}：{{sb.effect}}
+        </text>
+      </view>
+      <text class="codex-tips">💡 {{item.tips}}</text>
+    </view>
+  </block>
+
+  <!-- 英雄选择组件 -->
+  <champion-picker
+    visible="{{showChampPicker}}"
+    title="选择当前对局英雄"
+    bind:select="onSelectChampion"
+    bind:close="onCloseChampPicker"
+  />
+
+  <!-- 海克斯快选弹窗（同品阶自动跟随 + 契合置顶 + 已占用防呆） -->
+  <view class="picker-mask" wx:if="{{showAugPicker}}" catchtap="onCloseAugPicker">
+    <view class="picker-sheet safe-sheet-bottom" catchtap="noop">
+      <view class="picker-head">
+        <text class="picker-title">
+          {{pickingTarget === 'owned' ? '补录本局已拿海克斯' : '选择第 ' + (pickingSlotIndex + 1) + ' 张候选卡'}}
+        </text>
+        <text class="picker-close" bindtap="onCloseAugPicker">关闭</text>
+      </view>
+
+      <!-- 品阶秒切胶囊 -->
+      <view class="picker-tier-row">
+        <view
+          class="ptier-btn {{pickerTierFilter === 'all' ? 'active' : ''}}"
+          bindtap="onSelectPickerTier"
+          data-tier="all"
+        >全部品阶</view>
+        <view
+          class="ptier-btn {{pickerTierFilter === 'prismatic' ? 'active' : ''}}"
+          bindtap="onSelectPickerTier"
+          data-tier="prismatic"
+        >棱彩</view>
+        <view
+          class="ptier-btn {{pickerTierFilter === 'gold' ? 'active' : ''}}"
+          bindtap="onSelectPickerTier"
+          data-tier="gold"
+        >黄金</view>
+        <view
+          class="ptier-btn {{pickerTierFilter === 'silver' ? 'active' : ''}}"
+          bindtap="onSelectPickerTier"
+          data-tier="silver"
+        >白银</view>
+      </view>
+      <text class="auto-tier-tip" wx:if="{{pickerAutoTierTip}}">✨ {{pickerAutoTierTip}}</text>
+
+      <view class="search-bar" style="margin-bottom: 16rpx;">
+        <input
+          class="search-input"
+          placeholder="搜海克斯名 / 简称 / 首字母（如 珠光、zghs）"
+          placeholder-class="search-placeholder"
+          value="{{pickerQuery}}"
+          bindinput="onPickerQueryInput"
+        />
+      </view>
+      <scroll-view class="aug-list-scroll" scroll-y>
+        <view
+          class="aug-opt {{item.isHeroFit ? 'aug-opt-fit' : ''}} {{item.isOccupied ? 'aug-opt-disabled' : ''}}"
+          wx:for="{{pickerAugments}}"
+          wx:key="augmentId"
+          bindtap="onPickAugment"
+          data-id="{{item.augmentId}}"
+          data-occupied="{{item.isOccupied}}"
+        >
+          <view class="aug-opt-head">
+            <text class="tier-chip rarity-{{item.augment.tier}}">{{tierLabels[item.augment.tier]}}</text>
+            <text class="aug-opt-name">{{item.augment.name}}</text>
+            <text class="opt-fit-badge" wx:if="{{item.fitBadge && !item.isOccupied}}">{{item.fitBadge}}</text>
+            <text class="opt-occ-badge" wx:if="{{item.isOccupied}}">{{item.occupiedLabel}}</text>
+          </view>
+          <text class="aug-opt-sub">{{item.augment.shortDesc}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 自定义 3~4 卡对齐相机取景层 -->
+  <view class="cam-overlay" wx:if="{{showCameraOverlay}}">
+    <camera
+      class="cam-view"
+      device-position="back"
+      flash="off"
+      binderror="onCameraError"
+    />
+    <view class="cam-hud">
+      <view class="cam-top-bar">
+        <text class="cam-tip">将电脑屏幕中的 {{slotCount}} 张海克斯卡片对齐虚线框</text>
+        <text class="cam-close" bindtap="onCloseCameraOverlay">取消</text>
+      </view>
+
+      <view class="cam-frames cam-frames-{{slotCount}}">
+        <view class="cam-card-frame" wx:for="{{frameGuides}}" wx:key="*this">
+          <text class="cam-frame-lbl">卡片 {{item}}</text>
+        </view>
+      </view>
+
+      <view class="cam-bottom-bar">
+        <view class="cam-album-btn" bindtap="onPickFromAlbum">相册选截图</view>
+        <view class="cam-shutter-btn" bindtap="onCaptureCameraPhoto">拍照识别</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 隐藏的 1080px 压缩画布 -->
+  <canvas type="2d" id="ocrCompressCanvas" class="hidden-ocr-canvas" />
+</view>

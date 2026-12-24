@@ -1,0 +1,412 @@
+<view class="detail-page" wx:if="{{champion}}">
+  <!-- 顶部官方原画横幅 -->
+  <view class="splash-banner">
+    <image class="splash-bg" src="{{splashUrl}}" mode="aspectFill" />
+    <view class="splash-mask" />
+    <view class="hero-content">
+      <view class="avatar-box hero-avatar">
+        <text class="avatar-fallback">{{champion.title[0]}}</text>
+        <image class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
+      </view>
+      <view class="hero-meta">
+        <view class="hero-title-row">
+          <text class="hero-title">{{champion.title}}</text>
+          <text class="hero-name">{{champion.name}}</text>
+          <tier-tag tier="{{champion.tier}}" />
+        </view>
+        <text class="hero-sub">{{roleText}} · 胜率 {{champion.winRate}}% · 爽感 {{champion.funIndex}}/5★</text>
+        <view class="buff-line">
+          <text class="buff-pill">造成伤害 {{champion.aramBuff.damageDealt}}</text>
+          <text class="buff-pill">承受伤害 {{champion.aramBuff.damageTaken}}</text>
+        </view>
+      </view>
+      <view class="fav-btn {{favored ? 'fav-active' : ''}}" bindtap="onToggleFav">
+        {{favored ? '★' : '☆'}}
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-body">
+    <!-- 双模式切换器：全局推荐 vs 实时对局 -->
+    <view class="segmented">
+      <view
+        class="segmented-item {{viewMode === 'global' ? 'active' : ''}}"
+        bindtap="onSwitchMode"
+        data-mode="global"
+      >
+        🌐 全局推荐模式
+      </view>
+      <view
+        class="segmented-item {{viewMode === 'live' ? 'active' : ''}}"
+        bindtap="onSwitchMode"
+        data-mode="live"
+      >
+        ⚡ 实时对局模式
+      </view>
+    </view>
+
+    <!-- ==================== 模式 1：全局推荐模式 ==================== -->
+    <block wx:if="{{viewMode === 'global'}}">
+      <view class="hex-card one-liner-card">
+        <text class="liner-text">{{champion.oneLiner}}</text>
+      </view>
+
+      <!-- 推荐海克斯（分阶） -->
+      <view class="section-header">
+        <text class="section-title">海克斯推荐（分品阶）</text>
+        <text class="section-sub">点「+ 记入本局」秒进实时变阵</text>
+      </view>
+
+      <view class="hex-card" wx:if="{{prismaticRecs.length}}">
+        <text class="tier-group-title rarity-prismatic">棱彩阶 · 质变核心</text>
+        <view class="aug-rec-row" wx:for="{{prismaticRecs}}" wx:key="augmentId">
+          <view class="aug-rec-head">
+            <view class="aug-rec-left">
+              <text class="aug-rec-name">{{item.augment.name}}</text>
+              <text class="prio-badge prio-{{item.priority === 'S+' ? 'sp' : 's'}}">{{item.priority}}</text>
+            </view>
+            <text class="quick-live-pill" bindtap="onQuickAddRecToLive" data-id="{{item.augmentId}}">+ 记入本局</text>
+          </view>
+          <text class="aug-rec-reason">{{item.reason}}</text>
+        </view>
+      </view>
+
+      <view class="hex-card" wx:if="{{goldRecs.length}}">
+        <text class="tier-group-title rarity-gold">黄金阶 · 强力支撑</text>
+        <view class="aug-rec-row" wx:for="{{goldRecs}}" wx:key="augmentId">
+          <view class="aug-rec-head">
+            <view class="aug-rec-left">
+              <text class="aug-rec-name">{{item.augment.name}}</text>
+              <text class="prio-badge prio-{{item.priority === 'S+' ? 'sp' : 's'}}">{{item.priority}}</text>
+            </view>
+            <text class="quick-live-pill" bindtap="onQuickAddRecToLive" data-id="{{item.augmentId}}">+ 记入本局</text>
+          </view>
+          <text class="aug-rec-reason">{{item.reason}}</text>
+        </view>
+      </view>
+
+      <view class="hex-card" wx:if="{{silverRecs.length}}">
+        <text class="tier-group-title rarity-silver">白银阶 · 高性价比</text>
+        <view class="aug-rec-row" wx:for="{{silverRecs}}" wx:key="augmentId">
+          <view class="aug-rec-head">
+            <view class="aug-rec-left">
+              <text class="aug-rec-name">{{item.augment.name}}</text>
+              <text class="prio-badge prio-a">{{item.priority}}</text>
+            </view>
+            <text class="quick-live-pill" bindtap="onQuickAddRecToLive" data-id="{{item.augmentId}}">+ 记入本局</text>
+          </view>
+          <text class="aug-rec-reason">{{item.reason}}</text>
+        </view>
+      </view>
+
+      <!-- 主流/黑科技出装（带双方阵容与克制体系 + 溯源与赞踩） -->
+      <view class="section-header">
+        <text class="section-title">核心出装与阵营适配</text>
+        <text class="section-sub">点装备图标速览机制与价格</text>
+      </view>
+
+      <view class="hex-card" wx:for="{{resolvedBuilds}}" wx:key="id">
+        <view class="build-head">
+          <text class="build-name">{{item.name}}</text>
+          <text class="build-style">{{item.styleTag}}</text>
+        </view>
+        <text class="build-summary">{{item.summary}}</text>
+
+        <view class="items-row">
+          <view
+            class="item-chip"
+            wx:if="{{item.boots}}"
+            bindtap="onTapItem"
+            data-id="{{item.boots.id}}"
+          >
+            <image class="item-icon" src="{{item.boots.iconUrl}}" mode="aspectFill" />
+            <text class="item-label">{{item.boots.shortTag}}</text>
+          </view>
+          <view
+            class="item-chip"
+            wx:for="{{item.coreItems}}"
+            wx:for-item="it"
+            wx:key="id"
+            bindtap="onTapItem"
+            data-id="{{it.id}}"
+          >
+            <image class="item-icon" src="{{it.iconUrl}}" mode="aspectFill" />
+            <text class="item-label">{{it.shortTag}}</text>
+          </view>
+        </view>
+
+        <view class="comp-tags-block">
+          <view class="comp-line" wx:if="{{item.counterText}}">
+            <text class="comp-k green">🎯 克制敌方：</text>
+            <text class="comp-v">{{item.counterText}}</text>
+          </view>
+          <view class="comp-line" wx:if="{{item.avoidText}}">
+            <text class="comp-k red">⚠️ 慎打敌方：</text>
+            <text class="comp-v">{{item.avoidText}}</text>
+          </view>
+          <view class="comp-line" wx:if="{{item.allyText}}">
+            <text class="comp-k cyan">🤝 适配我方：</text>
+            <text class="comp-v">{{item.allyText}}</text>
+          </view>
+        </view>
+
+        <provenance-bar
+          targetId="{{item.id}}"
+          targetType="build"
+          provenance="{{item.provenance}}"
+          bind:removed="onBuildRemoved"
+        />
+      </view>
+
+      <!-- 本英雄专属黑科技流派联动 -->
+      <block wx:if="{{heroCombos.length > 0}}">
+        <view class="section-header">
+          <text class="section-title">本英雄专属黑科技流派</text>
+          <text class="section-sub">共 {{heroCombos.length}} 套邪修构筑</text>
+        </view>
+        <view class="hex-card hero-combo-card" wx:for="{{heroCombos}}" wx:key="id">
+          <view class="build-head">
+            <text class="build-name">{{item.name}}</text>
+            <text class="build-style">{{item.styleTag}}</text>
+          </view>
+          <text class="build-summary">{{item.subtitle}}</text>
+          <view class="hc-augs">
+            <text
+              class="hc-aug-chip rarity-{{aug.tier}}"
+              wx:for="{{item.coreAugments}}"
+              wx:for-item="aug"
+              wx:key="id"
+            >{{tierLabels[aug.tier]}} · {{aug.name}}</text>
+          </view>
+          <view class="hc-foot">
+            <text class="hc-counter" wx:if="{{item.counterText}}">🎯 克制：{{item.counterText}}</text>
+            <view class="hc-apply-btn" bindtap="onApplyComboToLive" data-id="{{item.id}}">⚡ 载入实时跟练</view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 后期金钱溢出：锻体属性优先级 -->
+      <view class="section-header">
+        <text class="section-title">后期锻体（Anvil）属性优先级</text>
+        <text class="section-sub">六神装溢出必看</text>
+      </view>
+      <view class="hex-card">
+        <view class="anvil-row" wx:for="{{champion.anvilPriorities}}" wx:key="statKey">
+          <text class="anvil-tier anvil-{{item.tier}}">{{item.tier}}</text>
+          <view class="anvil-info">
+            <text class="anvil-name">{{item.label}}</text>
+            <text class="anvil-reason">{{item.reason}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 实战贴士与避坑 -->
+      <view class="section-header">
+        <text class="section-title">实战贴士与避坑</text>
+      </view>
+      <view class="hex-card">
+        <view class="tip-item" wx:for="{{champion.tips}}" wx:key="*this">
+          <text class="tip-dot green">●</text>
+          <text class="tip-txt">{{item}}</text>
+        </view>
+        <view class="tip-item" wx:for="{{champion.pitfalls}}" wx:key="*this">
+          <text class="tip-dot red">▲</text>
+          <text class="tip-txt">{{item}}</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- ==================== 模式 2：实时对局伴侣模式 ==================== -->
+    <block wx:if="{{viewMode === 'live'}}">
+      <!-- 1. 已选海克斯 4 槽位 -->
+      <view class="hex-card">
+        <view class="live-card-head">
+          <text class="live-title">本局已选海克斯（点槽位录入）</text>
+          <view class="live-head-tools">
+            <text class="live-tool-btn" bindtap="onCopyLiveBuild">📋 复制配装</text>
+            <text class="live-tool-btn warn" bindtap="onResetLiveMatch">🔄 重置</text>
+          </view>
+        </view>
+        <view class="slots-grid">
+          <view
+            class="slot-box {{item ? 'slot-filled rarity-' + item.tier : ''}}"
+            wx:for="{{ownedAugmentSlots}}"
+            wx:key="index"
+            bindtap="onOpenSlotPicker"
+            data-index="{{index}}"
+          >
+            <block wx:if="{{item}}">
+              <text class="slot-tier-lbl">{{tierLabels[item.tier]}}</text>
+              <text class="slot-aug-name">{{item.name}}</text>
+              <text class="slot-clear" catchtap="onClearSlot" data-index="{{index}}">×</text>
+            </block>
+            <block wx:else>
+              <text class="slot-plus">+</text>
+              <text class="slot-empty-lbl">第 {{index + 1}} 个</text>
+            </block>
+          </view>
+        </view>
+
+        <!-- 2. 敌方阵容体系快选 -->
+        <text class="live-sub-title">敌方体系快选（触发针对变阵与锻体调整）：</text>
+        <view class="enemy-tags-wrap">
+          <view
+            class="enemy-pill {{item.active ? 'enemy-active' : ''}}"
+            wx:for="{{enemyCompViews}}"
+            wx:key="key"
+            bindtap="onToggleEnemyComp"
+            data-tag="{{item.key}}"
+          >
+            {{item.label}}
+          </view>
+        </view>
+      </view>
+
+      <!-- 实时重算结果：动态变阵出装 -->
+      <view class="section-header">
+        <text class="section-title">实时动态变阵出装</text>
+        <text class="section-sub">点装备图标速览机制</text>
+      </view>
+      <view class="hex-card" wx:if="{{liveResult}}">
+        <view class="items-row">
+          <view
+            class="item-chip"
+            wx:for="{{liveCoreItems}}"
+            wx:key="id"
+            bindtap="onTapItem"
+            data-id="{{item.id}}"
+          >
+            <image class="item-icon" src="{{item.iconUrl}}" mode="aspectFill" />
+            <text class="item-label">{{item.shortTag}}</text>
+          </view>
+        </view>
+        <view class="patch-note" wx:for="{{liveResult.morphedBuild.patchNotes}}" wx:key="*this">
+          ⚡ {{item}}
+        </view>
+        <view class="counter-note" wx:for="{{liveResult.morphedBuild.counterNotes}}" wx:key="*this">
+          🎯 {{item}}
+        </view>
+        <text class="build-summary" wx:if="{{liveResult.morphedBuild.patchNotes.length === 0 && liveResult.morphedBuild.counterNotes.length === 0}}">
+          点亮上方已拿海克斯或勾选敌方体系后，此处将自动给出变阵出装与针对装建议。
+        </text>
+      </view>
+
+      <!-- 实时重算结果：动态锻体优先级 -->
+      <view class="section-header">
+        <text class="section-title">实时锻体（Anvil）属性优先级</text>
+        <text class="section-sub">联动属性自动置顶</text>
+      </view>
+      <view class="hex-card" wx:if="{{liveResult}}">
+        <view
+          class="anvil-row {{item.isDynamicBoost ? 'anvil-boosted' : ''}}"
+          wx:for="{{liveResult.anvilPriorities}}"
+          wx:key="statKey"
+        >
+          <text class="anvil-tier anvil-{{item.tier}}">{{item.tier}}</text>
+          <view class="anvil-info">
+            <view class="anvil-head-row">
+              <text class="anvil-name">{{item.label}}</text>
+              <text class="boost-badge" wx:if="{{item.isDynamicBoost}}">⚡ 实时加成</text>
+            </view>
+            <text class="anvil-reason">{{item.reason}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 实时重算结果：下一轮最该追的海克斯 -->
+      <view class="section-header">
+        <text class="section-title">下一轮最值得追的海克斯</text>
+      </view>
+      <view class="hex-card" wx:if="{{liveResult}}">
+        <view class="next-aug-row" wx:for="{{liveResult.nextRecommendedAugments}}" wx:key="augmentId">
+          <view class="next-aug-top">
+            <view class="next-aug-left">
+              <text class="tier-mini rarity-{{item.augment.tier}}">{{tierLabels[item.augment.tier]}}</text>
+              <text class="aug-rec-name">{{item.augment.name}}</text>
+            </view>
+            <text class="next-score">{{item.score}} 分</text>
+          </view>
+          <view class="syn-tags" wx:if="{{item.synergyTags.length}}">
+            <text class="syn-tag" wx:for="{{item.synergyTags}}" wx:for-item="st" wx:key="*this">{{st}}</text>
+          </view>
+          <text class="aug-rec-reason">{{item.reason}}</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 底部悬浮双操作 -->
+    <view class="bottom-cta-row">
+      <view class="btn-outline cta-half" bindtap="onGoDecisionWithChampion">📷 3~4 选一决策</view>
+      <view class="btn-gold cta-half" bindtap="onGoGenerateReport">🏆 结束生成战报</view>
+    </view>
+  </view>
+
+  <!-- 海克斯选择弹窗（支持品阶过滤 + 契合置顶 + 已选防呆） -->
+  <view class="aug-modal-mask" wx:if="{{showAugPicker}}" catchtap="onCloseAugPicker">
+    <view class="aug-modal-sheet safe-sheet-bottom" catchtap="noop">
+      <view class="aug-modal-head">
+        <text class="aug-modal-title">选择第 {{pickingSlotIndex + 1}} 个海克斯</text>
+        <text class="aug-modal-close" bindtap="onCloseAugPicker">关闭</text>
+      </view>
+
+      <!-- 品阶秒切胶囊 -->
+      <view class="picker-tier-tabs">
+        <view
+          class="pt-pill {{augTierFilter === 'all' ? 'active' : ''}}"
+          bindtap="onSelectAugTierFilter"
+          data-tier="all"
+        >全部品阶</view>
+        <view
+          class="pt-pill {{augTierFilter === 'prismatic' ? 'active' : ''}}"
+          bindtap="onSelectAugTierFilter"
+          data-tier="prismatic"
+        >棱彩</view>
+        <view
+          class="pt-pill {{augTierFilter === 'gold' ? 'active' : ''}}"
+          bindtap="onSelectAugTierFilter"
+          data-tier="gold"
+        >黄金</view>
+        <view
+          class="pt-pill {{augTierFilter === 'silver' ? 'active' : ''}}"
+          bindtap="onSelectAugTierFilter"
+          data-tier="silver"
+        >白银</view>
+      </view>
+
+      <view class="search-bar" style="margin-bottom: 16rpx;">
+        <input
+          class="search-input"
+          placeholder="搜海克斯名称 / 简称 / 首字母（如 珠光、zghs）"
+          placeholder-class="search-placeholder"
+          value="{{augSearchQuery}}"
+          bindinput="onAugSearchInput"
+        />
+      </view>
+      <scroll-view class="aug-picker-scroll" scroll-y>
+        <view
+          class="aug-pick-item {{item.isHeroFit ? 'aug-pick-fit' : ''}} {{item.isOccupied ? 'aug-pick-disabled' : ''}}"
+          wx:for="{{augPickerList}}"
+          wx:key="augmentId"
+          bindtap="onPickAugmentForSlot"
+          data-id="{{item.augmentId}}"
+          data-occupied="{{item.isOccupied}}"
+        >
+          <view class="aug-pick-top">
+            <text class="tier-mini rarity-{{item.augment.tier}}">{{tierLabels[item.augment.tier]}}</text>
+            <text class="aug-pick-name">{{item.augment.name}}</text>
+            <text class="fit-tag" wx:if="{{item.fitBadge && !item.isOccupied}}">{{item.fitBadge}}</text>
+            <text class="occ-tag" wx:if="{{item.isOccupied}}">{{item.occupiedLabel}}</text>
+          </view>
+          <text class="aug-pick-desc">{{item.augment.shortDesc}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 装备机制速览浮层 -->
+  <item-detail-sheet
+    visible="{{showItemSheet}}"
+    item="{{previewItem}}"
+    bind:close="onCloseItemSheet"
+  />
+</view>

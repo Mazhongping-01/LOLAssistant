@@ -1,0 +1,176 @@
+<view class="page-container">
+  <view class="hex-card">
+    <view class="champ-row" bindtap="onOpenChampPicker">
+      <view class="avatar-box m-avatar" wx:if="{{champion}}">
+        <text class="avatar-fallback">{{champion.title[0]}}</text>
+        <image class="avatar-img" src="{{champion.avatarUrl}}" mode="aspectFill" />
+      </view>
+      <view>
+        <text class="c-title">{{champion ? champion.title : '点击选择英雄'}}</text>
+        <text class="c-sub">点击切换本局使用的英雄</text>
+      </view>
+    </view>
+
+    <!-- 胜负选择 -->
+    <view class="segmented" style="margin-top: 20rpx;">
+      <view
+        class="segmented-item {{result === 'win' ? 'active' : ''}}"
+        bindtap="onSetResult"
+        data-res="win"
+      >🏆 胜利</view>
+      <view
+        class="segmented-item {{result === 'loss' ? 'active' : ''}}"
+        bindtap="onSetResult"
+        data-res="loss"
+      >💔 惜败</view>
+    </view>
+
+    <!-- KDA -->
+    <view class="kda-row">
+      <view class="kda-col">
+        <text class="kda-lbl">击杀 (K)</text>
+        <input class="kda-input" type="number" value="{{kills}}" bindinput="onInputField" data-field="kills" />
+      </view>
+      <view class="kda-col">
+        <text class="kda-lbl">阵亡 (D)</text>
+        <input class="kda-input" type="number" value="{{deaths}}" bindinput="onInputField" data-field="deaths" />
+      </view>
+      <view class="kda-col">
+        <text class="kda-lbl">助攻 (A)</text>
+        <input class="kda-input" type="number" value="{{assists}}" bindinput="onInputField" data-field="assists" />
+      </view>
+    </view>
+
+    <!-- 本局海克斯 -->
+    <view class="sub-head">
+      <text class="sub-lbl">本局海克斯（{{selectedAugments.length}}/4）</text>
+      <text class="sub-add" bindtap="onOpenAugPicker">+ 添加海克斯</text>
+    </view>
+    <view class="aug-tags">
+      <view
+        class="aug-tag rarity-{{item.tier}}"
+        wx:for="{{selectedAugments}}"
+        wx:key="id"
+        bindtap="onRemoveAug"
+        data-id="{{item.id}}"
+      >
+        {{tierLabels[item.tier]}} · {{item.name}} ×
+      </view>
+    </view>
+
+    <!-- 本局核心出装（印入战报海报） -->
+    <view class="sub-head">
+      <text class="sub-lbl">本局核心出装（{{selectedItems.length}}/5）</text>
+      <text class="sub-add" bindtap="onOpenItemPicker">+ 添加装备</text>
+    </view>
+    <view class="item-edit-row">
+      <view
+        class="item-edit-chip"
+        wx:for="{{selectedItems}}"
+        wx:key="id"
+        bindtap="onRemoveItem"
+        data-id="{{item.id}}"
+      >
+        <image class="item-edit-icon" src="{{item.iconUrl}}" mode="aspectFill" />
+        <text class="item-edit-name">{{item.shortTag}} ×</text>
+      </view>
+    </view>
+
+    <!-- 一句骚话 -->
+    <input
+      class="note-input"
+      placeholder="写一句本局爽点或骚话（将印在战报海报上）"
+      placeholder-class="search-placeholder"
+      value="{{note}}"
+      bindinput="onInputField"
+      data-field="note"
+    />
+
+    <view class="btn-gold" bindtap="onSaveAndGenerate">
+      {{generatingPoster ? '正在绘制海报...' : (replayMatchId ? '重新绘制天胡战报海报' : '保存对局并生成天胡战报海报')}}
+    </view>
+  </view>
+
+  <!-- 战报预览 -->
+  <view class="hex-card poster-preview-card" wx:if="{{posterTempPath}}">
+    <text class="preview-title">✨ 天胡战报海报预览</text>
+    <image class="poster-img" src="{{posterTempPath}}" mode="widthFix" />
+    <view class="poster-actions">
+      <button open-type="share" class="btn-outline poster-share-btn">转发给开黑群</button>
+      <view class="btn-gold poster-save-btn" bindtap="onSavePosterToAlbum">保存到相册</view>
+    </view>
+  </view>
+
+  <!-- 隐藏的 Canvas 2D 画布 -->
+  <canvas type="2d" id="posterCanvas" class="hidden-canvas" />
+
+  <champion-picker
+    visible="{{showChampPicker}}"
+    title="选择本局英雄"
+    bind:select="onSelectChampion"
+    bind:close="onCloseChampPicker"
+  />
+
+  <!-- 海克斯选择弹窗 -->
+  <view class="picker-mask" wx:if="{{showAugPicker}}" catchtap="onCloseAugPicker">
+    <view class="picker-sheet safe-sheet-bottom" catchtap="noop">
+      <view class="picker-head">
+        <text class="picker-title">添加本局海克斯</text>
+        <text class="picker-close" bindtap="onCloseAugPicker">关闭</text>
+      </view>
+      <view class="search-bar" style="margin-bottom: 14rpx;">
+        <input
+          class="search-input"
+          placeholder="搜海克斯名称 / 首字母"
+          placeholder-class="search-placeholder"
+          value="{{augQuery}}"
+          bindinput="onAugSearchInput"
+        />
+      </view>
+      <scroll-view class="aug-scroll" scroll-y>
+        <view
+          class="aug-opt"
+          wx:for="{{augList}}"
+          wx:key="id"
+          bindtap="onPickAugment"
+          data-id="{{item.id}}"
+        >
+          <text class="tier-mini rarity-{{item.tier}}">{{tierLabels[item.tier]}}</text>
+          <text class="aug-opt-name">{{item.name}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 装备选择弹窗 -->
+  <view class="picker-mask" wx:if="{{showItemPicker}}" catchtap="onCloseItemPicker">
+    <view class="picker-sheet safe-sheet-bottom" catchtap="noop">
+      <view class="picker-head">
+        <text class="picker-title">添加本局核心装备</text>
+        <text class="picker-close" bindtap="onCloseItemPicker">关闭</text>
+      </view>
+      <view class="search-bar" style="margin-bottom: 14rpx;">
+        <input
+          class="search-input"
+          placeholder="搜装备名 / 简称（如 大面具、心之钢、鬼书）"
+          placeholder-class="search-placeholder"
+          value="{{itemQuery}}"
+          bindinput="onItemSearchInput"
+        />
+      </view>
+      <scroll-view class="aug-scroll" scroll-y>
+        <view
+          class="aug-opt"
+          wx:for="{{itemPickerList}}"
+          wx:key="id"
+          bindtap="onPickItem"
+          data-id="{{item.id}}"
+        >
+          <image class="item-pick-icon" src="{{item.iconUrl}}" mode="aspectFill" />
+          <text class="aug-opt-name">{{item.name}}</text>
+          <text class="item-pick-cost">{{item.cost}}G</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

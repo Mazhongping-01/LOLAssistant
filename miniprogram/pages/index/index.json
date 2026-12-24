@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "海斗英雄榜",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "tier-tag": "../../components/tier-tag/index",
+    "champion-picker": "../../components/champion-picker/index"
+  }
+}

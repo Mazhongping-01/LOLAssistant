@@ -1,0 +1,37 @@
+<view class="picker-mask" wx:if="{{visible}}" catchtap="onClose">
+  <view class="picker-sheet" catchtap="noop">
+    <view class="picker-header">
+      <text class="picker-title">{{title}}</text>
+      <text class="picker-close" bindtap="onClose">关闭</text>
+    </view>
+
+    <view class="picker-search">
+      <input
+        class="picker-input"
+        placeholder="搜中文 / 昵称 / 首字母（如 火男 / ys / ez）"
+        placeholder-class="picker-ph"
+        value="{{query}}"
+        bindinput="onInput"
+      />
+    </view>
+
+    <scroll-view class="picker-grid-scroll" scroll-y>
+      <view class="picker-grid">
+        <view
+          class="picker-item"
+          wx:for="{{list}}"
+          wx:key="id"
+          bindtap="onSelect"
+          data-id="{{item.id}}"
+        >
+          <view class="avatar-box picker-avatar">
+            <text class="avatar-fallback">{{item.title[0]}}</text>
+            <image class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill" lazy-load />
+          </view>
+          <text class="picker-name">{{item.title}}</text>
+          <text class="picker-sub">{{item.tier}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

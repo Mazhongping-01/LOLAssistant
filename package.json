@@ -1,0 +1,11 @@
+{
+  "name": "lol-hextech-aram-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LOL 海克斯大乱斗助手微信小程序（原生 TS + 微信云开发）",
+  "scripts": {
+    "test": "node scripts/run_tests.mjs",
+    "typecheck": "tsc --noEmit",
+    "gen-icons": "python3 scripts/generate_tabbar_icons.py"
+  }
+}

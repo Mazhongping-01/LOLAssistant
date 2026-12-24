@@ -1,0 +1,158 @@
+.auth-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #F5E6C4;
+}
+
+.auth-sub {
+  display: block;
+  font-size: 22rpx;
+  color: #3EF0E0;
+  margin-top: 6rpx;
+}
+
+.threshold-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.th-input {
+  flex: 1;
+  height: 76rpx;
+  background: #0F1D35;
+  border: 1rpx solid rgba(200, 170, 110, 0.35);
+  border-radius: 14rpx;
+  padding: 0 22rpx;
+  color: #F5CF76;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.th-save-btn {
+  padding: 0 32rpx;
+  height: 76rpx;
+  line-height: 76rpx;
+  border-radius: 14rpx;
+  background: linear-gradient(135deg, #E2C686, #C8AA6E);
+  color: #081220;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.rm-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.rm-id {
+  display: block;
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #F5E6C4;
+}
+
+.rm-stats {
+  display: block;
+  font-size: 22rpx;
+  color: #FF6B81;
+  margin-top: 4rpx;
+}
+
+.rm-btn {
+  font-size: 23rpx;
+  padding: 10rpx 20rpx;
+}
+
+.empty-mini {
+  text-align: center;
+  color: #6E7F96;
+  font-size: 24rpx;
+  padding: 36rpx 20rpx;
+}
+
+.sub-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sub-champ {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #F5E6C4;
+}
+
+.sub-status {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+}
+
+.status-pending_review {
+  color: #F5CF76;
+  background: rgba(245, 207, 118, 0.16);
+}
+
+.status-approved {
+  color: #36F1A4;
+  background: rgba(44, 230, 155, 0.16);
+}
+
+.status-rejected {
+  color: #FF6B81;
+  background: rgba(255, 92, 114, 0.16);
+}
+
+.sub-time {
+  display: block;
+  font-size: 20rpx;
+  color: #6E7F96;
+  margin: 6rpx 0 10rpx;
+}
+
+.sub-raw {
+  display: block;
+  font-size: 24rpx;
+  color: #CBD5E1;
+  margin-bottom: 10rpx;
+}
+
+.sub-url {
+  display: block;
+  font-size: 21rpx;
+  color: #3EF0E0;
+  margin-bottom: 12rpx;
+  word-break: break-all;
+}
+
+.sub-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 12rpx;
+}
+
+.act-reject {
+  flex: 1;
+  text-align: center;
+  padding: 14rpx 0;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  color: #FF6B81;
+  border: 1rpx solid rgba(255, 92, 114, 0.45);
+  background: rgba(255, 92, 114, 0.1);
+}
+
+.act-approve {
+  flex: 2;
+  text-align: center;
+  padding: 14rpx 0;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #081220;
+  background: linear-gradient(135deg, #E2C686, #C8AA6E);
+}

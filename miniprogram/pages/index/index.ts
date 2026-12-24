@@ -1,0 +1,342 @@
+import { getChampionAvatarUrl } from '../../config/env';
+import {
+  getActiveChampions,
+  getAllAugments,
+  getItemMap,
+  getMetaBundleSync,
+  preloadMetaData,
+} from '../../services/dataService';
+import { analyzeRollComparison, computeLiveCompanion } from '../../services/engine';
+import { safeEnumLabel } from '../../services/schemaMigration';
+import { searchChampions } from '../../services/search';
+import {
+  clearLiveSession,
+  getLiveSession,
+  getQuickAccessChampions,
+} from '../../services/userService';
+import { ROLE_LABELS } from '../../types/index';
+import type { Champion, RoleType } from '../../types/index';
+import { triggerTapHaptic } from '../../utils/haptics';
+
+interface ChampionItemView extends Champion {
+  avatarUrl: string;
+  roleText: string;
+  isCompareSelected: boolean;
+}
+
+interface QuickChampionView {
+  id: string;
+  title: string;
+  avatarUrl: string;
+  isFavorite: boolean;
+  isCompareSelected: boolean;
+}
+
+interface LiveBannerView {
+  championId: string;
+  title: string;
+  avatarUrl: string;
+  augmentIdsParam: string;
+  itemIdsParam: string;
+  summaryText: string;
+}
+
+const ROLE_FILTERS: Array<{ key: 'all' | RoleType; label: string }> = [
+  { key: 'all', label: '全部定位' },
+  { key: 'marksman', label: '射手' },
+  { key: 'mage', label: '法师' },
+  { key: 'tank', label: '坦克' },
+  { key: 'fighter', label: '战士' },
+  { key: 'assassin', label: '刺客' },
+  { key: 'support', label: '辅助' },
+];
+
+Page({
+  data: {
+    patchVersion: '',
+    updatedAt: '',
+    query: '',
+    activeRole: 'all' as 'all' | RoleType,
+    viewMode: 'tier' as 'tier' | 'grid',
+    roleFilters: ROLE_FILTERS,
+    champions: [] as ChampionItemView[],
+    quickChampions: [] as QuickChampionView[],
+    liveBanner: null as LiveBannerView | null,
+
+    // 摇骰子对比模式（选 2~4 个候选英雄 + 可选添加队友阵容体检）
+    compareMode: false,
+    compareIds: [] as string[],
+    compareList: [] as ChampionItemView[],
+    allyIds: [] as string[],
+    allyList: [] as ChampionItemView[],
+    showAllyPicker: false,
+    compareResult: {
+      bestPickId: '',
+      bestPickReason: '',
+      teamWarnings: [] as string[],
+    },
+    showCompareModal: false,
+  },
+
+  onLoad() {
+    this.refreshData();
+  },
+
+  onShow() {
+    this.refreshData();
+  },
+
+  async onPullDownRefresh() {
+    await preloadMetaData(true);
+    this.refreshData();
+    wx.stopPullDownRefresh();
+    wx.showToast({ title: '已同步最新版本数据', icon: 'none' });
+  },
+
+  refreshData() {
+    const bundle = getMetaBundleSync();
+    const all = getActiveChampions();
+    const champMap = new Map(all.map((c) => [c.id, c]));
+    const allAugs = getAllAugments();
+    const augMap = new Map(allAugs.map((a) => [a.id, a]));
+    const { query, activeRole, compareIds, allyIds } = this.data;
+
+    let filtered = searchChampions(all, query);
+    if (activeRole !== 'all') {
+      filtered = filtered.filter((c) => c.roles.includes(activeRole));
+    }
+
+    const tierOrder: Record<string, number> = { T0: 0, T1: 1, T2: 2, T3: 3 };
+    filtered.sort((a, b) => {
+      if (tierOrder[a.tier] !== tierOrder[b.tier]) {
+        return tierOrder[a.tier] - tierOrder[b.tier];
+      }
+      return b.winRate - a.winRate;
+    });
+
+    const toView = (c: Champion, selected: boolean): ChampionItemView => ({
+      ...c,
+      avatarUrl: getChampionAvatarUrl(c.ddragonKey),
+      roleText: c.roles.map((r) => safeEnumLabel(ROLE_LABELS, r)).join(' / '),
+      isCompareSelected: selected,
+    });
+
+    const champions: ChampionItemView[] = filtered.map((c) => toView(c, compareIds.includes(c.id)));
+
+    const quickChampions: QuickChampionView[] = getQuickAccessChampions()
+      .map((q) => {
+        const ch = champMap.get(q.championId);
+        if (!ch) return null;
+        return {
+          id: ch.id,
+          title: ch.title,
+          avatarUrl: getChampionAvatarUrl(ch.ddragonKey),
+          isFavorite: q.isFavorite,
+          isCompareSelected: compareIds.includes(ch.id),
+        };
+      })
+      .filter((x): x is QuickChampionView => Boolean(x));
+
+    const session = getLiveSession();
+    let liveBanner: LiveBannerView | null = null;
+    if (session && session.championId) {
+      const liveChamp = champMap.get(session.championId);
+      const activeAugIds = (session.ownedAugmentIds || []).filter(Boolean);
+      const augNames = activeAugIds.map((id) => augMap.get(id)?.name).filter(Boolean);
+      if (liveChamp && (activeAugIds.length > 0 || (session.enemyComps && session.enemyComps.length > 0))) {
+        const liveComp = computeLiveCompanion(
+          liveChamp,
+          activeAugIds,
+          session.enemyComps || [],
+          allAugs,
+          getItemMap()
+        );
+        liveBanner = {
+          championId: liveChamp.id,
+          title: liveChamp.title,
+          avatarUrl: getChampionAvatarUrl(liveChamp.ddragonKey),
+          augmentIdsParam: activeAugIds.join(','),
+          itemIdsParam: liveComp.morphedBuild.coreItemIds.join(','),
+          summaryText:
+            augNames.length > 0
+              ? `已选 ${augNames.length} 张：${augNames.join(' · ')}`
+              : `已针对 ${session.enemyComps.length} 类敌方体系实时变阵`,
+        };
+      }
+    }
+
+    const compareList: ChampionItemView[] = compareIds
+      .map((id) => champMap.get(id))
+      .filter((c): c is Champion => Boolean(c))
+      .map((c) => toView(c, true));
+
+    const allyList: ChampionItemView[] = allyIds
+      .map((id) => champMap.get(id))
+      .filter((c): c is Champion => Boolean(c))
+      .map((c) => toView(c, false));
+
+    const compareResult =
+      compareList.length >= 2
+        ? analyzeRollComparison(compareList, allyList)
+        : this.data.compareResult;
+
+    this.setData({
+      patchVersion: bundle.patchVersion,
+      updatedAt: bundle.updatedAt,
+      champions,
+      quickChampions,
+      liveBanner,
+      compareList,
+      allyList,
+      compareResult,
+    });
+  },
+
+  onResumeLiveMatch() {
+    if (!this.data.liveBanner) return;
+    triggerTapHaptic('light');
+    wx.navigateTo({
+      url: `/pages/champion-detail/index?id=${this.data.liveBanner.championId}&mode=live`,
+    });
+  },
+
+  onSettleLiveMatch() {
+    const banner = this.data.liveBanner;
+    if (!banner) return;
+    triggerTapHaptic('light');
+    wx.navigateTo({
+      url: `/pages/match-add/index?championId=${banner.championId}&augmentIds=${banner.augmentIdsParam}&itemIds=${banner.itemIdsParam}`,
+    });
+  },
+
+  onEndLiveMatch() {
+    triggerTapHaptic('medium');
+    clearLiveSession();
+    this.refreshData();
+    wx.showToast({ title: '已结束本局实时跟踪', icon: 'none' });
+  },
+
+  onSearchInput(e: WechatMiniprogram.InputEvent) {
+    this.setData({ query: e.detail.value }, () => this.refreshData());
+  },
+
+  onClearSearch() {
+    this.setData({ query: '' }, () => this.refreshData());
+  },
+
+  onSelectRole(e: WechatMiniprogram.TouchEvent<{ role: 'all' | RoleType }>) {
+    triggerTapHaptic('light');
+    this.setData({ activeRole: e.currentTarget.dataset.role }, () => this.refreshData());
+  },
+
+  onSwitchView(e: WechatMiniprogram.TouchEvent<{ mode: 'tier' | 'grid' }>) {
+    triggerTapHaptic('light');
+    this.setData({ viewMode: e.currentTarget.dataset.mode });
+  },
+
+  onToggleCompareMode() {
+    triggerTapHaptic('light');
+    const next = !this.data.compareMode;
+    this.setData(
+      {
+        compareMode: next,
+        compareIds: next ? this.data.compareIds : [],
+        allyIds: next ? this.data.allyIds : [],
+        showCompareModal: false,
+      },
+      () => this.refreshData()
+    );
+  },
+
+  onTapChampion(e: WechatMiniprogram.TouchEvent<{ id: string }>) {
+    const id = e.currentTarget.dataset.id;
+    triggerTapHaptic('light');
+    if (this.data.compareMode) {
+      const ids = [...this.data.compareIds];
+      const idx = ids.indexOf(id);
+      if (idx >= 0) {
+        ids.splice(idx, 1);
+      } else {
+        if (ids.length >= 4) {
+          wx.showToast({ title: '最多同时对比 4 个候选英雄', icon: 'none' });
+          return;
+        }
+        ids.push(id);
+      }
+      this.setData({ compareIds: ids }, () => this.refreshData());
+      return;
+    }
+
+    wx.navigateTo({
+      url: `/pages/champion-detail/index?id=${id}`,
+    });
+  },
+
+  onOpenCompareResult() {
+    if (this.data.compareList.length < 2) {
+      wx.showToast({ title: '请至少点选 2 个候选英雄', icon: 'none' });
+      return;
+    }
+    triggerTapHaptic('medium');
+    const result = analyzeRollComparison(this.data.compareList, this.data.allyList);
+    this.setData({
+      compareResult: result,
+      showCompareModal: true,
+    });
+  },
+
+  onCloseCompareModal() {
+    this.setData({ showCompareModal: false });
+  },
+
+  onOpenAllyPicker() {
+    if (this.data.allyIds.length >= 4) {
+      wx.showToast({ title: '最多添加 4 名队友', icon: 'none' });
+      return;
+    }
+    this.setData({ showAllyPicker: true });
+  },
+
+  onCloseAllyPicker() {
+    this.setData({ showAllyPicker: false });
+  },
+
+  onSelectAlly(e: WechatMiniprogram.CustomEvent<{ championId: string }>) {
+    const id = e.detail.championId;
+    const next = [...this.data.allyIds];
+    if (!next.includes(id) && next.length < 4) {
+      next.push(id);
+    }
+    triggerTapHaptic('light');
+    this.setData({ allyIds: next, showAllyPicker: false }, () => this.refreshData());
+  },
+
+  onRemoveAlly(e: WechatMiniprogram.TouchEvent<{ id: string }>) {
+    const id = e.currentTarget.dataset.id;
+    const next = this.data.allyIds.filter((x) => x !== id);
+    this.setData({ allyIds: next }, () => this.refreshData());
+  },
+
+  onJumpDetailFromCompare(e: WechatMiniprogram.TouchEvent<{ id: string }>) {
+    const id = e.currentTarget.dataset.id;
+    triggerTapHaptic('medium');
+    this.setData({ showCompareModal: false, compareMode: false, compareIds: [], allyIds: [] });
+    wx.navigateTo({
+      url: `/pages/champion-detail/index?id=${id}&mode=live`,
+    });
+  },
+
+  onGoAugmentDecision() {
+    triggerTapHaptic('light');
+    wx.switchTab({ url: '/pages/augments/index' });
+  },
+
+  noop() {},
+
+  onShareAppMessage() {
+    return {
+      title: `LOL 海克斯大乱斗英雄强度榜（v${this.data.patchVersion}）`,
+      path: '/pages/index/index',
+    };
+  },
+});

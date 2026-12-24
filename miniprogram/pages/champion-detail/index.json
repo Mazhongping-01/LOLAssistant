@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "英雄海斗攻略",
+  "usingComponents": {
+    "tier-tag": "../../components/tier-tag/index",
+    "provenance-bar": "../../components/provenance-bar/index",
+    "item-detail-sheet": "../../components/item-detail-sheet/index"
+  }
+}

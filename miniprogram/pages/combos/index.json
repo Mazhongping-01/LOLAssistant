@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "黑科技整活流派",
+  "usingComponents": {
+    "provenance-bar": "../../components/provenance-bar/index",
+    "item-detail-sheet": "../../components/item-detail-sheet/index"
+  }
+}

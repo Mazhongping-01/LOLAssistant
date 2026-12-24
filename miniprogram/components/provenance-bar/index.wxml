@@ -1,0 +1,33 @@
+<view class="prov-wrap" wx:if="{{provenance}}">
+  <view class="prov-top">
+    <view class="prov-meta">
+      <text class="fresh-badge fresh-{{freshnessClass}}">{{freshnessLabel}}</text>
+      <text class="time-text">{{provenance.generatedAt}}</text>
+    </view>
+    <view class="vote-group" wx:if="{{showVote && vote}}">
+      <view
+        class="vote-btn {{vote.myVote === 1 ? 'vote-up-active' : ''}}"
+        catchtap="onVote"
+        data-val="1"
+      >
+        <text>👍 {{vote.likes}}</text>
+      </view>
+      <view
+        class="vote-btn {{vote.myVote === -1 ? 'vote-down-active' : ''}}"
+        catchtap="onVote"
+        data-val="-1"
+      >
+        <text>👎 {{vote.dislikes}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="source-row" wx:if="{{sourceText}}">
+    <text class="source-label">来源：</text>
+    <text class="source-val">{{sourceText}}</text>
+  </view>
+
+  <view class="impact-banner" wx:if="{{provenance.patchImpactNote}}">
+    <text>⚠️ {{provenance.patchImpactNote}}</text>
+  </view>
+</view>

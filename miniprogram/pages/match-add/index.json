@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "记录对局 & 天胡战报",
+  "usingComponents": {
+    "champion-picker": "../../components/champion-picker/index"
+  }
+}

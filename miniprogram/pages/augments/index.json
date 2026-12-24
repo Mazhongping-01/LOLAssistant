@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "海克斯与选卡决策",
+  "usingComponents": {
+    "champion-picker": "../../components/champion-picker/index"
+  }
+}

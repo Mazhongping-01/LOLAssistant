@@ -1,0 +1,205 @@
+<view class="page-container">
+  <!-- 顶部标题 + 用户一键投喂 -->
+  <view class="combo-header">
+    <view>
+      <text class="combo-h1">黑科技整活流派库</text>
+      <text class="combo-sub">搜海克斯/英雄反查套路 · 踩减赞超 50 自动移除</text>
+    </view>
+    <view class="feed-btn" bindtap="onOpenSubmitModal">✨ 投喂套路</view>
+  </view>
+
+  <!-- 多维搜索 + 匹配当前对局雷达开关 -->
+  <view class="combo-search-row">
+    <view class="search-bar combo-search-bar">
+      <text class="search-icon">⌕</text>
+      <input
+        class="search-input"
+        placeholder="搜海克斯 / 英雄 / 套路名（如 尤里卡、火男）"
+        placeholder-class="search-placeholder"
+        value="{{comboQuery}}"
+        bindinput="onComboQueryInput"
+      />
+      <text class="search-clear" wx:if="{{comboQuery}}" bindtap="onClearComboQuery">清空</text>
+    </view>
+
+    <view
+      class="live-match-toggle {{onlyMatchLive ? 'active' : ''}}"
+      bindtap="onToggleMatchLive"
+    >
+      ⚡ {{liveHeroTitle ? '匹配' + liveHeroTitle : '匹配本局'}}
+    </view>
+  </view>
+
+  <!-- 按敌方体系反向筛选 -->
+  <scroll-view class="filter-scroll" scroll-x>
+    <view
+      class="filter-pill {{activeEnemyFilter === item.key ? 'active' : ''}}"
+      wx:for="{{enemyFilters}}"
+      wx:key="key"
+      bindtap="onSelectEnemyFilter"
+      data-key="{{item.key}}"
+    >
+      {{item.label}}
+    </view>
+  </scroll-view>
+
+  <!-- 流派卡片列表 -->
+  <view class="hex-card combo-card {{item.isFullCoreReady ? 'combo-ready-glow' : ''}}" wx:for="{{combos}}" wx:key="id">
+    <!-- 本局成型进度条（当匹配当前英雄或已拿海克斯时显示） -->
+    <view class="live-prog-bar {{item.isFullCoreReady ? 'ready' : ''}}" wx:if="{{item.liveProgressText}}">
+      <text>{{item.liveProgressText}}</text>
+    </view>
+
+    <view class="card-top">
+      <view>
+        <text class="combo-title">{{item.name}}</text>
+        <text class="combo-desc">{{item.subtitle}}</text>
+      </view>
+      <text class="style-badge">{{item.styleTag}}</text>
+    </view>
+
+    <!-- 核心海克斯组合 -->
+    <view class="aug-chip-row">
+      <text
+        class="aug-chip rarity-{{aug.tier}}"
+        wx:for="{{item.coreAugments}}"
+        wx:for-item="aug"
+        wx:key="id"
+      >
+        {{tierLabels[aug.tier]}} · {{aug.name}}
+      </text>
+    </view>
+
+    <!-- 适配英雄（可点击跳转） -->
+    <view class="champ-strip">
+      <text class="strip-label">适配英雄：</text>
+      <view
+        class="mini-champ"
+        wx:for="{{item.resolvedChampions}}"
+        wx:for-item="ch"
+        wx:key="id"
+        bindtap="onTapChampion"
+        data-id="{{ch.id}}"
+      >
+        <image class="mini-champ-img" src="{{ch.avatarUrl}}" mode="aspectFill" />
+        <text class="mini-champ-name">{{ch.title}}</text>
+      </view>
+    </view>
+
+    <!-- 核心装备（可点击弹出机制速览） -->
+    <view class="items-strip">
+      <view
+        class="it-box"
+        wx:for="{{item.resolvedItems}}"
+        wx:for-item="it"
+        wx:key="id"
+        bindtap="onTapItem"
+        data-id="{{it.id}}"
+      >
+        <image class="it-img" src="{{it.iconUrl}}" mode="aspectFill" />
+        <text class="it-name">{{it.shortTag}}</text>
+      </view>
+    </view>
+
+    <!-- 双方阵容适配与克制敌方体系 -->
+    <view class="matchup-box">
+      <view class="mu-line" wx:if="{{item.counterText}}">
+        <text class="mu-k green">🎯 克制敌方：</text>
+        <text class="mu-v">{{item.counterText}}</text>
+      </view>
+      <view class="mu-line" wx:if="{{item.avoidText}}">
+        <text class="mu-k red">⚠️ 慎打敌方：</text>
+        <text class="mu-v">{{item.avoidText}}</text>
+      </view>
+      <view class="mu-line" wx:if="{{item.allyText}}">
+        <text class="mu-k cyan">🤝 适配我方：</text>
+        <text class="mu-v">{{item.allyText}}</text>
+      </view>
+    </view>
+
+    <!-- 后期锻体推荐 -->
+    <view class="anvil-strip" wx:if="{{item.anvilPriorities.length}}">
+      <text class="anvil-strip-k">🔨 后期锻体：</text>
+      <text
+        class="anvil-chip"
+        wx:for="{{item.anvilPriorities}}"
+        wx:for-item="av"
+        wx:key="statKey"
+      >{{av.tier}} {{av.label}}</text>
+    </view>
+
+    <!-- 玩法要点 -->
+    <view class="gameplay-list">
+      <text class="gp-line" wx:for="{{item.gameplay}}" wx:for-item="gp" wx:key="*this">· {{gp}}</text>
+    </view>
+
+    <!-- 一键载入实时对局跟练 -->
+    <view
+      class="combo-apply-row"
+      wx:if="{{item.primaryChampionId}}"
+      bindtap="onLoadComboIntoLive"
+      data-id="{{item.id}}"
+      data-champ="{{item.primaryChampionId}}"
+    >
+      ⚡ 载入实时对局跟练（同步针对体系与动态变阵）
+    </view>
+
+    <!-- 全链路溯源 + 赞踩组件 -->
+    <provenance-bar
+      targetId="{{item.id}}"
+      targetType="combo"
+      provenance="{{item.provenance}}"
+      bind:removed="onComboRemoved"
+    />
+  </view>
+
+  <view class="empty-state" wx:if="{{combos.length === 0}}">
+    <text class="empty-icon">✨</text>
+    <text class="empty-title">未找到匹配的整活套路</text>
+    <text class="empty-desc">试试清空搜索词，或点击右上角「投喂套路」分享你的独家构筑</text>
+  </view>
+
+  <!-- 玩家一键投喂弹窗 -->
+  <view class="modal-mask" wx:if="{{showSubmitModal}}" catchtap="onCloseSubmitModal">
+    <view class="modal-sheet safe-sheet-bottom" catchtap="noop">
+      <view class="modal-head">
+        <text class="modal-title">✨ 一键投喂黑科技套路</text>
+        <text class="modal-close" bindtap="onCloseSubmitModal">关闭</text>
+      </view>
+      <text class="modal-tip">粘贴抖音 / B站 / 小红书视频文案、链接或自己实战思路，后台 DeepSeek 自动提取成标准流派卡片并署名发布。</text>
+
+      <input
+        class="form-input"
+        placeholder="关联英雄（选填，如 火男 / 派克）"
+        placeholder-class="search-placeholder"
+        value="{{submitChampionHint}}"
+        bindinput="onInputChampionHint"
+      />
+      <input
+        class="form-input"
+        placeholder="参考视频/帖子链接（选填，便于标注来源）"
+        placeholder-class="search-placeholder"
+        value="{{submitSourceUrl}}"
+        bindinput="onInputSourceUrl"
+      />
+      <textarea
+        class="form-textarea"
+        placeholder="输入核心海克斯组合、出装思路、适合打什么阵容..."
+        placeholder-class="search-placeholder"
+        value="{{submitRawText}}"
+        bindinput="onInputRawText"
+      />
+
+      <view class="btn-gold" bindtap="onConfirmSubmit">
+        {{submitting ? '提交解析中...' : '提交至 AI 审核队列'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 装备机制速览浮层 -->
+  <item-detail-sheet
+    visible="{{showItemSheet}}"
+    item="{{previewItem}}"
+    bind:close="onCloseItemSheet"
+  />
+</view>

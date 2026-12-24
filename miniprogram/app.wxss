@@ -1,0 +1,295 @@
+/* ============================================================
+ * 海克斯大乱斗助手 - Hextech Arcane Design System
+ * 深邃海克斯蓝黑底 + 铭文流金 + 奥术青蓝 + 品阶荧光体系
+ * ============================================================ */
+
+page {
+  background-color: #070E1A;
+  color: #F0E6D2;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+  box-sizing: border-box;
+  --bg-base: #070E1A;
+  --bg-surface: #0E1B31;
+  --bg-surface-2: #142542;
+  --border-subtle: rgba(200, 170, 110, 0.18);
+  --border-strong: rgba(200, 170, 110, 0.48);
+  --gold: #C8AA6E;
+  --gold-bright: #F0D9A0;
+  --arcane: #0AC8B9;
+  --text-primary: #F0E6D2;
+  --text-secondary: #A0AEC0;
+  --text-muted: #6E7F96;
+  --silver: #C8D6E5;
+  --prismatic: #E07BFF;
+  --win: #2CE69B;
+  --loss: #FF5C72;
+}
+
+view, text, scroll-view, input, textarea, button {
+  box-sizing: border-box;
+}
+
+/* 通用容器 */
+.page-container {
+  min-height: 100vh;
+  padding: 24rpx 24rpx 48rpx;
+  background: radial-gradient(circle at 80% 0%, rgba(10, 200, 185, 0.08), transparent 45%),
+              radial-gradient(circle at 15% 15%, rgba(200, 170, 110, 0.07), transparent 40%),
+              #070E1A;
+}
+
+/* 海克斯卡片 */
+.hex-card {
+  background: linear-gradient(160deg, #11203B 0%, #0C1629 100%);
+  border: 1rpx solid rgba(200, 170, 110, 0.2);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.35);
+}
+
+.hex-card-hover {
+  opacity: 0.88;
+  transform: scale(0.99);
+}
+
+/* 分区块标题 */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 28rpx 0 16rpx;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #F0E6D2;
+  letter-spacing: 1rpx;
+}
+
+.section-title::before {
+  content: "";
+  width: 6rpx;
+  height: 28rpx;
+  border-radius: 4rpx;
+  background: linear-gradient(180deg, #0AC8B9 0%, #C8AA6E 100%);
+  margin-right: 14rpx;
+}
+
+.section-sub {
+  font-size: 22rpx;
+  color: #7E8DA3;
+}
+
+/* 搜素框 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #0F1D35;
+  border: 1rpx solid rgba(200, 170, 110, 0.28);
+  border-radius: 16rpx;
+  padding: 0 22rpx;
+  height: 78rpx;
+}
+
+.search-icon {
+  font-size: 28rpx;
+  color: #C8AA6E;
+  margin-right: 14rpx;
+}
+
+.search-input {
+  flex: 1;
+  color: #F0E6D2;
+  font-size: 26rpx;
+  height: 78rpx;
+}
+
+.search-placeholder {
+  color: #63758D;
+}
+
+.search-clear {
+  font-size: 24rpx;
+  color: #8CA0BA;
+  padding: 8rpx 12rpx;
+}
+
+/* 分段切换器 */
+.segmented {
+  display: flex;
+  background: #0B1527;
+  border: 1rpx solid rgba(200, 170, 110, 0.22);
+  border-radius: 16rpx;
+  padding: 6rpx;
+  margin-bottom: 20rpx;
+}
+
+.segmented-item {
+  flex: 1;
+  text-align: center;
+  height: 64rpx;
+  line-height: 64rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #7E8DA3;
+  border-radius: 12rpx;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), opacity 140ms ease-out;
+}
+
+.segmented-item:active {
+  transform: scale(0.97);
+}
+
+.segmented-item.active {
+  background: linear-gradient(135deg, rgba(200, 170, 110, 0.28), rgba(10, 200, 185, 0.16));
+  color: #F5E6C4;
+  border: 1rpx solid rgba(200, 170, 110, 0.5);
+}
+
+/* 横向筛选胶囊 */
+.filter-scroll {
+  white-space: nowrap;
+  margin: 16rpx 0;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10rpx 24rpx;
+  margin-right: 14rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  color: #93A6C0;
+  background: #0F1D35;
+  border: 1rpx solid rgba(147, 166, 192, 0.2);
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), opacity 140ms ease-out;
+}
+
+.filter-pill:active {
+  transform: scale(0.96);
+}
+
+.filter-pill.active {
+  color: #081220;
+  font-weight: 700;
+  background: linear-gradient(135deg, #E2C686 0%, #C8AA6E 100%);
+  border-color: #F0D9A0;
+}
+
+/* 品阶色彩样式 */
+.rarity-silver {
+  color: #D6E4F0;
+  border-color: rgba(200, 214, 229, 0.45);
+  background: rgba(200, 214, 229, 0.12);
+}
+
+.rarity-gold {
+  color: #F5CF76;
+  border-color: rgba(245, 207, 118, 0.55);
+  background: rgba(245, 207, 118, 0.14);
+}
+
+.rarity-prismatic {
+  color: #F0A6FF;
+  border-color: rgba(224, 123, 255, 0.65);
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(10, 200, 185, 0.22));
+}
+
+/* 按钮 */
+.btn-gold {
+  background: linear-gradient(135deg, #DFC27E 0%, #B8924C 100%);
+  color: #091220;
+  font-weight: 700;
+  font-size: 28rpx;
+  border-radius: 16rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  text-align: center;
+  border: none;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), opacity 140ms ease-out;
+}
+
+.btn-gold:active {
+  transform: scale(0.97);
+  opacity: 0.92;
+}
+
+.btn-outline {
+  background: rgba(10, 200, 185, 0.1);
+  color: #0AC8B9;
+  font-weight: 600;
+  font-size: 26rpx;
+  border-radius: 14rpx;
+  border: 1rpx solid rgba(10, 200, 185, 0.45);
+  padding: 12rpx 24rpx;
+  text-align: center;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), opacity 140ms ease-out;
+}
+
+.btn-outline:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+
+/* 通用底部抽屉安全区内边距 */
+.safe-sheet-bottom {
+  padding-bottom: calc(32rpx + env(safe-area-inset-bottom)) !important;
+}
+
+/* 空状态 */
+.empty-state {
+  padding: 80rpx 32rpx;
+  text-align: center;
+  color: #6E7F96;
+}
+
+.empty-icon {
+  font-size: 64rpx;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.empty-title {
+  font-size: 28rpx;
+  color: #A0AEC0;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.empty-desc {
+  font-size: 24rpx;
+  color: #6E7F96;
+}
+
+/* 头像兜底底色 */
+.avatar-box {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1B3054 0%, #0E1B31 100%);
+  border: 2rpx solid rgba(200, 170, 110, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-fallback {
+  position: absolute;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #C8AA6E;
+}
+
+.avatar-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+}

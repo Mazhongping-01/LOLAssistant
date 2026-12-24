@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOL 海克斯大乱斗助手 — 界面设计、跳转逻辑与使用手册</title>
+  <style>
+    :root {
+      --bg: #060C17;
+      --card: #0E1B31;
+      --card-2: #132542;
+      --border: rgba(200, 170, 110, 0.25);
+      --gold: #C8AA6E;
+      --gold-bright: #F5E6C4;
+      --cyan: #0AC8B9;
+      --cyan-bright: #3EF0E0;
+      --text: #F0E6D2;
+      --muted: #8CA0BA;
+      --green: #36F1A4;
+      --red: #FF6B81;
+      --prismatic: #E07BFF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 60px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      background: radial-gradient(circle at 85% 0%, rgba(10, 200, 185, 0.09), transparent 40%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1160px; margin: 0 auto; }
+    .panel {
+      background: linear-gradient(160deg, #11203B 0%, #0B1527 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    h1 { margin: 4px 0 0; font-size: 24px; color: var(--gold-bright); }
+    h2 { margin: 0 0 12px; font-size: 18px; color: var(--gold-bright); border-left: 4px solid var(--cyan); padding-left: 10px; }
+    h3 { margin: 0 0 10px; font-size: 15px; color: var(--gold); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(7, 14, 26, 0.75);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--cyan-bright);
+      font-size: 12px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      background: rgba(200, 170, 110, 0.14);
+    }
+    .nav-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .nav-tab {
+      cursor: pointer;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0A1426;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .nav-tab.active {
+      background: linear-gradient(135deg, #DFC27E, #B8924C);
+      color: #081220;
+      border-color: var(--gold-bright);
+    }
+    .grid-sim {
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .grid-sim { grid-template-columns: 1fr; }
+    }
+    .phone-shell {
+      max-width: 370px;
+      margin: 0 auto;
+      width: 100%;
+      background: #040912;
+      border: 2px solid rgba(200, 170, 110, 0.5);
+      border-radius: 30px;
+      padding: 12px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    }
+    .phone-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0A1428;
+      padding: 10px 12px;
+      border-radius: 18px 18px 0 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .phone-body {
+      min-height: 470px;
+      background: radial-gradient(circle at 80% 0%, rgba(10, 200, 185, 0.12), transparent 45%), #070E1A;
+      padding: 12px;
+      font-size: 12px;
+    }
+    .phone-tabbar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #091224;
+      border-top: 1px solid var(--border);
+      border-radius: 0 0 18px 18px;
+      padding: 8px 0;
+      text-align: center;
+    }
+    .phone-tabbar button {
+      background: none;
+      border: none;
+      color: #6E7F96;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .phone-tabbar button.active { color: var(--gold); font-weight: 700; }
+    .mini-card {
+      background: linear-gradient(160deg, #11203B, #0C1629);
+      border: 1px solid rgba(200, 170, 110, 0.24);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .btn-sm {
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--cyan);
+      background: rgba(10, 200, 185, 0.15);
+      color: var(--cyan-bright);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn-gold-sm {
+      cursor: pointer;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, #DFC27E, #B8924C);
+      color: #081220;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .quick-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .q-pill {
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      background: #091325;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .q-pill.active { border-color: var(--cyan); color: var(--cyan-bright); background: rgba(10, 200, 185, 0.14); }
+    pre.trace {
+      margin: 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: #060C17;
+      border: 1px solid var(--border);
+      color: var(--green);
+      font-size: 12px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid rgba(200, 170, 110, 0.14); }
+    th { color: var(--gold); font-size: 12px; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .swatch { padding: 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 12px; }
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div style="font-size:12px;color:var(--muted);letter-spacing:1px;">LOL HEXTECH ARAM MINIPROGRAM · UI &amp; ROUTING GUIDE</div>
+          <h1>LOL 海克斯大乱斗助手 — 界面设计、跳转逻辑与使用手册</h1>
+        </div>
+        <span class="badge">7 个页面 · 3 个复用组件 · 6 个云函数</span>
+      </div>
+      <div class="nav-tabs">
+        <button class="nav-tab active" id="btn-sim" onclick="showTab('sim')">1. 交互式手机原型与跳转演示</button>
+        <button class="nav-tab" id="btn-routes" onclick="showTab('routes')">2. 页面跳转拓扑与传参规范</button>
+        <button class="nav-tab" id="btn-design" onclick="showTab('design')">3. 视觉设计与组件体系</button>
+        <button class="nav-tab" id="btn-usage" onclick="showTab('usage')">4. 实战使用与运维指南</button>
+        <button class="nav-tab" id="btn-data" onclick="showTab('data')">5. 数据结构与存储设计</button>
+      </div>
+    </div>
+
+    <!-- 1. 交互式模拟器 -->
+    <div id="tab-sim" class="grid-sim">
+      <div class="phone-shell">
+        <div class="phone-topbar">
+          <button id="back-btn" class="btn-sm hidden" style="padding:2px 8px;" onclick="goBack()">← 返回</button>
+          <span id="back-spacer" style="width:48px;"></span>
+          <span id="nav-title">海斗英雄榜</span>
+          <span style="font-size:11px;color:var(--muted);">•••</span>
+        </div>
+        <div id="phone-screen" class="phone-body"></div>
+        <div id="phone-tabbar" class="phone-tabbar">
+          <button id="tb-index" class="active" onclick="go('index','switchTab')">🛡️<br/>英雄榜</button>
+          <button id="tb-augments" onclick="go('augments','switchTab')">💠<br/>海克斯</button>
+          <button id="tb-combos" onclick="go('combos','switchTab')">✨<br/>黑科技</button>
+          <button id="tb-mine" onclick="go('mine','switchTab')">👤<br/>我的</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h3>切换查看全部 7 个页面（也可直接在左侧手机屏幕内点击按钮体验真实跳转）</h3>
+          <div id="quick-pills" class="quick-pills"></div>
+        </div>
+        <div class="panel" id="page-detail-box"></div>
+        <div class="panel">
+          <h3>实时路由与数据传递日志</h3>
+          <pre id="trace-box" class="trace">初始化加载: /pages/index/index (TabBar 首页)</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 路由与跳转 -->
+    <div id="tab-routes" class="hidden">
+      <div class="panel" style="overflow-x:auto;">
+        <h2>页面跳转拓扑图</h2>
+        <p style="font-size:13px;color:var(--muted);margin-top:0;">
+          微信小程序中 <code>wx.switchTab</code> 不支持 URL Query 参数，因此从「英雄攻略页」跳往「海克斯 3~4 选一决策」通过 <code>app.globalData.selectedDecisionChampionId</code> 与本地会话缓存 <code>hex_aram_live_session</code> 共享英雄、已拿海克斯与敌方体系；其余二级页统一使用 <code>wx.navigateTo</code> URL 参数传递。
+        </p>
+        <svg viewBox="0 0 880 350" style="width:100%;min-width:680px;height:auto;">
+          <defs>
+            <marker id="arGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#C8AA6E" />
+            </marker>
+            <marker id="arCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0AC8B9" />
+            </marker>
+          </defs>
+          <rect x="20" y="25" width="180" height="68" rx="12" fill="#0E1B31" stroke="#C8AA6E" stroke-width="2" />
+          <text x="110" y="52" text-anchor="middle" fill="#F5E6C4" font-size="14" font-weight="bold">Tab1 英雄榜 (index)</text>
+          <text x="110" y="74" text-anchor="middle" fill="#8CA0BA" font-size="12">搜索 / 梯度榜 / 摇骰子对比</text>
+
+          <rect x="240" y="25" width="185" height="68" rx="12" fill="#0E1B31" stroke="#C8AA6E" stroke-width="2" />
+          <text x="332" y="52" text-anchor="middle" fill="#F5E6C4" font-size="14" font-weight="bold">Tab2 海克斯 (augments)</text>
+          <text x="332" y="74" text-anchor="middle" fill="#8CA0BA" font-size="12">3~4选一 / 相机识卡 / 图鉴</text>
+
+          <rect x="465" y="25" width="180" height="68" rx="12" fill="#0E1B31" stroke="#C8AA6E" stroke-width="2" />
+          <text x="555" y="52" text-anchor="middle" fill="#F5E6C4" font-size="14" font-weight="bold">Tab3 黑科技 (combos)</text>
+          <text x="555" y="74" text-anchor="middle" fill="#8CA0BA" font-size="12">克制反查 / 赞踩 / 投喂</text>
+
+          <rect x="685" y="25" width="175" height="68" rx="12" fill="#0E1B31" stroke="#C8AA6E" stroke-width="2" />
+          <text x="772" y="52" text-anchor="middle" fill="#F5E6C4" font-size="14" font-weight="bold">Tab4 我的 (mine)</text>
+          <text x="772" y="74" text-anchor="middle" fill="#8CA0BA" font-size="12">收藏 / 战绩 / 云同步</text>
+
+          <rect x="105" y="210" width="235" height="82" rx="12" fill="#132542" stroke="#0AC8B9" stroke-width="2" />
+          <text x="222" y="238" text-anchor="middle" fill="#3EF0E0" font-size="14" font-weight="bold">英雄攻略页 (champion-detail)</text>
+          <text x="222" y="260" text-anchor="middle" fill="#F0E6D2" font-size="12">全局推荐 ⇄ 实时对局伴侣双模式</text>
+          <text x="222" y="279" text-anchor="middle" fill="#8CA0BA" font-size="12">动态变阵出装 + 实时锻体优先级</text>
+
+          <rect x="395" y="210" width="225" height="82" rx="12" fill="#132542" stroke="#0AC8B9" stroke-width="2" />
+          <text x="507" y="238" text-anchor="middle" fill="#3EF0E0" font-size="14" font-weight="bold">记录与战报页 (match-add)</text>
+          <text x="507" y="260" text-anchor="middle" fill="#F0E6D2" font-size="12">Canvas 2D 头像+装备暗金长图</text>
+          <text x="507" y="279" text-anchor="middle" fill="#8CA0BA" font-size="12">保存相册 / 转发开黑群抄作业</text>
+
+          <rect x="665" y="210" width="195" height="82" rx="12" fill="#132542" stroke="#0AC8B9" stroke-width="2" />
+          <text x="762" y="238" text-anchor="middle" fill="#3EF0E0" font-size="14" font-weight="bold">维护者审核台 (admin-review)</text>
+          <text x="762" y="260" text-anchor="middle" fill="#F0E6D2" font-size="12">审核投喂 / 恢复锁定下架项</text>
+          <text x="762" y="279" text-anchor="middle" fill="#8CA0BA" font-size="12">热修改 踩-赞&gt;N 阈值</text>
+
+          <path d="M 110 93 L 185 208" stroke="#C8AA6E" stroke-width="2" fill="none" marker-end="url(#arGold)" />
+          <text x="110" y="155" fill="#F5E6C4" font-size="12">?id=xx(&amp;mode=live)</text>
+
+          <path d="M 275 208 L 322 95" stroke="#0AC8B9" stroke-width="2" stroke-dasharray="5,4" fill="none" marker-end="url(#arCyan)" />
+          <text x="305" y="155" fill="#3EF0E0" font-size="12">globalData + Storage</text>
+
+          <path d="M 540 93 L 285 208" stroke="#C8AA6E" stroke-width="1.8" fill="none" marker-end="url(#arGold)" />
+          <path d="M 340 250 L 393 250" stroke="#0AC8B9" stroke-width="2" fill="none" marker-end="url(#arCyan)" />
+          <path d="M 730 93 L 555 208" stroke="#C8AA6E" stroke-width="1.8" fill="none" marker-end="url(#arGold)" />
+          <path d="M 772 93 L 772 208" stroke="#C8AA6E" stroke-width="2" fill="none" marker-end="url(#arGold)" />
+        </svg>
+      </div>
+
+      <div class="panel" style="overflow-x:auto;">
+        <h2>全量跳转动作与参数契约表</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>来源页</th>
+              <th>用户操作</th>
+              <th>路由方式</th>
+              <th>目标与参数载体</th>
+              <th>目标页响应逻辑</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>pages/index</code></td>
+              <td>点英雄列表/网格项</td>
+              <td><code>wx.navigateTo</code></td>
+              <td><code>/pages/champion-detail/index?id=brand</code></td>
+              <td>加载该英雄「全局推荐模式」</td>
+            </tr>
+            <tr>
+              <td><code>pages/index</code></td>
+              <td>摇骰子对比点「进入实时对局」</td>
+              <td><code>wx.navigateTo</code></td>
+              <td><code>/pages/champion-detail/index?id=malphite&amp;mode=live</code></td>
+              <td>直接展开 4 海克斯槽位与敌方体系快选</td>
+            </tr>
+            <tr>
+              <td><code>pages/champion-detail</code></td>
+              <td>点「📷 3~4 选一决策」</td>
+              <td><code>wx.switchTab</code></td>
+              <td><code>app.globalData.selectedDecisionChampionId</code></td>
+              <td><code>augments</code> 页 <code>onShow</code> 自动绑定英雄并读取已拿海克斯</td>
+            </tr>
+            <tr>
+              <td><code>pages/augments</code></td>
+              <td>结果卡点「✓ 我拿了这张」</td>
+              <td><code>Storage 同步</code></td>
+              <td><code>hex_aram_live_session_v2</code></td>
+              <td>写入本局已选海克斯，返回英雄页立即触发变阵与锻体重排</td>
+            </tr>
+            <tr>
+              <td><code>pages/champion-detail</code></td>
+              <td>点「🏆 结束生成战报」</td>
+              <td><code>wx.navigateTo</code></td>
+              <td><code>/pages/match-add/index?championId=..&amp;augmentIds=..&amp;itemIds=..</code></td>
+              <td>免重复输入，一键预填英雄、4 海克斯与核心变阵装</td>
+            </tr>
+            <tr>
+              <td><code>pages/combos</code> / <code>mine</code></td>
+              <td>点适配英雄胶囊 / 常用收藏</td>
+              <td><code>wx.navigateTo</code></td>
+              <td><code>/pages/champion-detail/index?id=..</code></td>
+              <td>跳转对应英雄攻略详情</td>
+            </tr>
+            <tr>
+              <td><code>pages/mine</code></td>
+              <td>点底部「🛠️ 维护者审核台」</td>
+              <td><code>wx.navigateTo</code></td>
+              <td><code>/pages/admin-review/index</code></td>
+              <td>校验 <code>ADMIN_OPENIDS</code>，管理草稿、下架恢复与阈值</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. 视觉与组件设计 -->
+    <div id="tab-design" class="hidden">
+      <div class="panel">
+        <h2>海克斯暗金 + 奥术青设计色板（miniprogram/app.wxss）</h2>
+        <div class="swatches">
+          <div class="swatch" style="background:#070E1A;"><strong>#070E1A</strong><br/><span style="color:var(--muted);">主背景 (--bg-base)，低眩光适合游戏间隙看手机</span></div>
+          <div class="swatch" style="background:linear-gradient(160deg,#11203B,#0C1629);"><strong>#11203B → #0C1629</strong><br/><span style="color:var(--muted);">标准海克斯卡片 (.hex-card)</span></div>
+          <div class="swatch" style="background:#1E170A;border-color:#C8AA6E;color:#F5E6C4;"><strong>#C8AA6E / #F5E6C4</strong><br/><span>铭文流金：主按钮、边框、T0 徽章</span></div>
+          <div class="swatch" style="background:#072026;border-color:#0AC8B9;color:#3EF0E0;"><strong>#0AC8B9 / #3EF0E0</strong><br/><span>奥术青荧光：实时联动、相机对齐框、动态锻体加成</span></div>
+          <div class="swatch" style="background:linear-gradient(135deg,rgba(168,85,247,0.28),rgba(10,200,185,0.22));border-color:#E07BFF;color:#F0A6FF;"><strong>#E07BFF 棱彩阶</strong><br/><span>.rarity-prismatic 最高阶符文标识</span></div>
+          <div class="swatch" style="background:rgba(245,207,118,0.14);border-color:#F5CF76;color:#F5CF76;"><strong>#F5CF76 黄金 / #D6E4F0 白银</strong><br/><span>.rarity-gold &amp; .rarity-silver</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>公共组件与官方资源加载机制</h2>
+        <div class="steps-grid">
+          <div class="mini-card">
+            <h3>tier-tag（梯度角标）</h3>
+            <p style="color:var(--muted);margin:0;">统一渲染 <code>T0 ~ T3</code> 徽章，T0 流金高光、T1 奥术青描边、T2/T3 秘银弱化，保证选人扫视 1 秒抓重点。</p>
+          </div>
+          <div class="mini-card">
+            <h3>provenance-bar（溯源与赞踩自净）</h3>
+            <p style="color:var(--muted);margin:0;">展示游戏版本号、新鲜度色标（当前版本 / 变动待验证 / 已失效）、严格 <code>UTC+8</code> 时间、多源出处与 👍/👎 按钮；<code>踩 - 赞 &gt; 50</code> 时触发 <code>removed</code> 事件立即隐藏并锁定。</p>
+          </div>
+          <div class="mini-card">
+            <h3>champion-picker（英雄快选抽屉）</h3>
+            <p style="color:var(--muted);margin:0;">底部弹出式选择器，支持中文、称号、黑话（如“火男/瞎子/VN”）与拼音首字母，被首页队友体检、海克斯选卡、战报录入三处共用。</p>
+          </div>
+          <div class="mini-card">
+            <h3>官方图像直连与离线保护</h3>
+            <p style="color:var(--muted);margin:0;">头像与装备直连腾讯国服 <code>game.gtimg.cn</code>，详情横幅直连 Riot Data Dragon 原画；所有图片容器底层自带首字暗金徽章，Canvas 海报带 <code>1800ms</code> 超时回退，断网也不白屏。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 使用与运维指南 -->
+    <div id="tab-usage" class="hidden">
+      <div class="panel">
+        <h2>玩家对局四步使用法</h2>
+        <div class="steps-grid">
+          <div class="mini-card">
+            <h3>1. 选人阶段（40 秒）</h3>
+            <p style="color:var(--muted);margin:0;">在「英雄榜」点 <strong>🎲 摇骰子对比</strong>，连点备选池里的 2~4 个英雄，可选添加已确定队友检测“缺前排/纯 AP”，点推荐英雄直接进入「实时对局模式」。</p>
+          </div>
+          <div class="mini-card">
+            <h3>2. 海克斯选卡（3选1 / 4选1）</h3>
+            <p style="color:var(--muted);margin:0;">点 <strong>📷 3~4 选一决策</strong>，特殊模式可切换为 <code>4选1</code>。用自定义虚线取景框对准电脑屏幕拍照（前端自动压至 1080px，云端 OCR 核验或自动切 Gemini 视觉），看完评分点「我拿了这张」同步回对局槽位。</p>
+          </div>
+          <div class="mini-card">
+            <h3>3. 阵亡出装与后期金钱溢出「锻体」</h3>
+            <p style="color:var(--muted);margin:0;">在英雄页「实时对局模式」勾选对面阵容（如多坦克 / 强回复 / 多刺客），出装区会自动把重伤、穿透或中娅置顶；六神装后买锻体直接按带 <code>⚡ 实时加成</code> 的 T1 属性拿。</p>
+          </div>
+          <div class="mini-card">
+            <h3>4. 赛后晒战报 &amp; 投喂黑科技</h3>
+            <p style="color:var(--muted);margin:0;">对局结束点 <strong>🏆 结束生成战报</strong>，补填 KDA 与骚话即可生成暗金战报卡保存或发群。刷到新套路可在「黑科技」页点「✨ 投喂套路」交由 DeepSeek 解析入审核池。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>开发者导入与云端开关速查</h2>
+        <ul style="font-size:13px;color:var(--muted);margin:0;padding-left:18px;">
+          <li><strong>本地零配置启动：</strong>微信开发者工具直接导入项目根目录（使用测试号即可），<code>miniprogram/config/env.ts</code> 中 <code>CLOUD_ENV_ID</code> 留空时自动运行完整本地模式。</li>
+          <li><strong>开启云开发：</strong>填入 <code>CLOUD_ENV_ID</code> 并部署 <code>cloudfunctions/</code> 下的 6 个云函数；为 <code>recognizeAugments</code> 配 <code>GEMINI_API_KEY</code>，为 <code>submitCombo</code> 配 <code>DEEPSEEK_API_KEY</code>，为 <code>adminReview</code> 配 <code>ADMIN_OPENIDS</code>。</li>
+          <li><strong>日常回归自检：</strong>在项目根目录运行 <code>npm test</code>（执行 <code>scripts/run_tests.mjs</code> 的 8 组 WXML 静态扫描与核心算法单测）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 5. 数据结构与存储设计 -->
+    <div id="tab-data" class="hidden">
+      <div class="panel" style="overflow-x:auto;">
+        <h2>「只读版本化静态包 + 动态业务状态分离」实体关系图（miniprogram/types/index.ts）</h2>
+        <p style="font-size:13px;color:var(--muted);margin-top:0;">
+          静态攻略数据整体打包为 <code>MetaBundle</code>，实体之间只存字符串 ID（<code>championId</code>、<code>augmentId</code>、<code>itemId</code>、<code>build.id</code>），避免重复嵌套大对象；赞踩、实时对局会话、个人战绩与投喂草稿独立存放在动态层。
+        </p>
+        <svg viewBox="0 0 900 365" style="width:100%;min-width:700px;height:auto;">
+          <defs>
+            <marker id="erG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#C8AA6E" />
+            </marker>
+            <marker id="erC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0AC8B9" />
+            </marker>
+          </defs>
+
+          <rect x="12" y="14" width="560" height="338" rx="14" fill="rgba(14,27,49,0.6)" stroke="#C8AA6E" stroke-dasharray="6,4" stroke-width="1.5" />
+          <text x="28" y="38" fill="#F5E6C4" font-size="13" font-weight="bold">只读版本化静态包 MetaBundle (本地缓存 + 云存储 JSON)</text>
+
+          <rect x="30" y="56" width="235" height="90" rx="10" fill="#0E1B31" stroke="#C8AA6E" stroke-width="1.8" />
+          <text x="44" y="78" fill="#F5E6C4" font-size="13" font-weight="bold">Champion (英雄与双模式配置)</text>
+          <text x="44" y="97" fill="#8CA0BA" font-size="12">id, ddragonKey, tier, winRate, aramBuff</text>
+          <text x="44" y="115" fill="#3EF0E0" font-size="12">recommendedAugments → augmentId[]</text>
+          <text x="44" y="133" fill="#F0E6D2" font-size="12">builds: ChampionBuild[], anvilPriorities</text>
+
+          <rect x="315" y="56" width="240" height="90" rx="10" fill="#0E1B31" stroke="#E07BFF" stroke-width="1.8" />
+          <text x="329" y="78" fill="#E07BFF" font-size="13" font-weight="bold">Augment (海克斯强化符文)</text>
+          <text x="329" y="97" fill="#8CA0BA" font-size="12">id, tier(银/金/彩), category, baseScore</text>
+          <text x="329" y="115" fill="#3EF0E0" font-size="12">synergyAugmentIds[], specialBonuses[]</text>
+          <text x="329" y="133" fill="#F5E6C4" font-size="12">buildPatch → addItemIds + anvilBoosts</text>
+
+          <rect x="30" y="178" width="235" height="86" rx="10" fill="#0E1B31" stroke="#C8AA6E" stroke-width="1.8" />
+          <text x="44" y="200" fill="#F5E6C4" font-size="13" font-weight="bold">ComboBuild (黑科技流派)</text>
+          <text x="44" y="219" fill="#3EF0E0" font-size="12">coreAugmentIds[], championIds[]</text>
+          <text x="44" y="237" fill="#F0E6D2" font-size="12">coreItemIds[], counterEnemyComps[]</text>
+          <text x="44" y="254" fill="#8CA0BA" font-size="12">anvilPriorities[], provenance</text>
+
+          <rect x="315" y="178" width="240" height="72" rx="10" fill="#0E1B31" stroke="#C8AA6E" stroke-width="1.8" />
+          <text x="329" y="200" fill="#F5E6C4" font-size="13" font-weight="bold">Record&lt;itemId, ItemInfo&gt;</text>
+          <text x="329" y="220" fill="#8CA0BA" font-size="12">4位官方数字主键 (如 "3089": 大帽)</text>
+          <text x="329" y="238" fill="#F0E6D2" font-size="12">O(1) 查表 + 直拼官方装备图标 CDN</text>
+
+          <rect x="30" y="284" width="525" height="52" rx="10" fill="#132542" stroke="#36F1A4" stroke-width="1.5" />
+          <text x="46" y="305" fill="#36F1A4" font-size="12" font-weight="bold">统一内嵌溯源结构 DataProvenance：</text>
+          <text x="46" y="324" fill="#F0E6D2" font-size="12">gamePatch ("16.24") · generatedAt (严格 UTC+8) · freshness (current / needs_review / deprecated) · sources[]</text>
+
+          <rect x="600" y="14" width="288" height="338" rx="14" fill="rgba(10,200,185,0.06)" stroke="#0AC8B9" stroke-dasharray="6,4" stroke-width="1.5" />
+          <text x="616" y="38" fill="#3EF0E0" font-size="13" font-weight="bold">动态状态层 (本地 Storage + 云数据库)</text>
+
+          <rect x="616" y="56" width="256" height="58" rx="10" fill="#10223E" stroke="#0AC8B9" stroke-width="1.5" />
+          <text x="630" y="77" fill="#3EF0E0" font-size="12" font-weight="bold">LiveSessionState (纯本地实时会话)</text>
+          <text x="630" y="97" fill="#F0E6D2" font-size="12">championId + ownedAugmentIds + enemyComps</text>
+
+          <rect x="616" y="128" width="256" height="68" rx="10" fill="#10223E" stroke="#0AC8B9" stroke-width="1.5" />
+          <text x="630" y="149" fill="#F5E6C4" font-size="12" font-weight="bold">feedback_stats &amp; user_votes (赞踩自净)</text>
+          <text x="630" y="168" fill="#8CA0BA" font-size="12">targetId 关联 build.id / combo.id</text>
+          <text x="630" y="185" fill="#FF6B81" font-size="12">dislikes - likes &gt; 50 → auto_removed 锁定</text>
+
+          <rect x="616" y="210" width="256" height="56" rx="10" fill="#10223E" stroke="#0AC8B9" stroke-width="1.5" />
+          <text x="630" y="231" fill="#F5E6C4" font-size="12" font-weight="bold">user_favorites &amp; match_records</text>
+          <text x="630" y="251" fill="#8CA0BA" font-size="12">按 OPENID 隔离收藏与战报历史</text>
+
+          <rect x="616" y="280" width="256" height="56" rx="10" fill="#10223E" stroke="#0AC8B9" stroke-width="1.5" />
+          <text x="630" y="301" fill="#36F1A4" font-size="12" font-weight="bold">combo_submissions → approved_combos</text>
+          <text x="630" y="321" fill="#8CA0BA" font-size="12">DeepSeek 提取草稿 → 审核后热合并</text>
+
+          <path d="M 265 95 L 312 95" stroke="#C8AA6E" stroke-width="1.8" fill="none" marker-end="url(#erG)" />
+          <path d="M 435 146 L 435 175" stroke="#C8AA6E" stroke-width="1.8" fill="none" marker-end="url(#erG)" />
+          <path d="M 265 215 L 312 215" stroke="#C8AA6E" stroke-width="1.8" fill="none" marker-end="url(#erG)" />
+          <path d="M 616 86 L 558 86" stroke="#0AC8B9" stroke-width="1.6" fill="none" marker-end="url(#erC)" />
+          <path d="M 616 162 L 268 205" stroke="#0AC8B9" stroke-width="1.5" stroke-dasharray="4,3" fill="none" marker-end="url(#erC)" />
+        </svg>
+      </div>
+
+      <div class="panel">
+        <h2>6 类核心数据表示方式与交互浏览</h2>
+        <div id="offline-schema-pills" class="quick-pills" style="margin-bottom:14px;"></div>
+        <div id="offline-schema-body"></div>
+      </div>
+
+      <div class="panel" style="overflow-x:auto;">
+        <h2>本地 Storage 与微信云数据库 7 大集合映射表</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>数据角色</th>
+              <th>前端类型 &amp; 本地 Key</th>
+              <th>云存储 / 云数据库集合</th>
+              <th>主键 (_id) 规则</th>
+              <th>设计目的与自净机制</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>全量版本静态包</td>
+              <td><code>MetaBundle</code><br/><code>hex_aram_meta_cache</code></td>
+              <td>云存储 <code>meta/bundles/v{patch}.json</code><br/>+ <code>meta_config</code></td>
+              <td><code>global</code></td>
+              <td>解耦 <code>patchVersion</code> 与 <code>schemaVersion</code>，旧缓存由 <code>schemaMigration.ts</code> 与新版种子无损融合</td>
+            </tr>
+            <tr>
+              <td>实时对局会话</td>
+              <td><code>LiveSessionState</code><br/><code>hex_aram_live_session</code></td>
+              <td>纯本地 Storage（不上云）</td>
+              <td>—</td>
+              <td>仅存英雄 ID、0~4 个海克斯 ID 与敌方体系标签，变阵出装与锻体在前端 0 延迟即时重算</td>
+            </tr>
+            <tr>
+              <td>赞踩统计与锁定下架</td>
+              <td><code>VoteRecord</code><br/><code>hex_aram_vote_state</code></td>
+              <td><code>feedback_stats</code></td>
+              <td><code>${targetId}_${gamePatch}</code></td>
+              <td>事务原子更新；<code>dislikes - likes &gt; 50</code> 置为 <code>auto_removed</code> 锁定隐藏，仅审核台可恢复</td>
+            </tr>
+            <tr>
+              <td>单人投票防刷</td>
+              <td><code>VoteRecord.myVote</code></td>
+              <td><code>user_votes</code></td>
+              <td><code>${OPENID}_${targetId}_${gamePatch}</code></td>
+              <td>复合主键保证一人一版本一票，支持取消或切换赞/踩</td>
+            </tr>
+            <tr>
+              <td>常用英雄与最近浏览</td>
+              <td><code>string[]</code><br/><code>hex_aram_favorites</code><br/><code>hex_aram_favorites_meta</code><br/><code>hex_aram_recent_champions</code></td>
+              <td><code>user_favorites</code>（收藏同步）</td>
+              <td><code>${OPENID}</code></td>
+              <td>启动自动迁移旧 <code>_v1/_v2</code> 键；收藏记录 <code>updatedAt</code> 支持清空保留空数组及跨设备按最新时间戳同步；最近浏览与收藏自动去重供首页首屏秒点</td>
+            </tr>
+            <tr>
+              <td>海斗对局战绩</td>
+              <td><code>MatchRecord[]</code><br/><code>hex_aram_match_records</code></td>
+              <td><code>match_records</code></td>
+              <td><code>${OPENID}_${record.id}</code></td>
+              <td>读取经 <code>normalizeMatchRecord</code> 自动补全缺省字段并保留历史扩展字段，按 <code>updatedAt</code> 无损合并</td>
+            </tr>
+            <tr>
+              <td>黑科技投喂与上新</td>
+              <td><code>ComboSubmission</code><br/><code>hex_aram_submissions</code></td>
+              <td><code>combo_submissions</code><br/>→ <code>approved_combos</code></td>
+              <td>自动 <code>_id</code><br/>→ <code>usr_${submissionId}</code></td>
+              <td>先过 <code>msgSecCheck</code> + DeepSeek 提炼草稿；维护者点通过后进入 <code>approved_combos</code> 热合并至前端</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const META = {
+      index: {
+        title: '海斗英雄榜',
+        isTab: true,
+        path: 'miniprogram/pages/index/index',
+        desc: '首屏主入口：内置「⚡ 进行中对局」悬浮恢复条与「★ 常用 & 最近」零打字秒点栏，支持中文/黑话/拼音首字母搜索、榜单/网格双视图，以及选人阶段 2~4 候选英雄横向对比 + 队友阵容体检。'
+      },
+      'champion-detail': {
+        title: '布兰德 · 复仇焰魂',
+        isTab: false,
+        path: 'miniprogram/pages/champion-detail/index',
+        desc: '英雄双模式核心页：支持「全局推荐」（含专属黑科技流派联动、推荐海克斯一键记入本局、点装备弹机制速览卡）与「实时对局」（4 槽位品阶置顶选卡 + 敌方体系变阵 + 一键重置与复制配装口令）。'
+      },
+      augments: {
+        title: '海克斯与选卡决策',
+        isTab: true,
+        path: 'miniprogram/pages/augments/index',
+        desc: '3选1 / 4选1 实时决策与全量图鉴：支持在当前页直改「本局已拿海克斯 + 敌方体系」并纳入克制评分，手动选卡弹窗支持同轮品阶自动跟随、本英雄契合置顶与已占用防呆，兼备全屏相机取景 + OCR/Gemini 混合识别。'
+      },
+      combos: {
+        title: '黑科技整活流派',
+        isTab: true,
+        path: 'miniprogram/pages/combos/index',
+        desc: '黑科技搜索与凑套路雷达：支持多维搜索（海克斯/英雄/套路名）与「⚡ 匹配当前对局」成型进度反查（如已凑 1/2 核心），点装备可看机制速览，支持一键载入实时对局跟练与玩家投喂。'
+      },
+      mine: {
+        title: '我的海斗档案',
+        isTab: true,
+        path: 'miniprogram/pages/mine/index',
+        desc: '个人档案中心：展示常用收藏英雄、历史战绩与海斗胜率，支持历史战绩一键重绘战报海报、跨设备时间戳云同步与底部「维护者审核台」入口。'
+      },
+      'match-add': {
+        title: '记录对局 & 天胡战报',
+        isTab: false,
+        path: 'miniprogram/pages/match-add/index',
+        desc: '赛后战报与历史重绘页：支持实时对局一键导入或从历史战绩无重复重绘，通过 Canvas 2D 本地绘制含远程预下载头像与装备图标的暗金海报，支持保存相册与微信群分享。'
+      },
+      'admin-review': {
+        title: '维护者审核台',
+        isTab: false,
+        path: 'miniprogram/pages/admin-review/index',
+        desc: '维护者专属管理页（ADMIN_OPENIDS 白名单鉴权）：支持热修改自动下架阈值、手动解锁恢复被误踩下架项、审核通过或驳回投喂草稿。'
+      }
+    };
+
+    let cur = 'index';
+    let stack = ['index'];
+    let mode = 'live';
+    let slots = 3;
+
+    function showTab(name) {
+      ['sim', 'routes', 'design', 'usage', 'data'].forEach(k => {
+        document.getElementById('tab-' + k).classList.toggle('hidden', k !== name);
+        document.getElementById('btn-' + k).classList.toggle('active', k === name);
+      });
+    }
+
+    const OFFLINE_SCHEMAS = {
+      augment: {
+        title: '1. 海克斯符文 (Augment)',
+        desc: '除品阶（silver / gold / prismatic）、黑话别名与拼音索引外，直接内嵌搭档联动 synergyAugmentIds、特殊模式加成 specialBonuses，以及拿到该卡后的动态变阵指令 buildPatch（追加装备 + 抬升锻体属性）。',
+        json: `{
+  "id": "jeweled_gauntlet",
+  "name": "珠光护手",
+  "tier": "prismatic",
+  "category": "damage",
+  "baseScore": 98,
+  "synergyAugmentIds": ["eureka", "its_killing_time"],
+  "specialBonuses": [{ "modeTag": "海斗特殊加成", "effect": "暴击率转化上限提升", "scoreBonus": 4 }],
+  "buildPatch": {
+    "addItemIds": ["4645", "3031"],
+    "note": "技能可暴击，优先补【影焰】或【无尽之刃】",
+    "anvilBoosts": [{ "statKey": "crit", "reason": "暴击爆伤直接放大技能爆发" }]
+  }
+}`
+      },
+      champion: {
+        title: '2. 英雄与双模式配置 (Champion)',
+        desc: '包含梯度胜率、大乱斗增减伤 aramBuff、分品阶推荐海克斯 recommendedAugments、多套拥有独立赞踩 ID 的出装方案 builds（含 6 类敌方体系克制枚举）与后期基准锻体优先级 anvilPriorities。',
+        json: `{
+  "id": "brand",
+  "ddragonKey": "Brand",
+  "title": "布兰德",
+  "tier": "T0",
+  "winRate": 57.6,
+  "aramBuff": { "damageDealt": "-10%", "damageTaken": "+5%" },
+  "builds": [{
+    "id": "build_brand_burn",
+    "name": "双面具无限烧烤流",
+    "bootsId": "3020",
+    "coreItemIds": ["2503", "6653", "3116"],
+    "counterEnemyComps": ["tanks", "fighters", "immobile"]
+  }],
+  "anvilPriorities": [
+    { "statKey": "penetration", "label": "法术穿透", "tier": "T1", "reason": "百分比灼烧极吃法穿" }
+  ]
+}`
+      },
+      combo: {
+        title: '3. 黑科技流派 (ComboBuild)',
+        desc: '用 ID 数组多对多串联核心海克斯、适配英雄与核心装备，配合统一的 EnemyCompTag 枚举实现「看敌方阵容反查克制套路」。',
+        json: `{
+  "id": "combo_burn_conduit",
+  "name": "炼狱无限烧烤流",
+  "styleTag": "无限火力",
+  "coreAugmentIds": ["infernal_conduit", "magic_missile"],
+  "championIds": ["brand", "lux", "sylas"],
+  "coreItemIds": ["2503", "6653", "3116", "3135"],
+  "counterEnemyComps": ["tanks", "fighters", "immobile"],
+  "avoidEnemyComps": ["assassins"]
+}`
+      },
+      provenance: {
+        title: '4. 版本溯源元数据 (DataProvenance)',
+        desc: '每套出装和流派强制携带：记录游戏补丁号、严格东八区 UTC+8 时间、多来源出处，以及版本更迭新鲜度（current / needs_review / outdated / deprecated，其中 deprecated 前端自动过滤隐藏）。',
+        json: `{
+  "gamePatch": "16.24",
+  "generatedAt": "2026-12-24 11:30 UTC+8",
+  "verifiedAt": "2026-12-24 12:00 UTC+8",
+  "freshness": "needs_review",
+  "patchImpactNote": "16.24 版本尤里卡法强转化急速比例微调",
+  "sources": [{ "type": "data_site", "label": "Hexdata 胜率统计" }]
+}`
+      },
+      item_anvil: {
+        title: '5. 装备字典与 11 种锻体枚举',
+        desc: '装备用 Riot 官方 4 位数字 ID 为 Key 实现 O(1) 查找并直拼图标 URL；后期金钱溢出锻体统一抽象为 11 个标准属性键（ap / ad / haste / attack_speed / crit / penetration / health / resist / movespeed / omnivamp / heal_shield）。',
+        json: `"6653": {
+  "id": "6653",
+  "name": "兰德里的折磨",
+  "shortTag": "大面具",
+  "cost": 3000
+}`
+      },
+      dynamic: {
+        title: '6. 动态赞踩、战绩与投喂结构',
+        desc: '通过复合主键实现一人一票防刷与按版本隔离；战绩自动计算趣味称号（如 S+ 天胡战神）；投喂同时保存玩家原文与 DeepSeek 提炼的结构化草稿。',
+        json: `{
+  "_id": "combo_burn_conduit_16.24",
+  "targetId": "combo_burn_conduit",
+  "targetType": "combo",
+  "gamePatch": "16.24",
+  "likes": 318,
+  "dislikes": 12,
+  "status": "active"
+}`
+      }
+    };
+
+    let curSchema = 'augment';
+    function renderOfflineSchema() {
+      const pills = document.getElementById('offline-schema-pills');
+      const body = document.getElementById('offline-schema-body');
+      if (!pills || !body) return;
+      pills.innerHTML = Object.entries(OFFLINE_SCHEMAS).map(([k, v]) =>
+        `<button class="q-pill ${k === curSchema ? 'active' : ''}" onclick="curSchema='${k}';renderOfflineSchema()">${v.title}</button>`
+      ).join('');
+      const item = OFFLINE_SCHEMAS[curSchema];
+      const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      body.innerHTML = `
+        <p style="font-size:13px;color:var(--text);margin:0 0 10px;">${esc(item.desc)}</p>
+        <pre class="trace" style="color:var(--gold-bright);">${esc(item.json)}</pre>
+      `;
+    }
+
+    function go(target, api, note) {
+      if (META[target].isTab) stack = [target];
+      else if (stack[stack.length - 1] !== target) stack.push(target);
+      cur = target;
+      document.getElementById('trace-box').textContent =
+        `调用: wx.${api || (META[target].isTab ? 'switchTab' : 'navigateTo')}\n路径: /pages/${target}/index` + (note ? `\n参数: ${note}` : '');
+      render();
+    }
+
+    function goBack() {
+      if (stack.length > 1) {
+        stack.pop();
+        cur = stack[stack.length - 1];
+        document.getElementById('trace-box').textContent = `调用: wx.navigateBack()\n返回: /pages/${cur}/index`;
+        render();
+      }
+    }
+
+    function render() {
+      const m = META[cur];
+      document.getElementById('nav-title').textContent = m.title;
+      document.getElementById('back-btn').classList.toggle('hidden', m.isTab);
+      document.getElementById('back-spacer').classList.toggle('hidden', !m.isTab);
+      document.getElementById('phone-tabbar').classList.toggle('hidden', !m.isTab);
+      ['index', 'augments', 'combos', 'mine'].forEach(t => {
+        document.getElementById('tb-' + t).classList.toggle('active', t === cur);
+      });
+
+      document.getElementById('quick-pills').innerHTML = Object.entries(META).map(([k, v]) =>
+        `<button class="q-pill ${k === cur ? 'active' : ''}" onclick="go('${k}','${v.isTab ? 'switchTab' : 'navigateTo'}','快速预览')">${v.isTab ? 'Tab · ' : '子页 · '}${v.title.split(' · ')[0]}</button>`
+      ).join('');
+
+      document.getElementById('page-detail-box').innerHTML = `
+        <h2>${m.isTab ? '[TabBar 页] ' : '[二级子页] '}${m.title}</h2>
+        <p style="margin:0 0 8px;">源码位置：<code>${m.path}.{ts,wxml,wxss,json}</code></p>
+        <p style="margin:0;color:var(--muted);font-size:13px;">${m.desc}</p>
+      `;
+
+      const sc = document.getElementById('phone-screen');
+      if (cur === 'index') {
+        sc.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div><strong style="font-size:14px;color:var(--gold-bright);">海克斯大乱斗助手</strong><br/><span style="color:var(--muted);font-size:11px;">v16.24 · UTC+8</span></div>
+            <button class="btn-sm" onclick="go('augments','switchTab','首页识卡入口')">📷 识三选一</button>
+          </div>
+          <div class="mini-card" style="color:var(--muted);">⌕ 搜英雄 / 黑话 / 首字母（如 火男、VN、ys）</div>
+          <div class="mini-card" style="cursor:pointer;" onclick="go('champion-detail','navigateTo','?id=brand')">
+            <div style="display:flex;justify-content:space-between;"><strong>布兰德 · 复仇焰魂 [T0]</strong><span style="color:var(--green);font-weight:700;">57.6%</span></div>
+            <div style="color:var(--muted);margin-top:4px;">炼狱导管 / 珠光护手双路线天花板 → 点击进入攻略</div>
+          </div>
+          <div class="mini-card" style="cursor:pointer;" onclick="go('champion-detail','navigateTo','?id=malphite&mode=live')">
+            <div style="display:flex;justify-content:space-between;"><strong>墨菲特 · 熔岩巨兽 [T0]</strong><span style="color:var(--green);font-weight:700;">56.2%</span></div>
+            <div style="color:var(--cyan-bright);margin-top:4px;">🎲 摇骰子推荐首选 → 点击直入实时对局</div>
+          </div>
+        `;
+      } else if (cur === 'champion-detail') {
+        sc.innerHTML = `
+          <div class="mini-card" style="border-color:var(--gold);">
+            <strong>布兰德 [T0]</strong> · 胜率 57.6% · 造成伤害 -10%
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;">
+            <button class="${mode==='global'?'btn-gold-sm':'btn-sm'}" onclick="mode='global';render()">🌐 全局推荐</button>
+            <button class="${mode==='live'?'btn-gold-sm':'btn-sm'}" onclick="mode='live';render()">⚡ 实时对局</button>
+          </div>
+          ${mode === 'live' ? `
+            <div class="mini-card">
+              <div><strong>已选海克斯：</strong><span style="color:var(--prismatic);">[棱彩] 珠光护手</span></div>
+              <div style="margin-top:6px;"><strong>敌方体系：</strong><span style="color:var(--cyan-bright);">多坦克 ✓ · 强回复 ✓</span></div>
+            </div>
+            <div class="mini-card" style="border-color:var(--cyan);">
+              <div style="color:var(--cyan-bright);font-weight:700;">⚡ 动态变阵出装 &amp; 实时锻体</div>
+              <div>优先出装：影焰 · 无尽 · 鬼书重伤 · 黑火炬</div>
+              <div style="color:var(--gold-bright);margin-top:4px;">🔨 T1 锻体：暴击率/爆伤（⚡珠光联动）</div>
+            </div>
+          ` : `
+            <div class="mini-card">
+              <div style="color:var(--prismatic);font-weight:700;">棱彩推荐：炼狱导管 (S+) / 珠光护手 (S+)</div>
+              <div>双面具无限烧烤流 · 🎯 克制多坦克/无位移</div>
+              <div style="color:var(--muted);margin-top:4px;">🟢 v16.24 · 2026-12-24 11:30 UTC+8 · 👍 184</div>
+            </div>
+          `}
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button class="btn-sm" onclick="go('augments','switchTab','globalData.selectedDecisionChampionId=brand')">📷 3~4 选一决策</button>
+            <button class="btn-gold-sm" onclick="go('match-add','navigateTo','?championId=brand&augmentIds=jeweled_gauntlet')">🏆 结束生成战报</button>
+          </div>
+        `;
+      } else if (cur === 'augments') {
+        sc.innerHTML = `
+          <div class="mini-card" style="display:flex;justify-content:space-between;align-items:center;">
+            <span>当前英雄：<strong>布兰德</strong></span>
+            <span>
+              <button class="${slots===3?'btn-gold-sm':'btn-sm'}" onclick="slots=3;render()">3选1</button>
+              <button class="${slots===4?'btn-gold-sm':'btn-sm'}" onclick="slots=4;render()">4选1</button>
+            </span>
+          </div>
+          <div class="mini-card" style="border-color:var(--cyan);text-align:center;">
+            <strong style="color:var(--cyan-bright);">📷 ${slots} 卡对齐取景识别（1080px 压缩）</strong><br/>
+            <span style="color:var(--muted);">OCR 词库核验为主 · 低置信度自动切 Gemini</span>
+          </div>
+          <div class="mini-card" style="border-color:var(--gold);">
+            <div style="display:flex;justify-content:space-between;"><strong style="color:var(--prismatic);">[首选] 炼狱导管</strong><span style="color:var(--green);font-weight:700;">S+ 100分</span></div>
+            <div style="color:var(--muted);margin:6px 0;">✨ 海斗特殊加成：5v5 多人灼烧减 CD 翻倍</div>
+            <button class="btn-sm" style="width:100%;" onclick="go('champion-detail','navigateTo','?id=brand&mode=live (已写入 LIVE_SESSION)')">✓ 我拿了这张（写回实时对局）</button>
+          </div>
+        `;
+      } else if (cur === 'combos') {
+        sc.innerHTML = `
+          <div class="mini-card">
+            <div style="display:flex;justify-content:space-between;"><strong>炼狱无限烧烤流</strong><span style="color:var(--cyan-bright);">🎯 打多坦克</span></div>
+            <div style="margin:6px 0;color:var(--prismatic);">核心：炼狱导管 + 魔法飞弹</div>
+            <div>适配英雄：<button class="btn-sm" style="padding:2px 8px;" onclick="go('champion-detail','navigateTo','?id=brand')">布兰德 →</button></div>
+            <div style="color:var(--muted);margin-top:6px;">🟢 v16.24 · UTC+8 · 👍 318 / 👎 12（踩-赞&gt;50 自动下架）</div>
+          </div>
+        `;
+      } else if (cur === 'mine') {
+        sc.innerHTML = `
+          <div class="mini-card" style="text-align:center;">
+            <strong>常用英雄 3</strong> · <strong>记录对局 12</strong> · <strong style="color:var(--cyan-bright);">胜率 75%</strong>
+          </div>
+          <button class="btn-gold-sm" style="width:100%;margin-bottom:10px;" onclick="go('match-add','navigateTo','手动新增战报')">🏆 记录对局 &amp; 生成天胡战报海报</button>
+          <div class="mini-card" style="cursor:pointer;" onclick="go('champion-detail','navigateTo','?id=brand')">★ 常用收藏：布兰德（T0 · 57.6%） →</div>
+          <button class="btn-sm" style="width:100%;" onclick="go('admin-review','navigateTo','打开维护者审核台')">🛠️ 维护者审核台 →</button>
+        `;
+      } else if (cur === 'match-add') {
+        sc.innerHTML = `
+          <div class="mini-card" style="border:2px solid var(--gold);">
+            <div style="color:var(--gold);">天胡爽局战报 Canvas 2D 海报</div>
+            <h3 style="margin:6px 0;color:var(--gold-bright);">布兰德 · VICTORY [S+ 天胡战神]</h3>
+            <div style="color:var(--cyan-bright);font-weight:700;font-size:15px;">KDA 18 / 3 / 24</div>
+            <div style="margin-top:6px;color:var(--prismatic);">[棱彩] 炼狱导管 / [棱彩] 珠光护手 / [黄金] 魔法飞弹</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button class="btn-sm">转发给开黑群</button>
+            <button class="btn-gold-sm">保存到相册</button>
+          </div>
+        `;
+      } else if (cur === 'admin-review') {
+        sc.innerHTML = `
+          <div class="mini-card" style="border-color:var(--cyan);">
+            <strong>🛠️ 维护者审核台</strong>（ADMIN_OPENIDS 白名单鉴权）
+          </div>
+          <div class="mini-card">自动移除阈值（踩 - 赞 &gt; N）：<strong>50</strong></div>
+          <div class="mini-card">已锁定下架项：<code>build_old_demo</code> <button class="btn-sm" style="float:right;padding:2px 8px;">恢复上架</button></div>
+          <div class="mini-card">待审玩家投喂：派克无敌连斩流 <button class="btn-gold-sm" style="float:right;padding:2px 8px;">通过上线</button></div>
+        `;
+      }
+    }
+
+    render();
+    renderOfflineSchema();
+  </script>
+</body>
+</html>

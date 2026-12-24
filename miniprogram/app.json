@@ -1,0 +1,53 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/augments/index",
+    "pages/combos/index",
+    "pages/mine/index",
+    "pages/champion-detail/index",
+    "pages/match-add/index",
+    "pages/admin-review/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "backgroundColor": "#070E1A",
+    "navigationBarBackgroundColor": "#0A1428",
+    "navigationBarTitleText": "海斗助手",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#6E7F96",
+    "selectedColor": "#C8AA6E",
+    "backgroundColor": "#091224",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "英雄榜",
+        "iconPath": "assets/tabs/hero.png",
+        "selectedIconPath": "assets/tabs/hero-active.png"
+      },
+      {
+        "pagePath": "pages/augments/index",
+        "text": "海克斯",
+        "iconPath": "assets/tabs/hextech.png",
+        "selectedIconPath": "assets/tabs/hextech-active.png"
+      },
+      {
+        "pagePath": "pages/combos/index",
+        "text": "黑科技",
+        "iconPath": "assets/tabs/combo.png",
+        "selectedIconPath": "assets/tabs/combo-active.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "assets/tabs/mine.png",
+        "selectedIconPath": "assets/tabs/mine-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

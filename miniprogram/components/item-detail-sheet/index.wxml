@@ -1,0 +1,34 @@
+<view class="item-sheet-mask" wx:if="{{visible && item}}" catchtap="onClose">
+  <view class="item-sheet-box" catchtap="noop">
+    <view class="item-sheet-handle" />
+    <view class="item-sheet-top">
+      <view class="item-icon-frame">
+        <image class="item-big-icon" src="{{iconUrl}}" mode="aspectFill" />
+      </view>
+      <view class="item-meta">
+        <view class="item-title-line">
+          <text class="item-full-name">{{item.name}}</text>
+          <text class="item-cat-pill">{{displayCategory}}</text>
+        </view>
+        <view class="item-sub-line">
+          <text class="item-cost">💰 {{item.cost}} 金币</text>
+          <text class="item-short" wx:if="{{item.shortTag}}">简称：{{item.shortTag}}</text>
+        </view>
+      </view>
+      <view class="item-close-hit" bindtap="onClose">×</view>
+    </view>
+
+    <view class="item-note-banner" wx:if="{{item.note}}">
+      ⚡ 海斗联动要点：{{item.note}}
+    </view>
+
+    <view class="item-desc-box">
+      <text class="item-desc-txt">{{displayDesc}}</text>
+    </view>
+
+    <view class="item-actions">
+      <view class="btn-outline item-act-btn" bindtap="onCopyName">📋 复制装备全名</view>
+      <view class="btn-gold item-act-btn" bindtap="onClose">知道了</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,257 @@
+<view class="page-container">
+  <!-- 顶部版本状态 & 快捷入口 -->
+  <view class="hero-header">
+    <view>
+      <text class="brand-title">海克斯大乱斗助手</text>
+      <text class="brand-sub">v{{patchVersion}} · {{updatedAt}}</text>
+    </view>
+    <view class="header-actions">
+      <view class="pill-btn {{compareMode ? 'pill-btn-active' : ''}}" bindtap="onToggleCompareMode">
+        🎲 {{compareMode ? '退出对比' : '摇骰子对比'}}
+      </view>
+      <view class="pill-btn pill-cyan" bindtap="onGoAugmentDecision">📷 识三选一</view>
+    </view>
+  </view>
+
+  <!-- 进行中对局一键恢复悬浮条 -->
+  <view class="live-resume-bar" wx:if="{{liveBanner}}" bindtap="onResumeLiveMatch">
+    <view class="live-resume-left">
+      <view class="avatar-box live-mini-avatar">
+        <text class="avatar-fallback">{{liveBanner.title[0]}}</text>
+        <image class="avatar-img" src="{{liveBanner.avatarUrl}}" mode="aspectFill" />
+      </view>
+      <view class="live-resume-meta">
+        <view class="live-resume-head">
+          <text class="live-pulse-dot">⚡ 进行中</text>
+          <text class="live-champ-name">{{liveBanner.title}}</text>
+        </view>
+        <text class="live-resume-sub">{{liveBanner.summaryText}}</text>
+      </view>
+    </view>
+    <view class="live-resume-actions">
+      <view class="live-act-go">继续 →</view>
+      <view class="live-act-settle" catchtap="onSettleLiveMatch">战报</view>
+      <view class="live-act-end" catchtap="onEndLiveMatch">×</view>
+    </view>
+  </view>
+
+  <!-- 极速搜索框 -->
+  <view class="search-bar">
+    <text class="search-icon">⌕</text>
+    <input
+      class="search-input"
+      placeholder="搜英雄 / 黑话 / 首字母（如 火男、VN、ys、ez）"
+      placeholder-class="search-placeholder"
+      value="{{query}}"
+      bindinput="onSearchInput"
+    />
+    <text class="search-clear" wx:if="{{query}}" bindtap="onClearSearch">清空</text>
+  </view>
+
+  <!-- 摇骰子对比提示条 -->
+  <view class="compare-banner" wx:if="{{compareMode}}">
+    <view class="compare-left">
+      <text class="compare-tip">选人 40 秒决策：点选 2~4 个候选英雄（已选 {{compareIds.length}}/4）</text>
+      <view class="compare-chips" wx:if="{{compareList.length > 0}}">
+        <text class="compare-chip" wx:for="{{compareList}}" wx:key="id">{{item.title}}</text>
+      </view>
+    </view>
+    <view class="compare-go" bindtap="onOpenCompareResult">立即对比</view>
+  </view>
+
+  <!-- 首屏常用收藏 & 最近浏览秒点栏 -->
+  <view class="quick-access-box" wx:if="{{!query && quickChampions.length > 0}}">
+    <view class="quick-head">
+      <text class="quick-lbl">★ 常用 & 最近</text>
+      <text class="quick-hint">{{compareMode ? '点头像直接加入/取消对比' : '零打字 1 秒进攻略'}}</text>
+    </view>
+    <scroll-view class="quick-scroll" scroll-x>
+      <view class="quick-row">
+        <view
+          class="quick-item {{item.isCompareSelected ? 'quick-selected' : ''}}"
+          wx:for="{{quickChampions}}"
+          wx:key="id"
+          bindtap="onTapChampion"
+          data-id="{{item.id}}"
+        >
+          <view class="avatar-box quick-avatar">
+            <text class="avatar-fallback">{{item.title[0]}}</text>
+            <image class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill" />
+            <text class="quick-fav-star" wx:if="{{item.isFavorite}}">★</text>
+            <text class="quick-cmp-tick" wx:if="{{compareMode && item.isCompareSelected}}">✓</text>
+          </view>
+          <text class="quick-name">{{item.title}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 定位筛选 + 视图切换 -->
+  <view class="toolbar-row">
+    <scroll-view class="filter-scroll role-scroll" scroll-x>
+      <view
+        class="filter-pill {{activeRole === item.key ? 'active' : ''}}"
+        wx:for="{{roleFilters}}"
+        wx:key="key"
+        bindtap="onSelectRole"
+        data-role="{{item.key}}"
+      >
+        {{item.label}}
+      </view>
+    </scroll-view>
+    <view class="view-toggle">
+      <text
+        class="vt-btn {{viewMode === 'tier' ? 'active' : ''}}"
+        bindtap="onSwitchView"
+        data-mode="tier"
+      >榜单</text>
+      <text
+        class="vt-btn {{viewMode === 'grid' ? 'active' : ''}}"
+        bindtap="onSwitchView"
+        data-mode="grid"
+      >速查</text>
+    </view>
+  </view>
+
+  <!-- 强度榜模式 -->
+  <view wx:if="{{viewMode === 'tier'}}">
+    <view
+      class="hex-card champ-row {{item.isCompareSelected ? 'champ-selected' : ''}}"
+      hover-class="hex-card-hover"
+      wx:for="{{champions}}"
+      wx:key="id"
+      bindtap="onTapChampion"
+      data-id="{{item.id}}"
+    >
+      <view class="avatar-box champ-avatar">
+        <text class="avatar-fallback">{{item.title[0]}}</text>
+        <image class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill" lazy-load />
+      </view>
+
+      <view class="champ-info">
+        <view class="champ-name-row">
+          <text class="champ-title">{{item.title}}</text>
+          <text class="champ-subname">{{item.name}}</text>
+          <tier-tag tier="{{item.tier}}" />
+        </view>
+        <text class="champ-liner">{{item.oneLiner}}</text>
+        <view class="champ-meta-row">
+          <text class="meta-tag">{{item.roleText}}</text>
+          <text class="meta-buff">伤害 {{item.aramBuff.damageDealt}} · 承伤 {{item.aramBuff.damageTaken}}</text>
+        </view>
+      </view>
+
+      <view class="champ-stat">
+        <text class="winrate">{{item.winRate}}%</text>
+        <text class="stat-label">胜率</text>
+        <text class="check-mark" wx:if="{{compareMode}}">{{item.isCompareSelected ? '✓ 已选' : '+ 对比'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 极速网格模式 -->
+  <view class="champ-grid" wx:if="{{viewMode === 'grid'}}">
+    <view
+      class="grid-card {{item.isCompareSelected ? 'champ-selected' : ''}}"
+      hover-class="hex-card-hover"
+      wx:for="{{champions}}"
+      wx:key="id"
+      bindtap="onTapChampion"
+      data-id="{{item.id}}"
+    >
+      <view class="avatar-box grid-avatar">
+        <text class="avatar-fallback">{{item.title[0]}}</text>
+        <image class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill" lazy-load />
+      </view>
+      <text class="grid-name">{{item.title}}</text>
+      <view class="grid-meta">
+        <text class="grid-tier">{{item.tier}}</text>
+        <text class="grid-wr">{{item.winRate}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{champions.length === 0}}">
+    <text class="empty-icon">🔍</text>
+    <text class="empty-title">没有找到匹配的英雄</text>
+    <text class="empty-desc">试试输入别名或首字母，例如 火男 / VN / ys / ez</text>
+  </view>
+
+  <!-- 摇骰子横向对比弹窗 -->
+  <view class="modal-mask" wx:if="{{showCompareModal}}" catchtap="onCloseCompareModal">
+    <view class="modal-box safe-sheet-bottom" catchtap="noop">
+      <view class="modal-head">
+        <text class="modal-title">🎲 摇骰子英雄横向对比</text>
+        <text class="modal-close" bindtap="onCloseCompareModal">关闭</text>
+      </view>
+
+      <!-- 队友阵容体检栏 -->
+      <view class="ally-check-bar">
+        <view class="ally-head">
+          <text class="ally-lbl">队友阵容体检（已选 {{allyList.length}}/4）：</text>
+          <text class="ally-add" bindtap="onOpenAllyPicker">+ 添加队友</text>
+        </view>
+        <view class="ally-chips" wx:if="{{allyList.length > 0}}">
+          <text
+            class="ally-chip"
+            wx:for="{{allyList}}"
+            wx:key="id"
+            bindtap="onRemoveAlly"
+            data-id="{{item.id}}"
+          >{{item.title}} ×</text>
+        </view>
+        <view class="team-warnings" wx:if="{{compareResult.teamWarnings.length > 0}}">
+          <text class="warn-line" wx:for="{{compareResult.teamWarnings}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+
+      <view class="best-pick-box">
+        <text class="best-pick-label">综合推荐首选</text>
+        <text class="best-pick-text">{{compareResult.bestPickReason}}</text>
+      </view>
+
+      <scroll-view class="compare-cards-scroll" scroll-x>
+        <view class="compare-cards-row">
+          <view
+            class="cmp-card {{item.id === compareResult.bestPickId ? 'cmp-best' : ''}}"
+            wx:for="{{compareList}}"
+            wx:key="id"
+          >
+            <text class="cmp-crown" wx:if="{{item.id === compareResult.bestPickId}}">★ 推荐锁它</text>
+            <view class="avatar-box cmp-avatar">
+              <text class="avatar-fallback">{{item.title[0]}}</text>
+              <image class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill" />
+            </view>
+            <text class="cmp-name">{{item.title}}</text>
+            <view class="cmp-kv">
+              <text class="cmp-k">版本梯度</text>
+              <text class="cmp-v gold">{{item.tier}} · {{item.winRate}}%</text>
+            </view>
+            <view class="cmp-kv">
+              <text class="cmp-k">乱斗暗改</text>
+              <text class="cmp-v">攻 {{item.aramBuff.damageDealt}} / 守 {{item.aramBuff.damageTaken}}</text>
+            </view>
+            <view class="cmp-kv">
+              <text class="cmp-k">爽感上限</text>
+              <text class="cmp-v cyan">{{item.funIndex}} / 5 ★</text>
+            </view>
+            <view class="cmp-kv">
+              <text class="cmp-k">定位难度</text>
+              <text class="cmp-v">{{item.roleText}} · {{item.difficulty}}</text>
+            </view>
+            <view class="cmp-btn" bindtap="onJumpDetailFromCompare" data-id="{{item.id}}">
+              进入实时对局 →
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <champion-picker
+    visible="{{showAllyPicker}}"
+    title="选择已确定的队友英雄"
+    bind:select="onSelectAlly"
+    bind:close="onCloseAllyPicker"
+  />
+</view>
