@@ -121,13 +121,12 @@ async function run() {
 
   // 3. 全部 TS / JS / MJS 语法解析校验 + 全量小程序页面/组件/服务运行时模块链接校验
   const tsFiles = walkFiles(path.join(ROOT, 'miniprogram'), ['.ts']);
-  const codeFiles = [
-    ...tsFiles,
+  const jsAndMjsFiles = [
     ...walkFiles(path.join(ROOT, 'cloudfunctions'), ['.js']),
     ...walkFiles(path.join(ROOT, 'scripts'), ['.mjs']),
     ...walkFiles(path.join(ROOT, '.agents/skills'), ['.mjs']),
   ];
-  for (const cf of codeFiles) {
+  for (const cf of jsAndMjsFiles) {
     execFileSync(process.execPath, ['--check', cf]);
   }
   globalThis.App = () => {};
@@ -148,7 +147,7 @@ async function run() {
   }
   loadingRelPath = '';
   passed++;
-  console.log(`[PASS 3] Node 语法与全量模块加载校验通过 (${codeFiles.length} TS/JS/MJS files)`);
+  console.log(`[PASS 3] Node 语法与全量模块加载校验通过 (${tsFiles.length + jsAndMjsFiles.length} TS/JS/MJS files)`);
 
   // 4. 版本号分段比较与严格东八区时间单测
   const { comparePatchVersion, formatUtc8Time } = await import(
