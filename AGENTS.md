@@ -4,9 +4,9 @@
 
 ## 1. 核心目录职责
 
-- `miniprogram/`：小程序前端代码（深蓝暗金 + 奥术青荧光设计体系，内置离线种子与无损缓存迁移 `services/schemaMigration.ts`）。
+- `miniprogram/`：小程序前端代码（深蓝暗金 + 奥术青荧光设计体系，内置全量官网离线图鉴 `data/officialCatalog.ts` 与无损缓存迁移 `services/schemaMigration.ts`）。
 - `cloudfunctions/`：微信云函数（`getMetaIndex`、`recognizeAugments`、`submitCombo`、`voteTarget`、`syncUserData`、`adminReview`）。
-- `scripts/sync_pipeline/`：Riot Data Dragon + CommunityDragon 版本快照同步、Patch Diff 审计与多源草稿采集脚本。
+- `scripts/sync_pipeline/`：Riot Data Dragon + CommunityDragon 版本快照同步（`sync_meta.mjs`）、全量官网离线内置图鉴与云词库编译器（`build_offline_catalog.mjs`）、Patch Diff 审计与多源草稿采集脚本。
 - `scripts/run_tests.mjs`：全仓静态扫描、交叉引用校验与页面状态机自动化单元测试（Node 24 原生执行）。
 
 ## 2. 黑科技流派与英雄攻略扩充（必读 Skill）
@@ -16,6 +16,7 @@
 - Skill 入口：[`.agents/skills/hextech-curator/SKILL.md`](./.agents/skills/hextech-curator/SKILL.md)
 - 采前盘点脚本：`node .agents/skills/hextech-curator/scripts/inspect_repo_state.mjs`
 - 版本筛查与三档置信度分流注入脚本：`node .agents/skills/hextech-curator/scripts/curate_data.mjs`
+- 官网快照刷新离线全量内置图鉴与云函数词库：`node scripts/sync_pipeline/build_offline_catalog.mjs`
 
 **严禁**跳过版本快照核验直接轻信网络抓取结果，也**严禁**手工只改单一数据表导致 `miniprogram/data/*.ts` 与 `cloudfunctions/adminReview/index.js` 词库不一致：
 - `>= 80` 分且无风险项 → 自动进入正式流派库 `miniprogram/data/combos.ts`

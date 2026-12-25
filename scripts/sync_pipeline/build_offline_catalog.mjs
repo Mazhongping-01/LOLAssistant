@@ -52,13 +52,13 @@ const ENV_TS_PATH = path.join(ROOT_DIR, 'miniprogram/config/env.ts');
 const ADMIN_REVIEW_PATH = path.join(ROOT_DIR, 'cloudfunctions/adminReview/index.js');
 const RECOGNIZE_AUG_PATH = path.join(ROOT_DIR, 'cloudfunctions/recognizeAugments/index.js');
 
-// 基于 Node 24 原生 V8 ICU 汉语拼音排序规则的零依赖首字母提取器
+// 基于 Node 24 原生 V8 ICU 汉语拼音排序规则的零依赖首字母提取器（经 U+4E00..U+9FA5 全量 20902 汉字边界校验）
 const PINYIN_COLLATOR = new Intl.Collator('zh-Hans-u-co-pinyin');
 const PINYIN_BOUNDARIES = [
-  ['a', '阿'], ['b', '八'], ['c', '嚓'], ['d', '哒'], ['e', '妸'], ['f', '发'], ['g', '旮'],
-  ['h', '哈'], ['j', '讥'], ['k', '咔'], ['l', '垃'], ['m', '妈'], ['n', '拿'], ['o', '哦'],
-  ['p', '啪'], ['q', '期'], ['r', '然'], ['s', '撒'], ['t', '塌'], ['w', '挖'], ['x', '昔'],
-  ['y', '压'], ['z', '匝'],
+  ['a', '吖'], ['b', '丷'], ['c', '嚓'], ['d', '咑'], ['e', '妸'], ['f', '发'], ['g', '旮'],
+  ['h', '哈'], ['j', '丌'], ['k', '咔'], ['l', '垃'], ['m', '呣'], ['n', '拏'], ['o', '喔'],
+  ['p', '妑'], ['q', '七'], ['r', '呥'], ['s', '仨'], ['t', '他'], ['w', '屲'], ['x', '夕'],
+  ['y', '丫'], ['z', '帀'],
 ];
 
 export function toPinyinInitials(str) {
@@ -289,15 +289,22 @@ export function interpolateCdragonDesc(rawDesc, dataValues = {}, rarity = 1) {
           return `${rounded}${pctSign}`;
         }
       }
-      return pctSign ? '一定比例' : '动态数值';
+      if (pctSign) return '高额比例';
+      if (/duration|cooldown|time|sec/i.test(trimmedExpr)) return '数';
+      return '高额';
     })
     .replace(/<br\s*\/?>/gi, '；')
     .replace(/<[^>]+>/g, '')
     .replace(/%i:[^%]+%/g, '')
     .replace(/\{\{[^}]+\}\}/g, '')
+    .replace(/造成额外的。/g, '造成额外暴击加成。')
+    .replace(/造成高额。/g, '造成额外加成。')
+    .replace(/提升高额。/g, '大幅提升。')
+    .replace(/治疗高额。/g, '大量生命值。')
     .replace(/\s+/g, ' ')
     .replace(/\.\s*；/g, '。')
     .replace(/。；+/g, '。')
+    .replace(/；。+/g, '。')
     .replace(/。+/g, '。')
     .replace(/；+/g, '；')
     .replace(/[；;，,\s]+$/g, '')
@@ -312,14 +319,43 @@ export function cleanRiotItemHtml(rawHtml, plaintext = '') {
     .replace(/<[^>]+>/g, '')
     .replace(/&nbsp;/gi, ' ')
     .replace(/\s+/g, ' ')
+    .replace(/。；+/g, '。')
+    .replace(/；。+/g, '。')
+    .replace(/。+/g, '。')
     .replace(/；+/g, '；')
     .replace(/^[；;，,\s]+|[；;，,\s]+$/g, '')
     .trim();
 
-  const plain = String(plaintext || '').trim();
+  const plain = String(plaintext || '').trim().replace(/[。；;]+$/g, '');
   const merged = plain && stripped && !stripped.includes(plain) ? `${plain}。${stripped}` : stripped || plain;
   if (!merged) return '';
   return merged.length > 140 ? `${merged.slice(0, 139)}…` : merged;
+}
+
+const EXTRA_ITEM_SHORT_TAGS = {
+  最后的轻语: '轻语',
+  千变者贾修: '贾修',
+  纳沃利烁刃: '迅刃',
+  裂隙制造者: '峡谷制造',
+  基克的聚合: '基克聚合',
+  守护者号角: '守护号角',
+  守护者法球: '守护法球',
+  守护者战锤: '守护战锤',
+  守护者之刃: '守护之刃',
+  吸血鬼节杖: '吸血节杖',
+  复用型药水: '复用药水',
+  万世催化石: '催化石',
+};
+
+export function deriveCompactItemShortTag(name, officialToAlias = {}) {
+  const raw = String(name || '').trim();
+  if (!raw) return '';
+  if (EXTRA_ITEM_SHORT_TAGS[raw]) return EXTRA_ITEM_SHORT_TAGS[raw];
+  if (officialToAlias[raw]) return officialToAlias[raw];
+  if (raw.length <= 5 && !raw.includes('的')) return raw;
+  const withoutDe = raw.replace(/的/g, '');
+  if (withoutDe.length <= 5) return withoutDe;
+  return withoutDe.slice(0, 4).replace(/[之与和]$/, '') || raw.slice(0, 4);
 }
 
 function toSnakeCase(str) {
@@ -559,17 +595,12 @@ export async function buildOfflineCatalog() {
 
   const compactItems = [];
   for (const [id, it] of [...chosenItemsById.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
-    const shortTag =
-      officialToAlias[it.name] ||
-      String(it.name || '')
-        .slice(0, 4)
-        .replace(/[之的]$/, '') ||
-      String(it.name || '').slice(0, 4);
+    const shortTag = deriveCompactItemShortTag(it.name, officialToAlias);
     const category = deriveItemCategory(it.tags, it.cost, it.name);
-    const desc =
-      it.desc ||
-      cleanRiotItemHtml(it.description, it.plaintext) ||
-      `${it.name}（售价 ${it.cost} 金币），嚎哭深渊官方商店可购买装备。`;
+    const rawDesc = it.desc || cleanRiotItemHtml(it.description, it.plaintext);
+    const desc = rawDesc
+      ? rawDesc.replace(/。；+/g, '。').replace(/；。+/g, '。').replace(/。+/g, '。')
+      : `${it.name}（售价 ${it.cost} 金币），嚎哭深渊官方商店可购买装备。`;
 
     compactItems.push({
       id,

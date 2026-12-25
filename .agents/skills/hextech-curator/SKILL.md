@@ -75,8 +75,9 @@ Read [references/payload-schema.md](./references/payload-schema.md) for the exac
    - **Medium Confidence (`55 ~ 79` pts, or capped at `75` due to risk flags)** → Routed to `miniprogram/data/stagedSubmissions.ts` (`STAGED_SUBMISSIONS`), immediately visible in Mini Program **「我的 → 🛠️ 维护者审核台」**.
    - **Low Confidence (`< 55` pts or hard veto)** → Discarded; recorded only in `scripts/sync_pipeline/output/curation-audit-report.json`.
 
-For **Mode 4 (Patch Rollover Audit)** after running `node scripts/sync_pipeline/sync_meta.mjs`, execute:
+For **Mode 4 (Patch Rollover Audit & Full Official Offline Catalog Refresh)** after running `node scripts/sync_pipeline/sync_meta.mjs`, execute:
 ```bash
+node scripts/sync_pipeline/build_offline_catalog.mjs
 node .agents/skills/hextech-curator/scripts/curate_data.mjs --mode patch-audit
 ```
 

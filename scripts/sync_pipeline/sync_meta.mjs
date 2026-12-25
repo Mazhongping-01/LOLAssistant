@@ -605,7 +605,12 @@ async function main() {
     partype: c.partype || '',
   }));
 
-  const { cleanRiotItemHtml, interpolateCdragonDesc, buildOfflineCatalog } = await import(
+  const {
+    cleanRiotItemHtml,
+    deriveCompactItemShortTag,
+    interpolateCdragonDesc,
+    buildOfflineCatalog,
+  } = await import(
     pathToFileURL(path.join(ROOT_DIR, 'scripts/sync_pipeline/build_offline_catalog.mjs')).href
   );
 
@@ -615,7 +620,7 @@ async function main() {
       aramItems[id] = {
         id,
         name: item.name,
-        shortTag: item.name.slice(0, 4).replace(/[之的]$/, '') || item.name.slice(0, 4),
+        shortTag: deriveCompactItemShortTag(item.name),
         cost: item.gold.total,
         plaintext: item.plaintext || '',
         desc: cleanRiotItemHtml(item.description, item.plaintext),

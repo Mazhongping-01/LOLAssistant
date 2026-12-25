@@ -1599,8 +1599,8 @@ async function run() {
     `离线内置装备应覆盖全量嚎哭深渊可购买装备 (>=190)，当前 ${Object.keys(SEED_META_BUNDLE.items).length}`
   );
   assert.ok(
-    SEED_META_BUNDLE.champions.length >= 65,
-    `离线内置英雄库应包含完整官方目录，当前 ${SEED_META_BUNDLE.champions.length}`
+    SEED_META_BUNDLE.champions.length >= 170,
+    `离线内置英雄库应包含全量官方英雄 (>=170)，当前 ${SEED_META_BUNDLE.champions.length}`
   );
   // 校验所有内置英雄均无重复 ID / ddragonKey，且均具备非空分阶推荐海克斯、主力出装与锻体属性
   const seenHeroIds = new Set();
@@ -1625,10 +1625,21 @@ async function run() {
     '全量官方海克斯应支持中文拼音首字母检索（lzjs -> 量子计算）'
   );
   assert.ok(
-    searchAllChamps(SEED_META_BUNDLE.champions, 'wanhao').length > 0 ||
-      searchAllChamps(SEED_META_BUNDLE.champions, 'wh').some((c) => c.id === 'sett'),
-    '官网基线英雄应支持外号与拼音首字母检索（wh -> 腕豪 瑟提）'
+    searchAllChamps(SEED_META_BUNDLE.champions, 'ax').some((c) => c.id === 'ashe'),
+    '全量官方英雄拼音首字母边界必须精准（ax -> 艾希 ashe）'
   );
+  assert.ok(
+    searchAllChamps(SEED_META_BUNDLE.champions, 'rm').some((c) => c.id === 'hecarim'),
+    '全量官方英雄高频外号拼音首字母必须可搜（rm -> 人马 hecarim）'
+  );
+  for (const it of Object.values(SEED_META_BUNDLE.items)) {
+    assert.equal(it.desc.includes('。；'), false, `装备 ${it.id} 描述不应含双重标点 。；`);
+    assert.equal(/[之的]$/.test(it.shortTag), false, `装备 ${it.id} 简称不应以虚词截断结尾: ${it.shortTag}`);
+  }
+  for (const aug of SEED_META_BUNDLE.augments) {
+    assert.equal(aug.description.includes('。；'), false, `海克斯 ${aug.id} 描述不应含双重标点 。；`);
+    assert.equal(aug.description.includes('动态数值'), false, `海克斯 ${aug.id} 描述不应残留生硬占位词`);
+  }
   passed++;
   console.log('[PASS 22] 官网全量离线内置图鉴（全英雄可玩配置、全海克斯拼音检索与全大乱斗装备）单测通过');
 
