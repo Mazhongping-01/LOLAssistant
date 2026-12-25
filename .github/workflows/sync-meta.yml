@@ -31,13 +31,16 @@ jobs:
           WX_CLOUD_ENV: ${{ secrets.WX_CLOUD_ENV }}
         run: node scripts/sync_pipeline/sync_meta.mjs
 
-      - name: Persist Updated Baseline Snapshot
+      - name: Run Full Automated Test Gate
+        run: node scripts/run_tests.mjs
+
+      - name: Persist Updated Baseline Snapshot & Offline Official Catalog
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add scripts/sync_pipeline/state/prev-snapshot.json
+          git add scripts/sync_pipeline/state/prev-snapshot.json miniprogram/data/officialCatalog.ts miniprogram/config/env.ts cloudfunctions/adminReview/index.js cloudfunctions/recognizeAugments/index.js
           if ! git diff --staged --quiet; then
-            git commit -m "chore(data): update baseline patch snapshot"
+            git commit -m "chore(data): sync full official Riot & CommunityDragon offline catalog"
             git push
           fi
 

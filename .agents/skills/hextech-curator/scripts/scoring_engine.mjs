@@ -342,6 +342,7 @@ export function buildCuratorContext({ seedBundle, snapshot, diffReport = null, c
     for (const sc of snapshot.champions) {
       if (sc && sc.id && !existingIds.has(sc.id)) {
         const roles = (sc.tags || []).map((t) => roleTagMap[t]).filter(Boolean);
+        const isManaless = sc.partype ? !/法力/.test(sc.partype) : false;
         officialChamps.push({
           id: sc.id,
           ddragonKey: sc.ddragonKey || sc.id,
@@ -350,7 +351,7 @@ export function buildCuratorContext({ seedBundle, snapshot, diffReport = null, c
           aliases: [sc.title, sc.name],
           pinyin: sc.id,
           roles: roles.length > 0 ? roles : ['fighter'],
-          manaless: false,
+          manaless: isManaless,
           pureAdZeroAp: false,
         });
       }
@@ -395,7 +396,14 @@ export function resolveChampionRef(ref, ctx) {
   for (const ch of ctx.seedBundle.champions) {
     const keys = [ch.id, ch.ddragonKey, ch.title, ch.name, ...(ch.aliases || [])].map(cleanTextKey);
     if (keys.includes(clean)) {
-      const traits = SEED_HERO_TRAITS[ch.id] || { manaless: false, pureAdZeroAp: false };
+      const dirMatch = ctx.officialChamps.find(
+        (oc) => oc.id === ch.id || cleanTextKey(oc.ddragonKey) === cleanTextKey(ch.ddragonKey)
+      );
+      const traits =
+        SEED_HERO_TRAITS[ch.id] ||
+        (dirMatch
+          ? { manaless: Boolean(dirMatch.manaless), pureAdZeroAp: Boolean(dirMatch.pureAdZeroAp) }
+          : { manaless: false, pureAdZeroAp: false });
       return {
         found: true,
         inSeed: true,

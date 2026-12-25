@@ -8,13 +8,14 @@ export const APP_CONFIG = {
    * 数据结构版本号（整数递增，与游戏补丁号解耦）
    * 每次代码迭代新增/调整字段时 +1，触发本地缓存与旧记录无损增量补全
    */
-  CURRENT_SCHEMA_VERSION: 4,
+  CURRENT_SCHEMA_VERSION: 5,
 
   /**
-   * 当前内置游戏补丁版本标识
+   * 当前内置游戏补丁版本标识与完整 Data Dragon 资源版本号
    */
   LOCAL_PATCH_VERSION: '16.24',
-  LOCAL_UPDATED_AT_CST: '2026-12-25 18:23 UTC+8',
+  DDRAGON_VERSION: '16.24.1',
+  LOCAL_UPDATED_AT_CST: '2026-12-25 07:50 UTC+8',
 
   /**
    * 默认赞踩自动移除阈值：dislikes - likes > 50 时软移除（云端 meta_config 可随时覆盖）
@@ -66,5 +67,8 @@ export function getChampionSplashUrl(ddragonKey: string): string {
 }
 
 export function getItemIconUrl(itemId: string): string {
-  return `${APP_CONFIG.ITEM_ICON_BASE}/${itemId}.png`;
+  if (/^\d{4}$/.test(itemId)) {
+    return `${APP_CONFIG.ITEM_ICON_BASE}/${itemId}.png`;
+  }
+  return `https://ddragon.leagueoflegends.com/cdn/${APP_CONFIG.DDRAGON_VERSION}/img/item/${itemId}.png`;
 }

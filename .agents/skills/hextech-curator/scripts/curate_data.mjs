@@ -332,9 +332,12 @@ export function processCurationPayload({
     );
   };
 
-  // 支持独立定点扩充新英雄（即使本次没有附带新流派）
+  // 支持独立定点扩充新英雄或将官网基线英雄升级为手工精修卡（即使本次没有附带新流派）
   for (const [heroId, { guide, resolved }] of explicitHeroGuides.entries()) {
-    if (!resolved.inSeed && !newChampionsToBackfill.has(heroId)) {
+    const isAutoOfficialBaseline = Boolean(
+      resolved.champion?.builds?.[0]?.id?.endsWith('_official')
+    );
+    if ((!resolved.inSeed || isAutoOfficialBaseline) && !newChampionsToBackfill.has(heroId)) {
       // 校验显式传入的出装装备均为大乱斗合法装备
       let heroValid = true;
       for (const b of guide.builds || []) {
@@ -403,7 +406,7 @@ export function processCurationPayload({
 
       if (heroValid) {
         const card = synthesizeFullChampionCard({
-          directoryEntry: resolved.directoryEntry,
+          directoryEntry: resolved.directoryEntry || resolved.champion,
           explicitGuide: guide,
           combo: null,
           ctx,

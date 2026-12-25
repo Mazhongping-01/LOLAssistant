@@ -597,12 +597,17 @@ async function main() {
   ]);
 
   const champions = Object.values(champRaw.data || {}).map((c) => ({
-    id: c.id.toLowerCase(),
+    id: c.id === 'MonkeyKing' ? 'wukong' : c.id.toLowerCase(),
     ddragonKey: c.id,
     name: c.name,
     title: c.title,
     tags: c.tags || [],
+    partype: c.partype || '',
   }));
+
+  const { cleanRiotItemHtml, interpolateCdragonDesc, buildOfflineCatalog } = await import(
+    pathToFileURL(path.join(ROOT_DIR, 'scripts/sync_pipeline/build_offline_catalog.mjs')).href
+  );
 
   const aramItems = {};
   for (const [id, item] of Object.entries(itemRaw.data || {})) {
@@ -610,8 +615,11 @@ async function main() {
       aramItems[id] = {
         id,
         name: item.name,
-        shortTag: item.name.slice(0, 4),
+        shortTag: item.name.slice(0, 4).replace(/[之的]$/, '') || item.name.slice(0, 4),
         cost: item.gold.total,
+        plaintext: item.plaintext || '',
+        desc: cleanRiotItemHtml(item.description, item.plaintext),
+        tags: item.tags || [],
       };
     }
   }
@@ -624,6 +632,8 @@ async function main() {
       apiName: a.apiName || '',
       name: a.name || '',
       desc: a.desc || '',
+      cleanDesc: interpolateCdragonDesc(a.desc, a.dataValues || {}),
+      dataValues: a.dataValues || {},
       rarity: a.rarity,
       iconSmall: a.iconSmall || '',
     }));
@@ -706,6 +716,9 @@ async function main() {
   }
 
   fs.writeFileSync(PREV_SNAPSHOT, JSON.stringify(currentSnapshot, null, 2), 'utf8');
+
+  // 将最新全量官方数据同步刷新进离线内置图鉴与云函数词库
+  await buildOfflineCatalog();
 
   const diffOutPath = path.join(OUT_DIR, 'patch-diff-report.json');
   const draftsOutPath = path.join(OUT_DIR, 'combo-drafts.json');

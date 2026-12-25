@@ -1587,6 +1587,52 @@ async function run() {
   passed++;
   console.log('[PASS 21] 三维加权相似度、差异装转备选、审核台并入按钮与待审池双孤证合流转正单测通过');
 
+  // 22. 官网全量离线内置图鉴（不等云端上线即内置全英雄、全可选海克斯、全嚎哭深渊可购装备与拼音检索）单测
+  const { searchChampions: searchAllChamps, searchAugments: searchAllAugs } = await import(
+    pathToFileURL(path.join(ROOT, 'miniprogram/services/search.ts')).href
+  );
+  assert.ok(
+    SEED_META_BUNDLE.augments.length >= 190,
+    `离线内置海克斯应覆盖全量官方可选符文 (>=190)，当前 ${SEED_META_BUNDLE.augments.length}`
+  );
+  assert.ok(
+    Object.keys(SEED_META_BUNDLE.items).length >= 190,
+    `离线内置装备应覆盖全量嚎哭深渊可购买装备 (>=190)，当前 ${Object.keys(SEED_META_BUNDLE.items).length}`
+  );
+  assert.ok(
+    SEED_META_BUNDLE.champions.length >= 65,
+    `离线内置英雄库应包含完整官方目录，当前 ${SEED_META_BUNDLE.champions.length}`
+  );
+  // 校验所有内置英雄均无重复 ID / ddragonKey，且均具备非空分阶推荐海克斯、主力出装与锻体属性
+  const seenHeroIds = new Set();
+  const seenHeroKeys = new Set();
+  for (const ch of SEED_META_BUNDLE.champions) {
+    assert.equal(seenHeroIds.has(ch.id), false, `英雄 ID 不得重复: ${ch.id}`);
+    assert.equal(seenHeroKeys.has(ch.ddragonKey.toLowerCase()), false, `ddragonKey 不得重复: ${ch.ddragonKey}`);
+    seenHeroIds.add(ch.id);
+    seenHeroKeys.add(ch.ddragonKey.toLowerCase());
+    assert.ok(ch.builds.length >= 1, `英雄 ${ch.id} 必须内置至少 1 套海斗出装`);
+    assert.ok(ch.anvilPriorities.length >= 2, `英雄 ${ch.id} 必须内置锻体属性优先级`);
+    assert.ok(
+      ch.recommendedAugments.prismatic.length > 0 &&
+        ch.recommendedAugments.gold.length > 0 &&
+        ch.recommendedAugments.silver.length > 0,
+      `英雄 ${ch.id} 必须内置三品阶海克斯推荐`
+    );
+  }
+  // 校验新增官方海克斯支持拼音首字母检索（如“量子计算” -> lzjs，“死亡之环” -> swzh）
+  assert.ok(
+    searchAllAugs(SEED_META_BUNDLE.augments, 'lzjs').some((a) => a.name === '量子计算'),
+    '全量官方海克斯应支持中文拼音首字母检索（lzjs -> 量子计算）'
+  );
+  assert.ok(
+    searchAllChamps(SEED_META_BUNDLE.champions, 'wanhao').length > 0 ||
+      searchAllChamps(SEED_META_BUNDLE.champions, 'wh').some((c) => c.id === 'sett'),
+    '官网基线英雄应支持外号与拼音首字母检索（wh -> 腕豪 瑟提）'
+  );
+  passed++;
+  console.log('[PASS 22] 官网全量离线内置图鉴（全英雄可玩配置、全海克斯拼音检索与全大乱斗装备）单测通过');
+
   console.log(`\n🎉 全部 ${passed} 组自动化测试通过！`);
 }
 
