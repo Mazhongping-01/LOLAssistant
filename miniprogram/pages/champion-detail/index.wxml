@@ -1,4 +1,5 @@
-<view class="detail-page" wx:if="{{champion}}">
+<view class="detail-page">
+  <block wx:if="{{champion}}">
   <!-- 顶部官方原画横幅 -->
   <view class="splash-banner">
     <image class="splash-bg" src="{{splashUrl}}" mode="aspectFill" />
@@ -46,7 +47,7 @@
     </view>
 
     <!-- ==================== 模式 1：全局推荐模式 ==================== -->
-    <block wx:if="{{viewMode === 'global'}}">
+    <view hidden="{{viewMode !== 'global'}}">
       <view class="hex-card one-liner-card">
         <text class="liner-text">{{champion.oneLiner}}</text>
       </view>
@@ -214,10 +215,10 @@
           <text class="tip-txt">{{item}}</text>
         </view>
       </view>
-    </block>
+    </view>
 
     <!-- ==================== 模式 2：实时对局伴侣模式 ==================== -->
-    <block wx:if="{{viewMode === 'live'}}">
+    <view hidden="{{viewMode !== 'live'}}">
       <!-- 1. 已选海克斯 4 槽位 -->
       <view class="hex-card">
         <view class="live-card-head">
@@ -332,7 +333,7 @@
           <text class="aug-rec-reason">{{item.reason}}</text>
         </view>
       </view>
-    </block>
+    </view>
 
     <!-- 底部悬浮双操作 -->
     <view class="bottom-cta-row">
@@ -409,4 +410,5 @@
     item="{{previewItem}}"
     bind:close="onCloseItemSheet"
   />
+  </block>
 </view>

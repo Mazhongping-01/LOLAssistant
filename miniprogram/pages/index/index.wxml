@@ -114,7 +114,7 @@
   </view>
 
   <!-- 强度榜模式 -->
-  <view wx:if="{{viewMode === 'tier'}}">
+  <view hidden="{{viewMode !== 'tier'}}">
     <view
       class="hex-card champ-row {{item.isCompareSelected ? 'champ-selected' : ''}}"
       hover-class="hex-card-hover"
@@ -150,23 +150,25 @@
   </view>
 
   <!-- 极速网格模式 -->
-  <view class="champ-grid" wx:if="{{viewMode === 'grid'}}">
-    <view
-      class="grid-card {{item.isCompareSelected ? 'champ-selected' : ''}}"
-      hover-class="hex-card-hover"
-      wx:for="{{champions}}"
-      wx:key="id"
-      bindtap="onTapChampion"
-      data-id="{{item.id}}"
-    >
-      <view class="avatar-box grid-avatar">
-        <text class="avatar-fallback">{{item.title[0]}}</text>
-        <image class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill" lazy-load />
-      </view>
-      <text class="grid-name">{{item.title}}</text>
-      <view class="grid-meta">
-        <text class="grid-tier">{{item.tier}}</text>
-        <text class="grid-wr">{{item.winRate}}%</text>
+  <view hidden="{{viewMode !== 'grid'}}">
+    <view class="champ-grid">
+      <view
+        class="grid-card {{item.isCompareSelected ? 'champ-selected' : ''}}"
+        hover-class="hex-card-hover"
+        wx:for="{{champions}}"
+        wx:key="id"
+        bindtap="onTapChampion"
+        data-id="{{item.id}}"
+      >
+        <view class="avatar-box grid-avatar">
+          <text class="avatar-fallback">{{item.title[0]}}</text>
+          <image class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill" lazy-load />
+        </view>
+        <text class="grid-name">{{item.title}}</text>
+        <view class="grid-meta">
+          <text class="grid-tier">{{item.tier}}</text>
+          <text class="grid-wr">{{item.winRate}}%</text>
+        </view>
       </view>
     </view>
   </view>

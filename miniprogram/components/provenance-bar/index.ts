@@ -61,9 +61,20 @@ Component({
       targetType: VoteRecord['targetType'],
       provenance: DataProvenance | null
     ) {
+      const patch: Record<string, any> = {};
       if (targetId) {
-        const vote = getVoteState(targetId, targetType || 'combo');
-        this.setData({ vote });
+        const latest = getVoteState(targetId, targetType || 'combo');
+        const prev = this.data.vote;
+        const voteSame =
+          prev &&
+          prev.targetId === latest.targetId &&
+          prev.likes === latest.likes &&
+          prev.dislikes === latest.dislikes &&
+          prev.myVote === latest.myVote &&
+          prev.status === latest.status;
+        if (!voteSame) {
+          patch.vote = latest;
+        }
       }
       if (provenance) {
         const map: Record<string, { label: string; cls: string }> = {
@@ -74,11 +85,18 @@ Component({
         };
         const info = map[provenance.freshness] || map.current;
         const sourceText = (provenance.sources || []).map((s) => s.label).join(' · ');
-        this.setData({
-          freshnessLabel: info.label,
-          freshnessClass: info.cls,
-          sourceText,
-        });
+        if (
+          this.data.freshnessLabel !== info.label ||
+          this.data.freshnessClass !== info.cls ||
+          this.data.sourceText !== sourceText
+        ) {
+          patch.freshnessLabel = info.label;
+          patch.freshnessClass = info.cls;
+          patch.sourceText = sourceText;
+        }
+      }
+      if (Object.keys(patch).length > 0) {
+        this.setData(patch);
       }
     },
   },
@@ -88,7 +106,17 @@ Component({
       const { targetId, targetType } = this.properties;
       if (!targetId) return;
       const latest = getVoteState(targetId, (targetType || 'combo') as VoteRecord['targetType']);
-      this.setData({ vote: latest });
+      const prev = this.data.vote;
+      const unchanged =
+        prev &&
+        prev.targetId === latest.targetId &&
+        prev.likes === latest.likes &&
+        prev.dislikes === latest.dislikes &&
+        prev.myVote === latest.myVote &&
+        prev.status === latest.status;
+      if (!unchanged) {
+        this.setData({ vote: latest });
+      }
       if (emitIfRemoved && latest.status === 'auto_removed') {
         this.triggerEvent('removed', { targetId });
       }
@@ -101,7 +129,18 @@ Component({
 
       const gamePatch = (provenance as DataProvenance | null)?.gamePatch || '16.24';
       const next = await submitVote(targetId, targetType as VoteRecord['targetType'], val, gamePatch);
-      this.setData({ vote: next });
+      const prev = this.data.vote;
+      const alreadyRemoved = prev?.status === 'auto_removed';
+      const unchanged =
+        prev &&
+        prev.targetId === next.targetId &&
+        prev.likes === next.likes &&
+        prev.dislikes === next.dislikes &&
+        prev.myVote === next.myVote &&
+        prev.status === next.status;
+      if (!unchanged) {
+        this.setData({ vote: next });
+      }
 
       if (next.status === 'auto_removed') {
         wx.showToast({
@@ -109,7 +148,9 @@ Component({
           icon: 'none',
           duration: 2400,
         });
-        this.triggerEvent('removed', { targetId });
+        if (!alreadyRemoved) {
+          this.triggerEvent('removed', { targetId });
+        }
       } else if (next.myVote === 1) {
         wx.showToast({ title: '已点赞', icon: 'none', duration: 900 });
       } else if (next.myVote === -1) {

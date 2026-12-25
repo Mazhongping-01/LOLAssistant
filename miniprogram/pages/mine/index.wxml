@@ -48,25 +48,27 @@
   </view>
 
   <!-- 常用英雄网格 -->
-  <view class="fav-grid" wx:if="{{activeTab === 'favorites'}}">
-    <view
-      class="fav-card"
-      wx:for="{{favorites}}"
-      wx:key="id"
-      bindtap="onTapChampion"
-      data-id="{{item.id}}"
-    >
-      <view class="avatar-box fav-avatar">
-        <text class="avatar-fallback">{{item.title[0]}}</text>
-        <image class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill" />
+  <view hidden="{{activeTab !== 'favorites'}}">
+    <view class="fav-grid">
+      <view
+        class="fav-card"
+        wx:for="{{favorites}}"
+        wx:key="id"
+        bindtap="onTapChampion"
+        data-id="{{item.id}}"
+      >
+        <view class="avatar-box fav-avatar">
+          <text class="avatar-fallback">{{item.title[0]}}</text>
+          <image class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill" />
+        </view>
+        <text class="fav-name">{{item.title}}</text>
+        <text class="fav-tier">{{item.tier}} · {{item.winRate}}%</text>
       </view>
-      <text class="fav-name">{{item.title}}</text>
-      <text class="fav-tier">{{item.tier}} · {{item.winRate}}%</text>
     </view>
   </view>
 
   <!-- 对局记录列表 -->
-  <view wx:if="{{activeTab === 'matches'}}">
+  <view hidden="{{activeTab !== 'matches'}}">
     <view class="hex-card match-card" wx:for="{{matches}}" wx:key="id">
       <view class="match-top">
         <view class="match-left">

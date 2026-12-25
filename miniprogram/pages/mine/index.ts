@@ -37,6 +37,10 @@ Page({
     winRateText: '--',
   },
 
+  onLoad() {
+    this.refreshAll();
+  },
+
   async onShow() {
     this.refreshAll();
     if (isCloudEnabled()) {
@@ -45,19 +49,40 @@ Page({
     }
   },
 
-  refreshAll() {
+  refreshAll(force = false) {
+    const cloudEnabled = isCloudEnabled();
     const bundle = getMetaBundleSync();
+    const threshold = getNetDislikesThreshold();
+    const favIds = getFavoriteIds();
+    const rawMatches = getMatchRecords();
+
+    const nextSig = JSON.stringify([
+      cloudEnabled,
+      bundle.patchVersion,
+      bundle.updatedAt,
+      bundle.champions.length,
+      threshold,
+      favIds,
+      rawMatches.map(
+        (m) =>
+          `${m.id}:${m.updatedAt || m.createdAt}:${m.result}:${m.kills}:${m.deaths}:${m.assists}:${m.note || ''}`
+      ),
+    ]);
+
+    if (!force && (this as any)._lastRenderSig === nextSig) {
+      return;
+    }
+    (this as any)._lastRenderSig = nextSig;
+
     const allChamps = getActiveChampions();
     const champMap = new Map(allChamps.map((c) => [c.id, c]));
     const augMap = new Map(getAllAugments().map((a) => [a.id, a]));
 
-    const favIds = getFavoriteIds();
     const favorites = favIds
       .map((id) => champMap.get(id))
       .filter((c): c is Champion => Boolean(c))
       .map((c) => ({ ...c, avatarUrl: getChampionAvatarUrl(c.ddragonKey) }));
 
-    const rawMatches = getMatchRecords();
     const wins = rawMatches.filter((m) => m.result === 'win').length;
     const winRateText = rawMatches.length > 0 ? `${Math.round((wins / rawMatches.length) * 100)}%` : '--';
 
@@ -76,10 +101,10 @@ Page({
     });
 
     this.setData({
-      cloudEnabled: isCloudEnabled(),
+      cloudEnabled,
       patchVersion: bundle.patchVersion,
       updatedAt: bundle.updatedAt,
-      netDislikesThreshold: getNetDislikesThreshold(),
+      netDislikesThreshold: threshold,
       favorites,
       matches,
       totalMatches: rawMatches.length,
@@ -88,7 +113,9 @@ Page({
   },
 
   onSwitchTab(e: WechatMiniprogram.TouchEvent<{ tab: 'favorites' | 'matches' }>) {
-    this.setData({ activeTab: e.currentTarget.dataset.tab });
+    const nextTab = e.currentTarget.dataset.tab;
+    if (nextTab === this.data.activeTab) return;
+    this.setData({ activeTab: nextTab });
   },
 
   onTapChampion(e: WechatMiniprogram.TouchEvent<{ id: string }>) {
@@ -124,7 +151,7 @@ Page({
     wx.showLoading({ title: '检查更新中...' });
     await Promise.all([preloadMetaData(true), pullUserDataFromCloud()]);
     wx.hideLoading();
-    this.refreshAll();
+    this.refreshAll(true);
     wx.showToast({
       title: isCloudEnabled() ? '已同步云端最新数据与个人战绩' : '当前为本地模式（配置云环境后可跨设备同步）',
       icon: 'none',

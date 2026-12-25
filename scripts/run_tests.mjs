@@ -114,6 +114,7 @@ async function run() {
     assert.ok(!content.includes('.indexOf('), `${rel} 存在 WXML 不支持的 .indexOf() 调用`);
     assert.ok(!/wx:key="[^"]+\.[^"]+"/.test(content), `${rel} 存在嵌套路径 wx:key`);
     assert.ok(!/(?:catchtap|bindtap)=""/.test(content), `${rel} 存在空字符串事件绑定`);
+    assert.ok(!/<block\b[^>]*\bhidden=/.test(content), `${rel} 禁止在虚拟标签 <block> 上使用 hidden 属性`);
   }
   passed++;
   console.log(`[PASS 2] WXML 静态扫描通过 (${wxmlFiles.length} templates clean)`);
@@ -130,11 +131,14 @@ async function run() {
   }
   globalThis.App = () => {};
   const pageRegistry = new Map();
+  const componentRegistry = new Map();
   let loadingRelPath = '';
   globalThis.Page = (opts) => {
     if (loadingRelPath) pageRegistry.set(loadingRelPath, opts);
   };
-  globalThis.Component = () => {};
+  globalThis.Component = (opts) => {
+    if (loadingRelPath) componentRegistry.set(loadingRelPath, opts);
+  };
   const sharedApp = { globalData: { selectedDecisionChampionId: '' } };
   globalThis.getApp = () => sharedApp;
   for (const tf of tsFiles) {
@@ -864,7 +868,9 @@ async function run() {
     const inst = {
       ...def,
       data: structuredClone(def.data || {}),
+      setDataCount: 0,
       setData(patch, cb) {
+        this.setDataCount += 1;
         Object.assign(this.data, patch);
         if (typeof cb === 'function') cb();
       },
@@ -936,6 +942,120 @@ async function run() {
   }
   passed++;
   console.log('[PASS 18] 同步草稿幂等去重与页面级 LiveSession 状态机边界单测通过');
+
+  // 19. 页面切换防闪烁优化校验：原生深色底板、单帧合并 setData、Tab 脏检查零重绘与真实变更即时响应
+  assert.equal(appJson.window.backgroundColor, '#070E1A');
+  assert.equal(appJson.window.backgroundColorTop, '#070E1A');
+  assert.equal(appJson.window.backgroundColorBottom, '#070E1A');
+
+  const appWxss = fs.readFileSync(path.join(ROOT, 'miniprogram/app.wxss'), 'utf8');
+  assert.ok(
+    /\[hidden\]\s*\{\s*display:\s*none\s*!important;/.test(appWxss),
+    'app.wxss 必须声明 [hidden] { display: none !important; } 防止 grid/flex 覆盖'
+  );
+  assert.ok(appWxss.includes('avatarFallbackReveal'), 'app.wxss 应包含头像首字母延迟渐显规则');
+
+  // 19a) 英雄详情页：onLoad + 紧接的 onShow 仅触发 1 次合并 setData，首帧完整填充全局与实时数据
+  saveLiveSession({
+    championId: 'brand',
+    ownedAugmentIds: ['infernal_conduit'],
+    enemyComps: ['tanks'],
+  });
+  const detailPerf = mountPage('miniprogram/pages/champion-detail/index.ts');
+  detailPerf.onLoad({ id: 'brand', mode: 'live' });
+  detailPerf.onShow();
+  assert.equal(detailPerf.setDataCount, 1, '英雄详情页首次打开（onLoad + onShow）应合并为单次 setData');
+  assert.equal(detailPerf.data.champion?.id, 'brand');
+  assert.ok(detailPerf.data.resolvedBuilds.length > 0);
+  assert.ok(detailPerf.data.liveResult && detailPerf.data.liveCoreItems.length > 0);
+  detailPerf.onSwitchMode({ currentTarget: { dataset: { mode: 'live' } } });
+  assert.equal(detailPerf.setDataCount, 1, '重复点击当前激活模式不应触发冗余 setData');
+  detailPerf.onSwitchMode({ currentTarget: { dataset: { mode: 'global' } } });
+  assert.equal(detailPerf.setDataCount, 2, '切换模式仅更新 viewMode 单字段');
+
+  // 19b) 四个底部 Tab 页：onLoad + onShow + 无数据变化重复切 Tab 仅 1 次 setData；底层状态变化后立即响应
+  const idxPerf = mountPage('miniprogram/pages/index/index.ts');
+  idxPerf.onLoad();
+  idxPerf.onShow();
+  idxPerf.onShow();
+  assert.equal(idxPerf.setDataCount, 1, '首页无数据变化反复切 Tab 应保持 0 冗余 setData');
+  assert.equal(idxPerf.data.liveBanner?.championId, 'brand');
+  clearLiveSession();
+  idxPerf.onShow();
+  assert.equal(idxPerf.setDataCount, 2, '底层实时会话清空后切回首页必须立即更新');
+  assert.equal(idxPerf.data.liveBanner, null);
+
+  const augPerf = mountPage('miniprogram/pages/augments/index.ts');
+  augPerf.onLoad();
+  augPerf.onShow();
+  augPerf.onShow();
+  assert.equal(augPerf.setDataCount, 1, '海克斯页首次打开与无变更切回仅执行 1 次合并 setData');
+  assert.ok(augPerf.data.codexList.length > 0);
+  saveLiveSession({
+    championId: 'jinx',
+    ownedAugmentIds: ['dual_wield'],
+    enemyComps: ['tanks'],
+  });
+  augPerf.onShow();
+  assert.equal(augPerf.setDataCount, 2, '新对局会话产生后切回海克斯页应立即同步新英雄');
+  assert.equal(augPerf.data.selectedChampion?.id, 'jinx');
+
+  const combosPerf = mountPage('miniprogram/pages/combos/index.ts');
+  combosPerf.onLoad();
+  combosPerf.onShow();
+  combosPerf.onShow();
+  assert.equal(combosPerf.setDataCount, 1, '黑科技流派页无变更切回不应触发冗余 setData');
+  assert.equal(combosPerf.data.hasLiveSession, true);
+  combosPerf.onToggleMatchLive();
+  assert.equal(combosPerf.data.onlyMatchLive, true);
+  assert.equal(combosPerf.setDataCount, 3, '开启匹配本局后更新筛选结果');
+  clearLiveSession();
+  combosPerf.onShow();
+  assert.equal(combosPerf.setDataCount, 4, '实时会话变更后切回流派页应立即刷新并自动复位 onlyMatchLive');
+  assert.equal(combosPerf.data.hasLiveSession, false);
+  assert.equal(combosPerf.data.onlyMatchLive, false);
+  combosPerf.onShow();
+  assert.equal(combosPerf.setDataCount, 4, 'onlyMatchLive 自动复位后再次切回不得触发二次冗余 setData');
+
+  const minePerf = mountPage('miniprogram/pages/mine/index.ts');
+  minePerf.onLoad();
+  await minePerf.onShow();
+  await minePerf.onShow();
+  assert.equal(minePerf.setDataCount, 1, '我的页无变更切回不应触发冗余 setData');
+  await toggleFavorite('jinx');
+  await minePerf.onShow();
+  assert.equal(minePerf.setDataCount, 2, '收藏变更后切回我的页应立即刷新');
+  await toggleFavorite('jinx');
+
+  // 19c) provenance-bar 组件：属性观察器单次合并 setData 且票数未变时跳过重绘
+  const provDef = componentRegistry.get('miniprogram/components/provenance-bar/index.ts');
+  assert.ok(provDef, '应捕获 provenance-bar 组件定义');
+  const provInst = {
+    properties: {
+      targetId: 'combo_burn_conduit',
+      targetType: 'combo',
+      provenance: SEED_META_BUNDLE.combos[0].provenance,
+    },
+    data: structuredClone(provDef.data || {}),
+    setDataCount: 0,
+    setData(patch) {
+      this.setDataCount += 1;
+      Object.assign(this.data, patch);
+    },
+    triggerEvent() {},
+  };
+  provDef.observers['targetId, targetType, provenance'].call(
+    provInst,
+    provInst.properties.targetId,
+    provInst.properties.targetType,
+    provInst.properties.provenance
+  );
+  assert.equal(provInst.setDataCount, 1, 'provenance-bar 首次属性注入应合并为 1 次 setData');
+  provDef.methods.syncVoteFromStore.call(provInst, false);
+  assert.equal(provInst.setDataCount, 1, '票数未发生变化时 pageLifetimes.show 不应重复 setData');
+
+  passed++;
+  console.log('[PASS 19] 页面切换防闪烁优化（单帧合并渲染、Tab 脏检查零重绘与即时响应）单测通过');
 
   console.log(`\n🎉 全部 ${passed} 组自动化测试通过！`);
 }

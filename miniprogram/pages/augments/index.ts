@@ -1,6 +1,11 @@
 import { getChampionAvatarUrl } from '../../config/env';
 import { callCloudFunction, isCloudEnabled } from '../../services/cloud';
-import { getActiveChampions, getAllAugments, getChampionById } from '../../services/dataService';
+import {
+  getActiveChampions,
+  getAllAugments,
+  getChampionById,
+  getMetaBundleSync,
+} from '../../services/dataService';
 import { evaluateAugmentDecision, rankAugmentsForPicker } from '../../services/engine';
 import type { RankedPickerAugment } from '../../services/engine';
 import { fuzzyMatchAugmentFromOcr, searchAugments, searchChampions } from '../../services/search';
@@ -40,6 +45,14 @@ function buildEnemyCompViews(selected: EnemyCompTag[]): EnemyCompView[] {
     ...opt,
     active: selected.includes(opt.key),
   }));
+}
+
+function areStringArraysEqual(a: readonly string[], b: readonly string[]): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) return false;
+  }
+  return true;
 }
 
 Page({
@@ -86,80 +99,171 @@ Page({
   },
 
   onLoad() {
-    this.refreshCodex();
+    this.syncPageState(true);
   },
 
   onShow() {
+    this.syncPageState(false);
+  },
+
+  buildDecisionPatch(
+    selectedChampion: (Champion & { avatarUrl: string }) | null,
+    slotAugmentIds: string[],
+    ownedAugmentIds: string[],
+    selectedEnemyComps: EnemyCompTag[],
+    allAugs: Augment[] = getAllAugments()
+  ) {
+    const map = new Map(allAugs.map((a) => [a.id, a]));
+    const slotAugments = slotAugmentIds.map((id) => (id ? map.get(id) || null : null));
+    const ownedAugments = ownedAugmentIds
+      .map((id) => map.get(id))
+      .filter((a): a is Augment => Boolean(a));
+    const filledIds = slotAugmentIds.filter(Boolean);
+
+    const evaluation =
+      filledIds.length > 0
+        ? evaluateAugmentDecision(
+            selectedChampion,
+            filledIds,
+            ownedAugmentIds,
+            allAugs,
+            selectedEnemyComps
+          )
+        : null;
+
+    return {
+      slotAugments,
+      ownedAugments,
+      hasFilledCandidate: filledIds.length > 0,
+      evaluation,
+    };
+  },
+
+  buildCodexList(
+    codexQuery: string,
+    codexTier: 'all' | AugmentTier,
+    onlySpecialBonus: boolean,
+    allAugs: Augment[] = getAllAugments()
+  ): Augment[] {
+    let list = searchAugments(allAugs, codexQuery);
+    if (codexTier !== 'all') {
+      list = list.filter((a) => a.tier === codexTier);
+    }
+    if (onlySpecialBonus) {
+      list = list.filter((a) => Boolean(a.specialBonuses && a.specialBonuses.length > 0));
+    }
+    const order = { prismatic: 0, gold: 1, silver: 2 };
+    list.sort((a, b) => order[a.tier] - order[b.tier] || b.baseScore - a.baseScore);
+    return list;
+  },
+
+  syncPageState(force = false) {
     const app = getApp<{ selectedDecisionChampionId?: string }>();
-    const pendingChampId = app.globalData?.selectedDecisionChampionId;
+    const pendingChampId = app.globalData?.selectedDecisionChampionId || '';
     const liveSession = getLiveSession();
 
     const champId = pendingChampId || liveSession?.championId || this.data.selectedChampion?.id || '';
-    if (pendingChampId) {
+    if (pendingChampId && app.globalData) {
       app.globalData.selectedDecisionChampionId = '';
     }
 
     const isSameLiveHero = Boolean(liveSession && liveSession.championId === champId);
-    const ownedIds = isSameLiveHero ? liveSession!.ownedAugmentIds || [] : [];
+    const ownedIds = isSameLiveHero ? [...(liveSession!.ownedAugmentIds || [])] : [];
     const shouldClearStaleEnemies =
       !isSameLiveHero && (Boolean(this.data.boundLiveHeroId) || Boolean(pendingChampId));
     const enemyComps = isSameLiveHero
-      ? liveSession!.enemyComps || []
+      ? [...(liveSession!.enemyComps || [])]
       : shouldClearStaleEnemies
       ? []
       : this.data.selectedEnemyComps;
 
-    if (champId) {
-      const champ = getChampionById(champId);
-      if (champ) {
-        this.setData(
-          {
-            boundLiveHeroId: isSameLiveHero ? champId : '',
-            selectedChampion: { ...champ, avatarUrl: getChampionAvatarUrl(champ.ddragonKey) },
-            ownedAugmentIds: ownedIds,
-            selectedEnemyComps: enemyComps,
-            enemyCompViews: buildEnemyCompViews(enemyComps),
-          },
-          () => this.recomputeDecision()
-        );
-      }
-    } else {
-      this.setData(
-        {
-          boundLiveHeroId: '',
-          ownedAugmentIds: [],
-          selectedEnemyComps: enemyComps,
-          enemyCompViews: buildEnemyCompViews(enemyComps),
-        },
-        () => this.recomputeDecision()
+    const resolvedChamp = champId ? getChampionById(champId) : undefined;
+    const nextBoundLiveHeroId = resolvedChamp && isSameLiveHero ? champId : '';
+    const nextChampId = resolvedChamp ? resolvedChamp.id : this.data.selectedChampion?.id || '';
+
+    const bundle = getMetaBundleSync();
+    const allAugs = getAllAugments();
+    const metaSig = `${bundle.patchVersion}|${bundle.updatedAt}|${allAugs.length}`;
+    const codexSig = `${metaSig}|${this.data.codexQuery}|${this.data.codexTier}|${this.data.onlySpecialBonus}`;
+
+    const decisionUnchanged =
+      !force &&
+      (this as any)._lastMetaSig === metaSig &&
+      this.data.boundLiveHeroId === nextBoundLiveHeroId &&
+      (this.data.selectedChampion?.id || '') === nextChampId &&
+      areStringArraysEqual(this.data.ownedAugmentIds, ownedIds) &&
+      areStringArraysEqual(this.data.selectedEnemyComps, enemyComps);
+
+    const codexUnchanged =
+      !force &&
+      (this as any)._lastCodexSig === codexSig &&
+      this.data.codexList.length > 0;
+
+    if (decisionUnchanged && codexUnchanged) {
+      return;
+    }
+
+    const patch: Record<string, any> = {};
+
+    if (!decisionUnchanged) {
+      const nextSelectedChampion = resolvedChamp
+        ? { ...resolvedChamp, avatarUrl: getChampionAvatarUrl(resolvedChamp.ddragonKey) }
+        : this.data.selectedChampion;
+
+      (this as any)._lastMetaSig = metaSig;
+      Object.assign(patch, {
+        boundLiveHeroId: nextBoundLiveHeroId,
+        ...(resolvedChamp ? { selectedChampion: nextSelectedChampion } : {}),
+        ownedAugmentIds: ownedIds,
+        selectedEnemyComps: enemyComps,
+        enemyCompViews: buildEnemyCompViews(enemyComps),
+        ...this.buildDecisionPatch(
+          nextSelectedChampion,
+          this.data.slotAugmentIds,
+          ownedIds,
+          enemyComps,
+          allAugs
+        ),
+      });
+    }
+
+    if (!codexUnchanged) {
+      (this as any)._lastCodexSig = codexSig;
+      patch.codexList = this.buildCodexList(
+        this.data.codexQuery,
+        this.data.codexTier,
+        this.data.onlySpecialBonus,
+        allAugs
       );
     }
-    this.refreshCodex();
+
+    this.setData(patch);
   },
 
-  persistLiveContext(nextOwnedIds: string[], nextEnemyComps: EnemyCompTag[]) {
+  persistLiveContext(nextOwnedIds: string[], nextEnemyComps: EnemyCompTag[]): string {
     const champ = this.data.selectedChampion;
-    if (!champ) return;
+    if (!champ) return this.data.boundLiveHeroId;
     const cleanOwned = nextOwnedIds.filter(Boolean);
     if (cleanOwned.length === 0 && nextEnemyComps.length === 0) {
       const curr = getLiveSession();
       if (curr && curr.championId === champ.id) {
         clearLiveSession();
       }
-      this.setData({ boundLiveHeroId: '' });
-      return;
+      return '';
     }
     saveLiveSession({
       championId: champ.id,
       ownedAugmentIds: cleanOwned,
       enemyComps: nextEnemyComps,
     });
-    this.setData({ boundLiveHeroId: champ.id });
+    return champ.id;
   },
 
   onSwitchTab(e: WechatMiniprogram.TouchEvent<{ tab: 'decision' | 'codex' }>) {
+    const nextTab = e.currentTarget.dataset.tab;
+    if (nextTab === this.data.activeTab) return;
     triggerTapHaptic('light');
-    this.setData({ activeTab: e.currentTarget.dataset.tab });
+    this.setData({ activeTab: nextTab });
   },
 
   onSwitchSlotCount(e: WechatMiniprogram.TouchEvent<{ count: string }>) {
@@ -170,14 +274,17 @@ Page({
     const nextIds = [...this.data.slotAugmentIds];
     while (nextIds.length < count) nextIds.push('');
     const trimmed = nextIds.slice(0, count);
-    this.setData(
-      {
-        slotCount: count,
-        frameGuides: count === 4 ? [1, 2, 3, 4] : [1, 2, 3],
-        slotAugmentIds: trimmed,
-      },
-      () => this.recomputeDecision()
-    );
+    this.setData({
+      slotCount: count,
+      frameGuides: count === 4 ? [1, 2, 3, 4] : [1, 2, 3],
+      slotAugmentIds: trimmed,
+      ...this.buildDecisionPatch(
+        this.data.selectedChampion,
+        trimmed,
+        this.data.ownedAugmentIds,
+        this.data.selectedEnemyComps
+      ),
+    });
   },
 
   onOpenChampPicker() {
@@ -196,20 +303,19 @@ Page({
     recordRecentChampion(champ.id);
     const live = getLiveSession();
     const isSame = Boolean(live && live.championId === champ.id);
-    const ownedIds = isSame ? live!.ownedAugmentIds || [] : [];
-    const enemyComps = isSame ? live!.enemyComps || [] : [];
+    const ownedIds = isSame ? [...(live!.ownedAugmentIds || [])] : [];
+    const enemyComps = isSame ? [...(live!.enemyComps || [])] : [];
+    const nextChamp = { ...champ, avatarUrl: getChampionAvatarUrl(champ.ddragonKey) };
 
-    this.setData(
-      {
-        boundLiveHeroId: isSame ? champ.id : '',
-        selectedChampion: { ...champ, avatarUrl: getChampionAvatarUrl(champ.ddragonKey) },
-        ownedAugmentIds: ownedIds,
-        selectedEnemyComps: enemyComps,
-        enemyCompViews: buildEnemyCompViews(enemyComps),
-        showChampPicker: false,
-      },
-      () => this.recomputeDecision()
-    );
+    this.setData({
+      boundLiveHeroId: isSame ? champ.id : '',
+      selectedChampion: nextChamp,
+      ownedAugmentIds: ownedIds,
+      selectedEnemyComps: enemyComps,
+      enemyCompViews: buildEnemyCompViews(enemyComps),
+      showChampPicker: false,
+      ...this.buildDecisionPatch(nextChamp, this.data.slotAugmentIds, ownedIds, enemyComps),
+    });
   },
 
   refreshPickerAugments() {
@@ -312,30 +418,50 @@ Page({
       if (!nextOwned.includes(augId) && nextOwned.length < 4) {
         nextOwned.push(augId);
       }
-      this.persistLiveContext(nextOwned, this.data.selectedEnemyComps);
-      this.setData({ ownedAugmentIds: nextOwned, showAugPicker: false }, () =>
-        this.recomputeDecision()
-      );
+      const nextBoundId = this.persistLiveContext(nextOwned, this.data.selectedEnemyComps);
+      this.setData({
+        boundLiveHeroId: nextBoundId,
+        ownedAugmentIds: nextOwned,
+        showAugPicker: false,
+        ...this.buildDecisionPatch(
+          this.data.selectedChampion,
+          this.data.slotAugmentIds,
+          nextOwned,
+          this.data.selectedEnemyComps
+        ),
+      });
       return;
     }
 
     const nextIds = [...this.data.slotAugmentIds];
     nextIds[this.data.pickingSlotIndex] = augId;
-    this.setData(
-      {
-        slotAugmentIds: nextIds,
-        showAugPicker: false,
-      },
-      () => this.recomputeDecision()
-    );
+    this.setData({
+      slotAugmentIds: nextIds,
+      showAugPicker: false,
+      ...this.buildDecisionPatch(
+        this.data.selectedChampion,
+        nextIds,
+        this.data.ownedAugmentIds,
+        this.data.selectedEnemyComps
+      ),
+    });
   },
 
   onRemoveOwnedAugment(e: WechatMiniprogram.TouchEvent<{ id: string }>) {
     triggerTapHaptic('light');
     const id = e.currentTarget.dataset.id;
     const nextOwned = this.data.ownedAugmentIds.filter((x) => x !== id);
-    this.persistLiveContext(nextOwned, this.data.selectedEnemyComps);
-    this.setData({ ownedAugmentIds: nextOwned }, () => this.recomputeDecision());
+    const nextBoundId = this.persistLiveContext(nextOwned, this.data.selectedEnemyComps);
+    this.setData({
+      boundLiveHeroId: nextBoundId,
+      ownedAugmentIds: nextOwned,
+      ...this.buildDecisionPatch(
+        this.data.selectedChampion,
+        this.data.slotAugmentIds,
+        nextOwned,
+        this.data.selectedEnemyComps
+      ),
+    });
   },
 
   onToggleEnemyComp(e: WechatMiniprogram.TouchEvent<{ tag: EnemyCompTag }>) {
@@ -345,14 +471,18 @@ Page({
     const idx = next.indexOf(tag);
     if (idx >= 0) next.splice(idx, 1);
     else next.push(tag);
-    this.persistLiveContext(this.data.ownedAugmentIds, next);
-    this.setData(
-      {
-        selectedEnemyComps: next,
-        enemyCompViews: buildEnemyCompViews(next),
-      },
-      () => this.recomputeDecision()
-    );
+    const nextBoundId = this.persistLiveContext(this.data.ownedAugmentIds, next);
+    this.setData({
+      boundLiveHeroId: nextBoundId,
+      selectedEnemyComps: next,
+      enemyCompViews: buildEnemyCompViews(next),
+      ...this.buildDecisionPatch(
+        this.data.selectedChampion,
+        this.data.slotAugmentIds,
+        this.data.ownedAugmentIds,
+        next
+      ),
+    });
   },
 
   onClearSlot(e: WechatMiniprogram.TouchEvent<{ index: number }>) {
@@ -360,43 +490,41 @@ Page({
     const index = Number(e.currentTarget.dataset.index);
     const nextIds = [...this.data.slotAugmentIds];
     nextIds[index] = '';
-    this.setData({ slotAugmentIds: nextIds }, () => this.recomputeDecision());
+    this.setData({
+      slotAugmentIds: nextIds,
+      ...this.buildDecisionPatch(
+        this.data.selectedChampion,
+        nextIds,
+        this.data.ownedAugmentIds,
+        this.data.selectedEnemyComps
+      ),
+    });
   },
 
   onResetCandidateSlots() {
     triggerTapHaptic('light');
     const empty = this.data.slotCount === 4 ? ['', '', '', ''] : ['', '', ''];
-    this.setData({ slotAugmentIds: empty, recognizeEngineNote: '' }, () =>
-      this.recomputeDecision()
-    );
+    this.setData({
+      slotAugmentIds: empty,
+      recognizeEngineNote: '',
+      ...this.buildDecisionPatch(
+        this.data.selectedChampion,
+        empty,
+        this.data.ownedAugmentIds,
+        this.data.selectedEnemyComps
+      ),
+    });
   },
 
   recomputeDecision() {
-    const allAugs = getAllAugments();
-    const map = new Map(allAugs.map((a) => [a.id, a]));
-    const slotAugments = this.data.slotAugmentIds.map((id) => (id ? map.get(id) || null : null));
-    const ownedAugments = this.data.ownedAugmentIds
-      .map((id) => map.get(id))
-      .filter((a): a is Augment => Boolean(a));
-    const filledIds = this.data.slotAugmentIds.filter(Boolean);
-
-    const evaluation =
-      filledIds.length > 0
-        ? evaluateAugmentDecision(
-            this.data.selectedChampion,
-            filledIds,
-            this.data.ownedAugmentIds,
-            allAugs,
-            this.data.selectedEnemyComps
-          )
-        : null;
-
-    this.setData({
-      slotAugments,
-      ownedAugments,
-      hasFilledCandidate: filledIds.length > 0,
-      evaluation,
-    });
+    this.setData(
+      this.buildDecisionPatch(
+        this.data.selectedChampion,
+        this.data.slotAugmentIds,
+        this.data.ownedAugmentIds,
+        this.data.selectedEnemyComps
+      )
+    );
   },
 
   /**
@@ -657,24 +785,22 @@ Page({
       nextSlots.push(matchedIds[i] || '');
     }
 
-    this.setData(
-      {
-        recognizing: false,
-        boundLiveHeroId: nextBoundId,
-        selectedChampion: nextChampion,
-        ownedAugmentIds: nextOwnedIds,
-        selectedEnemyComps: nextEnemies,
-        enemyCompViews: buildEnemyCompViews(nextEnemies),
-        slotCount: nextCount,
-        frameGuides: nextCount === 4 ? [1, 2, 3, 4] : [1, 2, 3],
-        slotAugmentIds: nextSlots,
-        recognizeEngineNote:
-          (engineUsed === 'gemini_vision'
-            ? '已由 Gemini 视觉模型完成低置信度识别'
-            : '已由 OCR + 海克斯词库核验完成极速识别') + heroAutoBoundText,
-      },
-      () => this.recomputeDecision()
-    );
+    this.setData({
+      recognizing: false,
+      boundLiveHeroId: nextBoundId,
+      selectedChampion: nextChampion,
+      ownedAugmentIds: nextOwnedIds,
+      selectedEnemyComps: nextEnemies,
+      enemyCompViews: buildEnemyCompViews(nextEnemies),
+      slotCount: nextCount,
+      frameGuides: nextCount === 4 ? [1, 2, 3, 4] : [1, 2, 3],
+      slotAugmentIds: nextSlots,
+      recognizeEngineNote:
+        (engineUsed === 'gemini_vision'
+          ? '已由 Gemini 视觉模型完成低置信度识别'
+          : '已由 OCR + 海克斯词库核验完成极速识别') + heroAutoBoundText,
+      ...this.buildDecisionPatch(nextChampion, nextSlots, nextOwnedIds, nextEnemies, allAugs),
+    });
     return matchedIds.length;
   },
 
@@ -691,17 +817,16 @@ Page({
     if (!owned.includes(augId) && owned.length < 4) {
       owned.push(augId);
     }
-    this.persistLiveContext(owned, this.data.selectedEnemyComps);
+    const nextBoundId = this.persistLiveContext(owned, this.data.selectedEnemyComps);
 
     const emptySlots = this.data.slotCount === 4 ? ['', '', '', ''] : ['', '', ''];
-    this.setData(
-      {
-        ownedAugmentIds: owned,
-        slotAugmentIds: emptySlots,
-        recognizeEngineNote: '',
-      },
-      () => this.recomputeDecision()
-    );
+    this.setData({
+      boundLiveHeroId: nextBoundId,
+      ownedAugmentIds: owned,
+      slotAugmentIds: emptySlots,
+      recognizeEngineNote: '',
+      ...this.buildDecisionPatch(champ, emptySlots, owned, this.data.selectedEnemyComps),
+    });
     wx.showToast({ title: '已收入本局槽位，准备下一轮！', icon: 'success' });
   },
 
@@ -715,17 +840,11 @@ Page({
   },
 
   refreshCodex() {
+    const bundle = getMetaBundleSync();
     const all = getAllAugments();
     const { codexQuery, codexTier, onlySpecialBonus } = this.data;
-    let list = searchAugments(all, codexQuery);
-    if (codexTier !== 'all') {
-      list = list.filter((a) => a.tier === codexTier);
-    }
-    if (onlySpecialBonus) {
-      list = list.filter((a) => Boolean(a.specialBonuses && a.specialBonuses.length > 0));
-    }
-    const order = { prismatic: 0, gold: 1, silver: 2 };
-    list.sort((a, b) => order[a.tier] - order[b.tier] || b.baseScore - a.baseScore);
+    (this as any)._lastCodexSig = `${bundle.patchVersion}|${bundle.updatedAt}|${all.length}|${codexQuery}|${codexTier}|${onlySpecialBonus}`;
+    const list = this.buildCodexList(codexQuery, codexTier, onlySpecialBonus, all);
     this.setData({ codexList: list });
   },
 

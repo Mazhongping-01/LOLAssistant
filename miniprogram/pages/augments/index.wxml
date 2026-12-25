@@ -18,7 +18,7 @@
   </view>
 
   <!-- ==================== Tab 1：3~4 选一决策 ==================== -->
-  <block wx:if="{{activeTab === 'decision'}}">
+  <view hidden="{{activeTab !== 'decision'}}">
     <!-- 当前英雄栏 + 3/4 槽位切换 -->
     <view class="hex-card champ-bar-card">
       <view class="champ-pick-left" bindtap="onOpenChampPicker">
@@ -157,10 +157,10 @@
         </view>
       </view>
     </block>
-  </block>
+  </view>
 
   <!-- ==================== Tab 2：全量海克斯图鉴 ==================== -->
-  <block wx:if="{{activeTab === 'codex'}}">
+  <view hidden="{{activeTab !== 'codex'}}">
     <view class="search-bar">
       <text class="search-icon">⌕</text>
       <input
@@ -215,7 +215,7 @@
       </view>
       <text class="codex-tips">💡 {{item.tips}}</text>
     </view>
-  </block>
+  </view>
 
   <!-- 英雄选择组件 -->
   <champion-picker

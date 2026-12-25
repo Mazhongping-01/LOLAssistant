@@ -4,6 +4,7 @@ import {
   getActiveCombos,
   getAllAugments,
   getItemMap,
+  getMetaBundleSync,
 } from '../../services/dataService';
 import { evaluateComboLiveMatch } from '../../services/engine';
 import { safeEnumLabel } from '../../services/schemaMigration';
@@ -72,18 +73,43 @@ Page({
     this.refreshCombos();
   },
 
-  refreshCombos() {
-    const augMap = new Map(getAllAugments().map((a) => [a.id, a]));
-    const champMap = new Map(getActiveChampions().map((c) => [c.id, c]));
-    const itemMap = getItemMap();
+  refreshCombos(force = false) {
+    const bundle = getMetaBundleSync();
+    const allAugs = getAllAugments();
+    const allChamps = getActiveChampions();
+    const activeCombos = getActiveCombos();
     const session = getLiveSession();
+    const champMap = new Map(allChamps.map((c) => [c.id, c]));
 
     const liveChamp = session?.championId ? champMap.get(session.championId) : undefined;
     const hasLiveSession = Boolean(
       session && (liveChamp || (session.ownedAugmentIds && session.ownedAugmentIds.length > 0))
     );
+    const effectiveOnlyMatchLive = hasLiveSession ? this.data.onlyMatchLive : false;
 
-    let list = searchCombos(getActiveCombos(), this.data.comboQuery, champMap, augMap);
+    const nextSig = JSON.stringify([
+      bundle.patchVersion,
+      bundle.updatedAt,
+      allChamps.length,
+      allAugs.length,
+      activeCombos.map(
+        (c) => `${c.id}:${c.provenance?.updatedAt || ''}:${c.provenance?.freshness || ''}`
+      ),
+      session,
+      this.data.comboQuery,
+      this.data.activeEnemyFilter,
+      effectiveOnlyMatchLive,
+    ]);
+
+    if (!force && (this as any)._lastRenderSig === nextSig) {
+      return;
+    }
+    (this as any)._lastRenderSig = nextSig;
+
+    const augMap = new Map(allAugs.map((a) => [a.id, a]));
+    const itemMap = getItemMap();
+
+    let list = searchCombos(activeCombos, this.data.comboQuery, champMap, augMap);
     if (this.data.activeEnemyFilter !== 'all') {
       const target = this.data.activeEnemyFilter;
       list = list.filter((c) => c.counterEnemyComps.includes(target));
@@ -204,7 +230,7 @@ Page({
   },
 
   onComboRemoved() {
-    this.refreshCombos();
+    this.refreshCombos(true);
   },
 
   onOpenSubmitModal() {

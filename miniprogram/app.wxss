@@ -31,6 +31,10 @@ view, text, scroll-view, input, textarea, button {
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 /* 通用容器 */
 .page-container {
   min-height: 100vh;
@@ -284,6 +288,14 @@ view, text, scroll-view, input, textarea, button {
   font-size: 26rpx;
   font-weight: 700;
   color: #C8AA6E;
+  opacity: 0;
+  animation: avatarFallbackReveal 120ms ease-out 180ms forwards;
+}
+
+@keyframes avatarFallbackReveal {
+  to {
+    opacity: 1;
+  }
 }
 
 .avatar-img {

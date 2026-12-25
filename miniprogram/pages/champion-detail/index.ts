@@ -90,6 +90,22 @@ function buildEnemyCompViews(selected: EnemyCompTag[]): EnemyCompView[] {
   }));
 }
 
+function areStringArraysEqual(a: readonly string[], b: readonly string[]): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) return false;
+  }
+  return true;
+}
+
+interface ChampionLoadInitState {
+  championId: string;
+  viewMode: 'global' | 'live';
+  boundToLiveSession: boolean;
+  ownedAugmentIds: string[];
+  selectedEnemyComps: EnemyCompTag[];
+}
+
 Page({
   data: {
     championId: '',
@@ -141,54 +157,143 @@ Page({
     let enemyComps: EnemyCompTag[] = [];
     if (isBound && savedSession) {
       ownedIds = [0, 1, 2, 3].map((i) => savedSession.ownedAugmentIds[i] || '');
-      enemyComps = savedSession.enemyComps || [];
+      enemyComps = [...(savedSession.enemyComps || [])];
     }
 
-    this.setData(
-      {
-        championId: id,
-        viewMode: initialMode,
-        boundToLiveSession: isBound,
-        ownedAugmentIds: ownedIds,
-        selectedEnemyComps: enemyComps,
-        enemyCompViews: buildEnemyCompViews(enemyComps),
-      },
-      () => this.loadChampion()
-    );
+    this.loadChampion({
+      championId: id,
+      viewMode: initialMode,
+      boundToLiveSession: isBound,
+      ownedAugmentIds: ownedIds,
+      selectedEnemyComps: enemyComps,
+    });
   },
 
   onShow() {
-    if (!this.data.champion) return;
+    const champ = this.data.champion;
+    if (!champ) return;
     const saved = getLiveSession();
+    const nextFavored = isFavorite(champ.id);
+
     if (saved && saved.championId === this.data.championId) {
       const nextOwned = [0, 1, 2, 3].map((i) => saved.ownedAugmentIds[i] || '');
-      const nextEnemies = saved.enemyComps || [];
-      this.setData(
-        {
-          boundToLiveSession: true,
-          ownedAugmentIds: nextOwned,
-          selectedEnemyComps: nextEnemies,
-          enemyCompViews: buildEnemyCompViews(nextEnemies),
-        },
-        () => this.recomputeLive(false)
-      );
+      const nextEnemies = [...(saved.enemyComps || [])];
+      const sessionUnchanged =
+        this.data.boundToLiveSession === true &&
+        areStringArraysEqual(this.data.ownedAugmentIds, nextOwned) &&
+        areStringArraysEqual(this.data.selectedEnemyComps, nextEnemies);
+
+      if (sessionUnchanged) {
+        if (this.data.favored !== nextFavored) {
+          this.setData({ favored: nextFavored });
+        }
+        return;
+      }
+
+      const livePatch = this.buildLiveStatePatch(champ, nextOwned, nextEnemies, true, false);
+      this.setData({
+        favored: nextFavored,
+        ownedAugmentIds: nextOwned,
+        selectedEnemyComps: nextEnemies,
+        enemyCompViews: buildEnemyCompViews(nextEnemies),
+        ...livePatch,
+      });
     } else if (this.data.boundToLiveSession) {
       // 该英雄关联的对局已在战报页结算或外部清空，同步归零
-      this.setData(
-        {
-          boundToLiveSession: false,
-          ownedAugmentIds: ['', '', '', ''],
-          selectedEnemyComps: [],
-          enemyCompViews: buildEnemyCompViews([]),
-        },
-        () => this.recomputeLive(false)
-      );
+      const emptyOwned = ['', '', '', ''];
+      const emptyEnemies: EnemyCompTag[] = [];
+      const livePatch = this.buildLiveStatePatch(champ, emptyOwned, emptyEnemies, false, false);
+      this.setData({
+        favored: nextFavored,
+        ownedAugmentIds: emptyOwned,
+        selectedEnemyComps: emptyEnemies,
+        enemyCompViews: buildEnemyCompViews(emptyEnemies),
+        ...livePatch,
+      });
+    } else if (this.data.favored !== nextFavored) {
+      this.setData({ favored: nextFavored });
     }
   },
 
-  loadChampion() {
-    const champ = getChampionById(this.data.championId);
+  buildLiveStatePatch(
+    champ: Champion,
+    ownedAugmentIds: string[],
+    selectedEnemyComps: EnemyCompTag[],
+    boundToLiveSession: boolean,
+    shouldPersist = false,
+    preloaded?: {
+      allAugs: Augment[];
+      augMap: Map<string, Augment>;
+      itemMap: Record<string, ItemInfo>;
+    }
+  ) {
+    const allAugs = preloaded ? preloaded.allAugs : getAllAugments();
+    const augMap = preloaded ? preloaded.augMap : new Map(allAugs.map((a) => [a.id, a]));
+    const itemMap = preloaded ? preloaded.itemMap : getItemMap();
+
+    const ownedSlots = ownedAugmentIds.map((id) => (id ? augMap.get(id) || null : null));
+    const activeIds = ownedAugmentIds.filter(Boolean);
+    let nextBound = boundToLiveSession;
+
+    if (shouldPersist) {
+      if (activeIds.length === 0 && selectedEnemyComps.length === 0) {
+        const curr = getLiveSession();
+        if (curr && curr.championId === champ.id) {
+          clearLiveSession();
+        }
+        nextBound = false;
+      } else {
+        saveLiveSession({
+          championId: champ.id,
+          ownedAugmentIds: activeIds,
+          enemyComps: selectedEnemyComps,
+        });
+        nextBound = true;
+      }
+    }
+
+    const liveResult = computeLiveCompanion(
+      champ,
+      activeIds,
+      selectedEnemyComps,
+      allAugs,
+      itemMap
+    );
+
+    const liveCoreItems: ResolvedItem[] = liveResult.morphedBuild.coreItemIds
+      .map((id) => (itemMap[id] ? { ...itemMap[id], iconUrl: getItemIconUrl(id) } : null))
+      .filter((x): x is ResolvedItem => Boolean(x));
+
+    return {
+      boundToLiveSession: nextBound,
+      ownedAugmentSlots: ownedSlots,
+      liveResult,
+      liveCoreItems,
+    };
+  },
+
+  loadChampion(initState?: ChampionLoadInitState) {
+    const targetChampionId = initState ? initState.championId : this.data.championId;
+    const ownedAugmentIds = initState ? initState.ownedAugmentIds : this.data.ownedAugmentIds;
+    const selectedEnemyComps = initState
+      ? initState.selectedEnemyComps
+      : this.data.selectedEnemyComps;
+    const boundToLiveSession = initState
+      ? initState.boundToLiveSession
+      : this.data.boundToLiveSession;
+
+    const champ = getChampionById(targetChampionId);
     if (!champ) {
+      if (initState) {
+        this.setData({
+          championId: initState.championId,
+          viewMode: initState.viewMode,
+          boundToLiveSession: initState.boundToLiveSession,
+          ownedAugmentIds: initState.ownedAugmentIds,
+          selectedEnemyComps: initState.selectedEnemyComps,
+          enemyCompViews: buildEnemyCompViews(initState.selectedEnemyComps),
+        });
+      }
       wx.showToast({ title: '未找到该英雄数据', icon: 'none' });
       return;
     }
@@ -245,70 +350,50 @@ Page({
         counterText: cb.counterEnemyComps.map((k) => safeEnumLabel(ENEMY_COMP_LABELS, k)).join(' · '),
       }));
 
-    this.setData(
-      {
-        champion: champ,
-        avatarUrl: getChampionAvatarUrl(champ.ddragonKey),
-        splashUrl: getChampionSplashUrl(champ.ddragonKey),
-        roleText: champ.roles.map((r) => safeEnumLabel(ROLE_LABELS, r)).join(' / '),
-        favored: isFavorite(champ.id),
-        prismaticRecs: mapRecs(champ.recommendedAugments.prismatic),
-        goldRecs: mapRecs(champ.recommendedAugments.gold),
-        silverRecs: mapRecs(champ.recommendedAugments.silver),
-        resolvedBuilds,
-        heroCombos,
-      },
-      () => this.recomputeLive(false)
+    const livePatch = this.buildLiveStatePatch(
+      champ,
+      ownedAugmentIds,
+      selectedEnemyComps,
+      boundToLiveSession,
+      false,
+      { allAugs, augMap, itemMap }
     );
+
+    this.setData({
+      ...(initState
+        ? {
+            championId: initState.championId,
+            viewMode: initState.viewMode,
+            ownedAugmentIds,
+            selectedEnemyComps,
+            enemyCompViews: buildEnemyCompViews(selectedEnemyComps),
+          }
+        : {}),
+      champion: champ,
+      avatarUrl: getChampionAvatarUrl(champ.ddragonKey),
+      splashUrl: getChampionSplashUrl(champ.ddragonKey),
+      roleText: champ.roles.map((r) => safeEnumLabel(ROLE_LABELS, r)).join(' / '),
+      favored: isFavorite(champ.id),
+      prismaticRecs: mapRecs(champ.recommendedAugments.prismatic),
+      goldRecs: mapRecs(champ.recommendedAugments.gold),
+      silverRecs: mapRecs(champ.recommendedAugments.silver),
+      resolvedBuilds,
+      heroCombos,
+      ...livePatch,
+    });
   },
 
   recomputeLive(shouldPersist = false) {
     const champ = this.data.champion;
     if (!champ) return;
-
-    const allAugs = getAllAugments();
-    const augMap = new Map(allAugs.map((a) => [a.id, a]));
-    const itemMap = getItemMap();
-
-    const ownedSlots = this.data.ownedAugmentIds.map((id) => (id ? augMap.get(id) || null : null));
-    const activeIds = this.data.ownedAugmentIds.filter(Boolean);
-    let nextBound = this.data.boundToLiveSession;
-
-    if (shouldPersist) {
-      if (activeIds.length === 0 && this.data.selectedEnemyComps.length === 0) {
-        const curr = getLiveSession();
-        if (curr && curr.championId === champ.id) {
-          clearLiveSession();
-        }
-        nextBound = false;
-      } else {
-        saveLiveSession({
-          championId: champ.id,
-          ownedAugmentIds: activeIds,
-          enemyComps: this.data.selectedEnemyComps,
-        });
-        nextBound = true;
-      }
-    }
-
-    const liveResult = computeLiveCompanion(
+    const livePatch = this.buildLiveStatePatch(
       champ,
-      activeIds,
+      this.data.ownedAugmentIds,
       this.data.selectedEnemyComps,
-      allAugs,
-      itemMap
+      this.data.boundToLiveSession,
+      shouldPersist
     );
-
-    const liveCoreItems: ResolvedItem[] = liveResult.morphedBuild.coreItemIds
-      .map((id) => (itemMap[id] ? { ...itemMap[id], iconUrl: getItemIconUrl(id) } : null))
-      .filter((x): x is ResolvedItem => Boolean(x));
-
-    this.setData({
-      boundToLiveSession: nextBound,
-      ownedAugmentSlots: ownedSlots,
-      liveResult,
-      liveCoreItems,
-    });
+    this.setData(livePatch);
   },
 
   refreshAugPickerList() {
@@ -324,8 +409,10 @@ Page({
   },
 
   onSwitchMode(e: WechatMiniprogram.TouchEvent<{ mode: 'global' | 'live' }>) {
+    const nextMode = e.currentTarget.dataset.mode;
+    if (nextMode === this.data.viewMode) return;
     triggerTapHaptic('light');
-    this.setData({ viewMode: e.currentTarget.dataset.mode }, () => this.recomputeLive(false));
+    this.setData({ viewMode: nextMode });
   },
 
   async onToggleFav() {
@@ -352,7 +439,9 @@ Page({
     const augId = e.currentTarget.dataset.id;
     const nextIds = [...this.data.ownedAugmentIds];
     if (nextIds.includes(augId)) {
-      this.setData({ viewMode: 'live' });
+      if (this.data.viewMode !== 'live') {
+        this.setData({ viewMode: 'live' });
+      }
       wx.showToast({ title: '该海克斯已在本局槽位中', icon: 'none' });
       return;
     }
@@ -363,10 +452,18 @@ Page({
     }
     nextIds[emptyIdx] = augId;
     triggerTapHaptic('medium');
-    this.setData({ ownedAugmentIds: nextIds, viewMode: 'live' }, () => {
-      this.recomputeLive(true);
-      wx.showToast({ title: '已记入本局实时变阵', icon: 'none' });
-    });
+    const champ = this.data.champion;
+    const livePatch = champ
+      ? this.buildLiveStatePatch(
+          champ,
+          nextIds,
+          this.data.selectedEnemyComps,
+          this.data.boundToLiveSession,
+          true
+        )
+      : {};
+    this.setData({ ownedAugmentIds: nextIds, viewMode: 'live', ...livePatch });
+    wx.showToast({ title: '已记入本局实时变阵', icon: 'none' });
   },
 
   onApplyComboToLive(e: WechatMiniprogram.TouchEvent<{ id: string }>) {
@@ -384,35 +481,38 @@ Page({
       ownedAugmentIds: this.data.ownedAugmentIds.filter(Boolean),
       enemyComps: nextEnemies,
     });
-    this.setData(
-      {
-        viewMode: 'live',
-        boundToLiveSession: true,
-        selectedEnemyComps: nextEnemies,
-        enemyCompViews: buildEnemyCompViews(nextEnemies),
-      },
-      () => {
-        this.recomputeLive(false);
-        wx.showToast({ title: `已按「${combo.name}」切入实时伴侣`, icon: 'none' });
-      }
+    const livePatch = this.buildLiveStatePatch(
+      champ,
+      this.data.ownedAugmentIds,
+      nextEnemies,
+      true,
+      false
     );
+    this.setData({
+      viewMode: 'live',
+      selectedEnemyComps: nextEnemies,
+      enemyCompViews: buildEnemyCompViews(nextEnemies),
+      ...livePatch,
+    });
+    wx.showToast({ title: `已按「${combo.name}」切入实时伴侣`, icon: 'none' });
   },
 
   onResetLiveMatch() {
     triggerTapHaptic('medium');
     clearLiveSession();
-    this.setData(
-      {
-        boundToLiveSession: false,
-        ownedAugmentIds: ['', '', '', ''],
-        selectedEnemyComps: [],
-        enemyCompViews: buildEnemyCompViews([]),
-      },
-      () => {
-        this.recomputeLive(false);
-        wx.showToast({ title: '已重置本局海克斯与敌方体系', icon: 'none' });
-      }
-    );
+    const emptyOwned = ['', '', '', ''];
+    const emptyEnemies: EnemyCompTag[] = [];
+    const champ = this.data.champion;
+    const livePatch = champ
+      ? this.buildLiveStatePatch(champ, emptyOwned, emptyEnemies, false, false)
+      : { boundToLiveSession: false };
+    this.setData({
+      ownedAugmentIds: emptyOwned,
+      selectedEnemyComps: emptyEnemies,
+      enemyCompViews: buildEnemyCompViews(emptyEnemies),
+      ...livePatch,
+    });
+    wx.showToast({ title: '已重置本局海克斯与敌方体系', icon: 'none' });
   },
 
   onCopyLiveBuild() {
@@ -471,13 +571,21 @@ Page({
     triggerTapHaptic('medium');
     const nextIds = [...this.data.ownedAugmentIds];
     nextIds[this.data.pickingSlotIndex] = augId;
-    this.setData(
-      {
-        ownedAugmentIds: nextIds,
-        showAugPicker: false,
-      },
-      () => this.recomputeLive(true)
-    );
+    const champ = this.data.champion;
+    const livePatch = champ
+      ? this.buildLiveStatePatch(
+          champ,
+          nextIds,
+          this.data.selectedEnemyComps,
+          this.data.boundToLiveSession,
+          true
+        )
+      : {};
+    this.setData({
+      ownedAugmentIds: nextIds,
+      showAugPicker: false,
+      ...livePatch,
+    });
   },
 
   onClearSlot(e: WechatMiniprogram.TouchEvent<{ index: number }>) {
@@ -485,7 +593,17 @@ Page({
     const index = Number(e.currentTarget.dataset.index);
     const nextIds = [...this.data.ownedAugmentIds];
     nextIds[index] = '';
-    this.setData({ ownedAugmentIds: nextIds }, () => this.recomputeLive(true));
+    const champ = this.data.champion;
+    const livePatch = champ
+      ? this.buildLiveStatePatch(
+          champ,
+          nextIds,
+          this.data.selectedEnemyComps,
+          this.data.boundToLiveSession,
+          true
+        )
+      : {};
+    this.setData({ ownedAugmentIds: nextIds, ...livePatch });
   },
 
   onToggleEnemyComp(e: WechatMiniprogram.TouchEvent<{ tag: EnemyCompTag }>) {
@@ -495,13 +613,21 @@ Page({
     const idx = list.indexOf(tag);
     if (idx >= 0) list.splice(idx, 1);
     else list.push(tag);
-    this.setData(
-      {
-        selectedEnemyComps: list,
-        enemyCompViews: buildEnemyCompViews(list),
-      },
-      () => this.recomputeLive(true)
-    );
+    const champ = this.data.champion;
+    const livePatch = champ
+      ? this.buildLiveStatePatch(
+          champ,
+          this.data.ownedAugmentIds,
+          list,
+          this.data.boundToLiveSession,
+          true
+        )
+      : {};
+    this.setData({
+      selectedEnemyComps: list,
+      enemyCompViews: buildEnemyCompViews(list),
+      ...livePatch,
+    });
   },
 
   onBuildRemoved() {

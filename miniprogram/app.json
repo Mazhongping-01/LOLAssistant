@@ -11,6 +11,8 @@
   "window": {
     "backgroundTextStyle": "light",
     "backgroundColor": "#070E1A",
+    "backgroundColorTop": "#070E1A",
+    "backgroundColorBottom": "#070E1A",
     "navigationBarBackgroundColor": "#0A1428",
     "navigationBarTitleText": "海斗助手",
     "navigationBarTextStyle": "white"

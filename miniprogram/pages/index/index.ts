@@ -14,6 +14,7 @@ import {
   getLiveSession,
   getQuickAccessChampions,
 } from '../../services/userService';
+import { getRemovedRecords } from '../../services/voteService';
 import { ROLE_LABELS } from '../../types/index';
 import type { Champion, RoleType } from '../../types/index';
 import { triggerTapHaptic } from '../../utils/haptics';
@@ -88,18 +89,44 @@ Page({
 
   async onPullDownRefresh() {
     await preloadMetaData(true);
-    this.refreshData();
+    this.refreshData(true);
     wx.stopPullDownRefresh();
     wx.showToast({ title: '已同步最新版本数据', icon: 'none' });
   },
 
-  refreshData() {
+  refreshData(force = false) {
     const bundle = getMetaBundleSync();
+    const quickRaw = getQuickAccessChampions();
+    const session = getLiveSession();
+    const removedSig = getRemovedRecords()
+      .map((r) => r.targetId)
+      .sort()
+      .join(',');
+    const { query, activeRole, compareMode, compareIds, allyIds } = this.data;
+
+    const nextSig = JSON.stringify([
+      bundle.patchVersion,
+      bundle.updatedAt,
+      bundle.champions.length,
+      removedSig,
+      query,
+      activeRole,
+      compareMode,
+      compareIds,
+      allyIds,
+      quickRaw.map((q) => `${q.championId}:${q.isFavorite ? 1 : 0}`),
+      session,
+    ]);
+
+    if (!force && (this as any)._lastRenderSig === nextSig) {
+      return;
+    }
+    (this as any)._lastRenderSig = nextSig;
+
     const all = getActiveChampions();
     const champMap = new Map(all.map((c) => [c.id, c]));
     const allAugs = getAllAugments();
     const augMap = new Map(allAugs.map((a) => [a.id, a]));
-    const { query, activeRole, compareIds, allyIds } = this.data;
 
     let filtered = searchChampions(all, query);
     if (activeRole !== 'all') {
@@ -123,7 +150,7 @@ Page({
 
     const champions: ChampionItemView[] = filtered.map((c) => toView(c, compareIds.includes(c.id)));
 
-    const quickChampions: QuickChampionView[] = getQuickAccessChampions()
+    const quickChampions: QuickChampionView[] = quickRaw
       .map((q) => {
         const ch = champMap.get(q.championId);
         if (!ch) return null;
@@ -137,7 +164,6 @@ Page({
       })
       .filter((x): x is QuickChampionView => Boolean(x));
 
-    const session = getLiveSession();
     let liveBanner: LiveBannerView | null = null;
     if (session && session.championId) {
       const liveChamp = champMap.get(session.championId);
@@ -230,8 +256,10 @@ Page({
   },
 
   onSwitchView(e: WechatMiniprogram.TouchEvent<{ mode: 'tier' | 'grid' }>) {
+    const nextMode = e.currentTarget.dataset.mode;
+    if (nextMode === this.data.viewMode) return;
     triggerTapHaptic('light');
-    this.setData({ viewMode: e.currentTarget.dataset.mode });
+    this.setData({ viewMode: nextMode });
   },
 
   onToggleCompareMode() {
