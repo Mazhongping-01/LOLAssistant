@@ -15,7 +15,7 @@ export const APP_CONFIG = {
    */
   LOCAL_PATCH_VERSION: '16.24',
   DDRAGON_VERSION: '16.24.1',
-  LOCAL_UPDATED_AT_CST: '2026-12-25 22:20 UTC+8',
+  LOCAL_UPDATED_AT_CST: '2026-12-26 07:37 UTC+8',
 
   /**
    * 默认赞踩自动移除阈值：dislikes - likes > 50 时软移除（云端 meta_config 可随时覆盖）
