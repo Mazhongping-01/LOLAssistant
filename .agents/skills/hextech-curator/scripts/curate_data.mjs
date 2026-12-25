@@ -338,20 +338,46 @@ export function processCurationPayload({
       // 校验显式传入的出装装备均为大乱斗合法装备
       let heroValid = true;
       for (const b of guide.builds || []) {
-        for (const iid of [b.bootsId, ...(b.coreItemIds || []), ...(b.situationalItemIds || [])].filter(Boolean)) {
-          const rIt = resolveItemRef(iid, ctx);
-          if (!rIt.found) {
+        if (b.bootsId) {
+          const rBoot = resolveItemRef(b.bootsId, ctx);
+          if (!rBoot.found) {
             heroValid = false;
-          } else if (!rIt.inSeed && !newItemsToBackfill[rIt.id]) {
-            newItemsToBackfill[rIt.id] = rIt.item;
-            if (!lexItemIds.has(rIt.id)) {
-              lexItemIds.add(rIt.id);
+          } else {
+            b.bootsId = rBoot.id;
+            if (!rBoot.inSeed && !newItemsToBackfill[rBoot.id]) {
+              newItemsToBackfill[rBoot.id] = rBoot.item;
+            }
+            if (!lexItemIds.has(rBoot.id)) {
+              lexItemIds.add(rBoot.id);
               newLexiconEntries.items.push({
-                id: rIt.id,
-                keys: Array.from(new Set([rIt.item.name, rIt.item.shortTag].filter(Boolean))),
+                id: rBoot.id,
+                keys: Array.from(new Set([rBoot.item.name, rBoot.item.shortTag].filter(Boolean))),
               });
             }
           }
+        }
+        for (const listKey of ['coreItemIds', 'situationalItemIds']) {
+          const rawList = Array.isArray(b[listKey]) ? b[listKey] : [];
+          const normalizedIds = [];
+          for (const iid of rawList) {
+            const rIt = resolveItemRef(iid, ctx);
+            if (!rIt.found) {
+              heroValid = false;
+            } else {
+              normalizedIds.push(rIt.id);
+              if (!rIt.inSeed && !newItemsToBackfill[rIt.id]) {
+                newItemsToBackfill[rIt.id] = rIt.item;
+              }
+              if (!lexItemIds.has(rIt.id)) {
+                lexItemIds.add(rIt.id);
+                newLexiconEntries.items.push({
+                  id: rIt.id,
+                  keys: Array.from(new Set([rIt.item.name, rIt.item.shortTag].filter(Boolean))),
+                });
+              }
+            }
+          }
+          b[listKey] = normalizedIds;
         }
       }
       for (const tier of ['prismatic', 'gold', 'silver']) {

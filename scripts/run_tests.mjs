@@ -1085,14 +1085,20 @@ async function run() {
     fs.readFileSync(path.join(ROOT, 'scripts/sync_pipeline/state/prev-snapshot.json'), 'utf8')
   );
 
-  // 构造隔离的测试基线（确保即使后续正式库真正收录了 sion / veigar / spellwake / 3748，单测依然幂等成立）
+  // 构造隔离的 6 套原始基准流派测试基线（确保后续正式库持续扩充新英雄、新海克斯与新流派后，单测依然 100% 幂等成立）
+  const BASELINE_COMBO_IDS = new Set([
+    'combo_burn_conduit',
+    'combo_jeweled_nuke',
+    'combo_untouchable_engage',
+    'combo_immortal_steel',
+    'combo_dual_gatling',
+    'combo_eureka_urf',
+  ]);
   const isolatedSeedBundle = {
     ...SEED_META_BUNDLE,
     champions: SEED_META_BUNDLE.champions.filter((c) => c.id !== 'sion' && c.id !== 'veigar'),
     augments: SEED_META_BUNDLE.augments.filter((a) => a.id !== 'spellwake'),
-    combos: SEED_META_BUNDLE.combos.filter(
-      (c) => c.name !== '老司机俯冲尸爆流' && c.name !== '老司机万血巨九尸爆流'
-    ),
+    combos: SEED_META_BUNDLE.combos.filter((c) => BASELINE_COMBO_IDS.has(c.id)),
     items: Object.fromEntries(
       Object.entries(SEED_META_BUNDLE.items).filter(([k]) => k !== '3748' && k !== '4628')
     ),

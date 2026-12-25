@@ -14,7 +14,7 @@ export const APP_CONFIG = {
    * 当前内置游戏补丁版本标识
    */
   LOCAL_PATCH_VERSION: '16.24',
-  LOCAL_UPDATED_AT_CST: '2026-12-24 11:30 UTC+8',
+  LOCAL_UPDATED_AT_CST: '2026-12-25 18:23 UTC+8',
 
   /**
    * 默认赞踩自动移除阈值：dislikes - likes > 50 时软移除（云端 meta_config 可随时覆盖）

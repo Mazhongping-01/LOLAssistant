@@ -142,10 +142,14 @@ export const ITEM_ALIAS_TO_OFFICIAL = {
   败魔: '卡奥斯之拥',
 };
 
-// 海克斯常见异名 -> CommunityDragon / 内置标准名
+// 海克斯常见异名 -> CommunityDragon / 内置标准 ID 或标准名
 export const AUGMENT_ALIAS_TO_OFFICIAL = {
-  超凡邪恶: '邪恶化身',
-  全能灵魂: '邪恶化身',
+  超凡邪恶: 'phenomenal_evil',
+  邪恶化身: 'phenomenal_evil',
+  全能灵魂: 'phenomenal_evil',
+  物理转魔法: 'adapt',
+  物转法: 'adapt',
+  法转物: '魔法转物理',
   宝石手套: '珠光护手',
   法爆: '珠光护手',
   灵光一闪: '尤里卡',
@@ -158,10 +162,12 @@ export const AUGMENT_ALIAS_TO_OFFICIAL = {
   发明家: '尖端发明家',
   杀戮时间: '杀戮时间到了',
   飞弹: '魔法飞弹',
-  三闪: '闪光侠',
-  回城: '作弊！我能回城',
-  双buff: '增益伙伴',
-  适应之力: '攻防转化',
+  三闪: 'flashy',
+  闪现向前: 'flashy',
+  回城: 'cheating_recall',
+  双buff: 'buff_buddies',
+  霸符兄弟: 'buff_buddies',
+  适应之力: 'adapt',
 };
 
 // 离线内置大乱斗高频英雄官方字典（含无蓝条标记与伤害属性特征，用于硬冲突检测与新英雄自动建卡）
@@ -170,7 +176,7 @@ export const OFFICIAL_CHAMPION_DIRECTORY = [
   { id: 'veigar', ddragonKey: 'Veigar', name: '邪恶小法师', title: '维迦', aliases: ['小法', '小法师', '维迦'], pinyin: 'wj xf xexfs weijia xiaofa', roles: ['mage'], manaless: false, pureAdZeroAp: false },
   { id: 'kogmaw', ddragonKey: 'KogMaw', name: '深渊巨口', title: '克格莫', aliases: ['大嘴', '克格莫'], pinyin: 'kgm dz syjk dazui kegemo', roles: ['marksman', 'mage'], manaless: false, pureAdZeroAp: false },
   { id: 'amumu', ddragonKey: 'Amumu', name: '殇之木乃伊', title: '阿木木', aliases: ['木木', '阿木木'], pinyin: 'amm mm szmny amumu', roles: ['tank', 'mage'], manaless: false, pureAdZeroAp: false },
-  { id: 'xerath', ddragonKey: 'Xerath', name: '远古巫灵', title: '泽拉斯', aliases: ['三只手', '泽拉斯'], pinyin: 'zls ygwl zelasi', roles: ['mage'], manaless: false, pureAdZeroAp: false },
+  { id: 'xerath', ddragonKey: 'Xerath', name: '远古巫灵', title: '泽拉斯', aliases: ['法术炮台', '泽拉斯'], pinyin: 'zls ygwl zelasi', roles: ['mage'], manaless: false, pureAdZeroAp: false },
   { id: 'ziggs', ddragonKey: 'Ziggs', name: '爆破鬼才', title: '吉格斯', aliases: ['炸弹人', '吉格斯'], pinyin: 'jgs zdr bpgc jigesi zhadanren', roles: ['mage'], manaless: false, pureAdZeroAp: false },
   { id: 'sona', ddragonKey: 'Sona', name: '琴瑟仙女', title: '娑娜', aliases: ['琴女', '娑娜'], pinyin: 'sn qn qsxn suona qinnv', roles: ['support', 'mage'], manaless: false, pureAdZeroAp: false },
   { id: 'jhin', ddragonKey: 'Jhin', name: '戏命师', title: '烬', aliases: ['瘸子', '烬'], pinyin: 'jin xms ximingshi', roles: ['marksman'], manaless: false, pureAdZeroAp: false },
@@ -248,15 +254,33 @@ export function toSnakeCase(str) {
     .toLowerCase();
 }
 
+const OFFICIAL_TO_SHORT_TAG = Object.entries(ITEM_ALIAS_TO_OFFICIAL).reduce((acc, [alias, official]) => {
+  if (!acc[official] || (alias.length >= 2 && alias.length < acc[official].length)) {
+    acc[official] = alias;
+  }
+  return acc;
+}, {});
+
+function deriveItemShortTag(name, rawShortTag = '') {
+  if (rawShortTag && !/[之的]$/.test(rawShortTag)) return rawShortTag;
+  if (OFFICIAL_TO_SHORT_TAG[name]) return OFFICIAL_TO_SHORT_TAG[name];
+  const sliced = String(name || '').slice(0, 4).replace(/[之的]$/, '');
+  return sliced || String(name || '').slice(0, 4);
+}
+
 export function stripCdragonMarkup(desc) {
   return String(desc || '')
+    .replace(/\{\{\s*Item_Keyword_OnHit\s*\}\}/gi, '攻击特效')
     .replace(/<br\s*\/?>/gi, '；')
     .replace(/<[^>]+>/g, '')
     .replace(/%i:[^%]+%/g, '')
     .replace(/\{\{[^}]+\}\}/g, '')
-    .replace(/@[^@]+@/g, '一定比例')
+    .replace(/@[^@]+@%/g, '一定百分比')
+    .replace(/@[^@]+@/g, '对应数值')
     .replace(/\s+/g, ' ')
+    .replace(/。；+/g, '。')
     .replace(/；+/g, '；')
+    .replace(/[；;，,\s]+$/g, '')
     .trim();
 }
 
@@ -430,18 +454,38 @@ export function resolveAugmentRef(ref, ctx) {
   const cdragon =
     ctx.snapshotAugsByCleanName.get(clean) || ctx.snapshotAugsByApi.get(clean) || null;
   if (cdragon) {
+    const genId = toSnakeCase(cdragon.apiName || `aug_${cdragon.id}`);
+    const hitChange =
+      ctx.changedAugIds.has(String(cdragon.id)) ||
+      ctx.changedAugCleanNames.has(cleanTextKey(cdragon.name));
+
+    // 若内置 SEED_AUGMENTS 已按相同 ID 或英文 apiName 收录（即使官方中文译名微调），直接复用内置词条防止重复 ID
+    const existingSeedAug = (ctx.seedBundle.augments || []).find(
+      (a) =>
+        a.id === genId ||
+        (cdragon.apiName && cleanTextKey(a.enName) === cleanTextKey(cdragon.apiName))
+    );
+    if (existingSeedAug) {
+      return {
+        found: true,
+        inSeed: true,
+        id: existingSeedAug.id,
+        tier: existingSeedAug.tier,
+        name: existingSeedAug.name,
+        augment: existingSeedAug,
+        hitPatchChange:
+          hitChange || ctx.changedAugCleanNames.has(cleanTextKey(existingSeedAug.name)),
+      };
+    }
+
     const tierMap = { 0: 'silver', 1: 'gold', 2: 'prismatic' };
     const tier = tierMap[cdragon.rarity] || 'gold';
-    const genId = toSnakeCase(cdragon.apiName || `aug_${cdragon.id}`);
     const cleanDesc = stripCdragonMarkup(cdragon.desc) || `${cdragon.name}官方强化符文`;
     const iconUrl = cdragon.iconSmall
       ? `https://raw.communitydragon.org/latest/game/${cdragon.iconSmall
           .toLowerCase()
           .replace(/^\/lol-game-data\/assets\//, 'assets/')}`
       : undefined;
-    const hitChange =
-      ctx.changedAugIds.has(String(cdragon.id)) ||
-      ctx.changedAugCleanNames.has(cleanTextKey(cdragon.name));
 
     const newAugment = {
       id: genId,
@@ -449,7 +493,7 @@ export function resolveAugmentRef(ref, ctx) {
       enName: cdragon.apiName || genId,
       tier,
       category: 'utility',
-      shortDesc: cleanDesc.slice(0, 34),
+      shortDesc: cleanDesc.length > 34 ? `${cleanDesc.slice(0, 33)}…` : cleanDesc,
       description: cleanDesc,
       baseScore: tier === 'prismatic' ? 88 : tier === 'gold' ? 82 : 76,
       tags: ['海斗实装', `${tier === 'prismatic' ? '棱彩' : tier === 'gold' ? '黄金' : '白银'}阶`],
@@ -505,7 +549,7 @@ export function resolveItemRef(ref, ctx) {
         item: {
           id: raw,
           name: snapIt.name,
-          shortTag: snapIt.shortTag || snapIt.name.slice(0, 4),
+          shortTag: deriveItemShortTag(snapIt.name, snapIt.shortTag),
           cost: snapIt.cost,
           category: '大乱斗实战装备',
           desc: `${snapIt.name}（售价 ${snapIt.cost} 金币），嚎哭深渊可用装备。`,
@@ -546,7 +590,7 @@ export function resolveItemRef(ref, ctx) {
       item: {
         id: snapByName.id,
         name: snapByName.name,
-        shortTag: snapByName.shortTag || snapByName.name.slice(0, 4),
+        shortTag: deriveItemShortTag(snapByName.name, snapByName.shortTag),
         cost: snapByName.cost,
         category: '大乱斗实战装备',
         desc: `${snapByName.name}（售价 ${snapByName.cost} 金币），嚎哭深渊可用装备。`,
@@ -689,6 +733,17 @@ export function synthesizeFullChampionCard({
       defaultRecAugsByRole[primaryRole] ||
       defaultRecAugsByRole.fighter
   );
+  for (const tier of ['prismatic', 'gold', 'silver']) {
+    const rawBucket = Array.isArray(baseRecs[tier]) ? baseRecs[tier] : [];
+    const normalizedBucket = [];
+    for (const rec of rawBucket) {
+      const rAug = resolveAugmentRef(rec?.augmentId, ctx);
+      if (rAug.found && !normalizedBucket.some((x) => x.augmentId === rAug.id)) {
+        normalizedBucket.push({ ...rec, augmentId: rAug.id });
+      }
+    }
+    baseRecs[tier] = normalizedBucket;
+  }
 
   // 将该英雄本次入选的黑科技核心符文同步注入其分阶推荐顶部
   if (combo) {

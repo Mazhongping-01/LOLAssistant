@@ -704,4 +704,1316 @@ export const SEED_CHAMPIONS: Champion[] = [
     pitfalls: ['千万不要拿【吸血习性】，奶妈需要狂徒与自然回血'],
     provenance: makeProv([{ type: 'data_site', label: 'Hexdata 综合统计' }]),
   },
+  {
+    id: 'masteryi',
+    ddragonKey: 'MasterYi',
+    name: '无极剑圣',
+    title: '易',
+    aliases: ['易', '剑圣', '易大师'],
+    pinyin: 'yi js wjjs jiansheng',
+    roles: ['assassin', 'fighter'],
+    tier: 'T1',
+    winRate: 53.1,
+    pickRate: 7.8,
+    funIndex: 5,
+    difficulty: '中等',
+    aramBuff: {
+      damageDealt: '-5%',
+      damageTaken: '+5%',
+    },
+    oneLiner: '秘术冲拳配虚幻武器可实现无缝阿尔法突袭，团战不可选取七进七出',
+    recommendedAugments: {
+      prismatic: [
+        {
+          augmentId: 'mystic_punch',
+          priority: 'S+',
+          reason: '普攻与Q双重缩减冷却，实现近乎无限Q无敌帧',
+        },
+        {
+          augmentId: 'dual_wield',
+          priority: 'S+',
+          reason: '翻倍攻击频率极速触发被动双重打击与真实伤害',
+        },
+        {
+          augmentId: 'blade_waltz',
+          priority: 'S',
+          reason: '额外提供一段不可选取爆发规避集火',
+        },
+      ],
+      gold: [
+        {
+          augmentId: 'ethereal_weapon',
+          priority: 'S+',
+          reason: '让Q技能每段斩击都施加破败与减CD特效',
+        },
+        {
+          augmentId: 'vampirism',
+          priority: 'S',
+          reason: '大幅强化进场持续收割续航',
+        },
+      ],
+      silver: [
+        {
+          augmentId: 'deft',
+          priority: 'S',
+          reason: '前期直接补足关键攻速阈值',
+        },
+      ],
+    },
+    builds: [
+      {
+        id: 'build_masteryi_onhit',
+        name: '无限阿尔法特效收割装',
+        styleTag: '不可选取特效流',
+        bootsId: '3006',
+        coreItemIds: ['3153', '3124', '6672', '3091'],
+        situationalItemIds: ['6333', '3748'],
+        summary: '围绕破败、羊刀与海妖高频触发普攻特效，结合秘术冲拳在团战中连续刷新Q技能规避伤害。',
+        allySynergy: ['有莫甘娜/璐璐给盾或前排先手骗出敌方硬控'],
+        counterEnemyComps: ['squishy', 'tanks'],
+        avoidEnemyComps: ['fighters'],
+        provenance: {
+          gamePatch: '16.24',
+          generatedAt: '2026-12-25 18:12 UTC+8',
+          verifiedAt: '2026-12-25 18:12 UTC+8',
+          freshness: 'current',
+          sources: [
+            {
+              type: 'bilibili',
+              label: 'B站 海斗七进七出剑圣与特效邪修盘点',
+              refUrl: 'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGS-ikfTJEoYIEtj_xNdlBd8dg4b3k72RJeWZCXozGv7EuKs38Jtf5pXA-OjxPrHAGrbUPoJUrQSY5wRVQv4wv7cDyltN5w4vzFNd819nFzRW-1VsvCzSi5qrTdWjIPoELtXw==',
+            },
+          ],
+        },
+      },
+    ],
+    anvilPriorities: [
+      {
+        statKey: 'attack_speed',
+        label: '攻击速度',
+        tier: 'T1',
+        reason: '加快被动双重打击与秘术冲拳刷新频率',
+      },
+      {
+        statKey: 'omnivamp',
+        label: '全能吸血',
+        tier: 'T1',
+        reason: '提高近身收割时的换血容错',
+      },
+      {
+        statKey: 'movespeed',
+        label: '移动速度',
+        tier: 'T2',
+        reason: '大招期间追击长手脆皮更丝滑',
+      },
+    ],
+    comboIds: ['combo_ezreal_ethereal_weapon_mystic_punch'],
+    tips: ['切忌第一波满编直接裸冲吃满硬控，等敌方交出关键定身后再开R切入。', 'W冥想重置普攻并可瞬间减免高额爆发伤害。'],
+    pitfalls: ['极怕日女、泰坦、蚂蚱等指向性连续硬控锁死秒杀'],
+    provenance: {
+      gamePatch: '16.24',
+      generatedAt: '2026-12-25 18:23 UTC+8',
+      verifiedAt: '2026-12-25 18:23 UTC+8',
+      freshness: 'current',
+      sources: [
+        {
+          type: 'curator',
+          label: 'v16.24 攻略扩充核验',
+        },
+      ],
+    },
+  },
+  {
+    id: 'jax',
+    ddragonKey: 'Jax',
+    name: '武器大师',
+    title: '贾克斯',
+    aliases: ['贾克斯', '武器'],
+    pinyin: 'jks wq wqds wuqi jiakesi',
+    roles: ['fighter'],
+    tier: 'T1',
+    winRate: 53.8,
+    pickRate: 6.9,
+    funIndex: 5,
+    difficulty: '中等',
+    aramBuff: {
+      damageDealt: '-5%',
+      damageTaken: '+5%',
+    },
+    oneLiner: '反击风暴电风扇永动机，拿到秘术冲拳后全程闪避普攻跳斩后排',
+    recommendedAugments: {
+      prismatic: [
+        {
+          augmentId: 'mystic_punch',
+          priority: 'S+',
+          reason: '高频普攻与W重置极速刷新E反击风暴与Q跳斩',
+        },
+        {
+          augmentId: 'cant_touch_this',
+          priority: 'S',
+          reason: '开大跳入人群享受无敌承伤窗口',
+        },
+      ],
+      gold: [
+        {
+          augmentId: 'ethereal_weapon',
+          priority: 'S+',
+          reason: 'W、E、R三环技能全部附加攻击特效联动减CD',
+        },
+        {
+          augmentId: 'apex_inventor',
+          priority: 'S',
+          reason: '缩短三相耀光、血手与金身装备冷却',
+        },
+      ],
+      silver: [
+        {
+          augmentId: 'adamant',
+          priority: 'S',
+          reason: '反击风暴群晕稳定叠满双抗',
+        },
+      ],
+    },
+    builds: [
+      {
+        id: 'build_jax_helicopter',
+        name: '三相青龙电风扇战士装',
+        styleTag: '无限反击战士',
+        bootsId: '3158',
+        coreItemIds: ['3078', '3161', '3153', '6333'],
+        situationalItemIds: ['3157', '3748'],
+        summary: '三相与朔极之矛拉满小技能急速，配合破败与死亡之舞在人群中连续开启反击风暴。',
+        allySynergy: ['搭配冲阵英雄或加速辅助一起突进后排'],
+        counterEnemyComps: ['fighters', 'squishy', 'assassins'],
+        avoidEnemyComps: ['immobile'],
+        provenance: {
+          gamePatch: '16.24',
+          generatedAt: '2026-12-25 18:12 UTC+8',
+          verifiedAt: '2026-12-25 18:12 UTC+8',
+          freshness: 'current',
+          sources: [
+            {
+              type: 'bilibili',
+              label: 'B站 海斗虚幻武器+秘术冲拳电风扇攻略',
+              refUrl: 'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH1op2mrP68aAzWviAvFi8kdgU4KehK6meZzTUIU2ppFWIHEvQXL0uhFnGDQCOxgX8bivbd2CnOFlhddKNgsqltai8Ph5ym8vmRgF5MG_ETBT_PA8Xpfm6oE4iJ8Ype2g4=',
+            },
+          ],
+        },
+      },
+    ],
+    anvilPriorities: [
+      {
+        statKey: 'haste',
+        label: '技能急速',
+        tier: 'T1',
+        reason: '无缝衔接反击风暴免伤控制',
+      },
+      {
+        statKey: 'attack_speed',
+        label: '攻击速度',
+        tier: 'T1',
+        reason: '加快大招被动三环与秘术冲拳触发',
+      },
+      {
+        statKey: 'resist',
+        label: '护甲/魔抗双抗',
+        tier: 'T2',
+        reason: '防止被法系爆发在E闪避之外秒杀',
+      },
+    ],
+    comboIds: ['combo_ezreal_ethereal_weapon_mystic_punch'],
+    tips: ['雪球命中后可先开E再飞过去落地秒晕多人，留Q技能追击闪现逃跑的C位。'],
+    pitfalls: ['反击风暴无法闪避纯法系AOE爆发，面对多法师阵容需补中娅或魔抗装'],
+    provenance: {
+      gamePatch: '16.24',
+      generatedAt: '2026-12-25 18:23 UTC+8',
+      verifiedAt: '2026-12-25 18:23 UTC+8',
+      freshness: 'current',
+      sources: [
+        {
+          type: 'curator',
+          label: 'v16.24 攻略扩充核验',
+        },
+      ],
+    },
+  },
+  {
+    id: 'caitlyn',
+    ddragonKey: 'Caitlyn',
+    name: '皮城女警',
+    title: '凯特琳',
+    aliases: ['凯特琳', '女警'],
+    pinyin: 'ktl nj pcnj kaitelin nvjing',
+    roles: ['marksman'],
+    tier: 'T0',
+    winRate: 54.9,
+    pickRate: 11.2,
+    funIndex: 5,
+    difficulty: '简单',
+    aramBuff: {
+      damageDealt: '-5%',
+      damageTaken: '+5%',
+    },
+    oneLiner: '650基础射程叠万用瞄准镜与火炮，防御塔外两枪爆头统治窄桥',
+    recommendedAugments: {
+      prismatic: [
+        {
+          augmentId: 'scopiest_weapons',
+          priority: 'S+',
+          reason: '将女警原本顶级的射程推至屏幕边缘无伤点人',
+        },
+        {
+          augmentId: 'jeweled_gauntlet',
+          priority: 'S',
+          reason: '让大招让子弹飞与Q穿刺射击打出核弹暴击',
+        },
+      ],
+      gold: [
+        {
+          augmentId: 'its_critical',
+          priority: 'S+',
+          reason: '快速凑满百暴大幅放大被动爆头倍率',
+        },
+        {
+          augmentId: 'skilled_sniper',
+          priority: 'S',
+          reason: '远距离Q与R命中返还大量冷却',
+        },
+      ],
+      silver: [
+        {
+          augmentId: 'typhoon',
+          priority: 'S+',
+          reason: '超远射程普攻额外分裂弩箭同时压低多人血线',
+        },
+      ],
+    },
+    builds: [
+      {
+        id: 'build_caitlyn_sniper',
+        name: '瞄准镜火炮超远爆头装',
+        styleTag: '超远暴击狙击',
+        bootsId: '3006',
+        coreItemIds: ['6676', '3094', '3031', '3036'],
+        situationalItemIds: ['3072', '3085'],
+        summary: '收集者+火炮+无尽拉满第一枪蓄力超远爆头斩杀线，窄桥夹子封路让对手寸步难行。',
+        allySynergy: ['搭配莫甘娜、拉克丝等定身控制队友秒接夹子爆头'],
+        counterEnemyComps: ['squishy', 'immobile'],
+        avoidEnemyComps: ['assassins'],
+        provenance: {
+          gamePatch: '16.24',
+          generatedAt: '2026-12-25 18:12 UTC+8',
+          verifiedAt: '2026-12-25 18:12 UTC+8',
+          freshness: 'current',
+          sources: [
+            {
+              type: 'bilibili',
+              label: 'B站 万用瞄准镜+火炮女警1100码射程实战',
+              refUrl: 'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGh-EsC20J0JDF9FTVK_Aue-NmF8xc0_7kNkib4NTZ9QU3Ci-WxtIEE_0UAkTjPHkGWzx27fciq0QQDO8ku2PFFl-KLPX-SFdiqorsw_G7owLNxgpGOwdw1EHEjYY1fbmgwXw==',
+            },
+          ],
+        },
+      },
+    ],
+    anvilPriorities: [
+      {
+        statKey: 'crit',
+        label: '暴击几率/爆伤',
+        tier: 'T1',
+        reason: '女警被动爆头直接享受暴击几率额外增伤系数',
+      },
+      {
+        statKey: 'ad',
+        label: '攻击力',
+        tier: 'T1',
+        reason: '提升爆头、夹子与大招基础斩杀面板',
+      },
+      {
+        statKey: 'penetration',
+        label: '护甲穿透',
+        tier: 'T2',
+        reason: '避免中后期爆头打不动叠甲前排',
+      },
+    ],
+    comboIds: ['combo_caitlyn_scopiest_weapons_typhoon'],
+    tips: ['把W约德尔诱捕器横排铺在防御塔残骸与草丛边缘，窄桥敌人走位极易踩夹触发双倍射程爆头。'],
+    pitfalls: ['火炮虽能强化射程，但首件需先出收集者或无尽保证基础攻击力，否则点人不痛'],
+    provenance: {
+      gamePatch: '16.24',
+      generatedAt: '2026-12-25 18:23 UTC+8',
+      verifiedAt: '2026-12-25 18:23 UTC+8',
+      freshness: 'current',
+      sources: [
+        {
+          type: 'curator',
+          label: 'v16.24 攻略扩充核验',
+        },
+      ],
+    },
+  },
+  {
+    id: 'twitch',
+    ddragonKey: 'Twitch',
+    name: '瘟疫之源',
+    title: '图奇',
+    aliases: ['图奇', '老鼠'],
+    pinyin: 'tq ls wyzy laoshu tuqi',
+    roles: ['marksman', 'assassin'],
+    tier: 'T0',
+    winRate: 55.2,
+    pickRate: 9.4,
+    funIndex: 5,
+    difficulty: '中等',
+    aramBuff: {
+      damageDealt: '-5%',
+      damageTaken: '+5%',
+    },
+    oneLiner: '隐身现身开启火力全开，瞄准镜或双修叠攻加持下三秒贯穿敌方五人',
+    recommendedAugments: {
+      prismatic: [
+        {
+          augmentId: 'scopiest_weapons',
+          priority: 'S+',
+          reason: '叠加R技能额外射程，屏幕外无伤穿透扫射',
+        },
+        {
+          augmentId: 'masterof_duality',
+          priority: 'S+',
+          reason: '开R飓风群体穿透一秒叠出数十层双修面板',
+        },
+      ],
+      gold: [
+        {
+          augmentId: 'firebrand',
+          priority: 'S+',
+          reason: '飓风分裂箭群体叠满无限层最大生命百分比灼烧',
+        },
+        {
+          augmentId: 'its_critical',
+          priority: 'S',
+          reason: '加速暴击三件套成型秒杀后排',
+        },
+      ],
+      silver: [
+        {
+          augmentId: 'typhoon',
+          priority: 'S+',
+          reason: '与卢安娜的飓风双重分裂弩箭叠加被动毒层',
+        },
+        {
+          augmentId: 'esc_apade',
+          priority: 'S',
+          reason: '配合物法皆修将叠出的海量法强全额转为攻击力',
+        },
+      ],
+    },
+    builds: [
+      {
+        id: 'build_twitch_spray',
+        name: '飓风火炮全屏贯穿暴击装',
+        styleTag: '隐身全屏贯穿',
+        bootsId: '3006',
+        coreItemIds: ['6676', '3085', '3031', '3094'],
+        situationalItemIds: ['3153', '3036'],
+        summary: '利用Q潜行找侧翼角度，开R配合飓风+无尽+收集者瞬间把五人血条融化斩杀刷新Q。',
+        allySynergy: ['璐璐、猫、米利欧等软辅贴身给攻速护盾即可接管比赛'],
+        counterEnemyComps: ['squishy', 'immobile'],
+        avoidEnemyComps: ['assassins'],
+        provenance: {
+          gamePatch: '16.24',
+          generatedAt: '2026-12-25 18:12 UTC+8',
+          verifiedAt: '2026-12-25 18:12 UTC+8',
+          freshness: 'current',
+          sources: [
+            {
+              type: 'nga',
+              label: 'NGA 大乱斗老鼠台风+瞄准镜暴击流攻略',
+              refUrl: 'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF44i8sA4mPFQuXVa04U4hPhPxnSyMtL0viRLXuoR0mo4BsFlhz2gvGcSWxiyK8VHLYTWZ8lm_OCP5w_gIzI150cmc2qcoXqy09HIwBOmEYQvYA2Zd5tAuBgshJ_l0=',
+            },
+          ],
+        },
+      },
+    ],
+    anvilPriorities: [
+      {
+        statKey: 'attack_speed',
+        label: '攻击速度',
+        tier: 'T1',
+        reason: '最大化大招持续窗口内的穿透射击次数',
+      },
+      {
+        statKey: 'crit',
+        label: '暴击几率/爆伤',
+        tier: 'T1',
+        reason: '放大飓风群体分裂暴击爆发',
+      },
+      {
+        statKey: 'ad',
+        label: '攻击力',
+        tier: 'T2',
+        reason: '同步提高穿透普攻与E毒性爆发面板',
+      },
+    ],
+    comboIds: [
+      'combo_caitlyn_scopiest_weapons_typhoon',
+      'combo_kogmaw_masterof_duality_esc_apade',
+    ],
+    tips: ['没有大招时切勿强行现身换血，利用Q隐身等双方前排交火瞬间再在极限射程开R扫射。'],
+    pitfalls: ['无位移极怕雪球突脸刺客，敌方刺客多时现身位置务必站在己方控制英雄身边'],
+    provenance: {
+      gamePatch: '16.24',
+      generatedAt: '2026-12-25 18:23 UTC+8',
+      verifiedAt: '2026-12-25 18:23 UTC+8',
+      freshness: 'current',
+      sources: [
+        {
+          type: 'curator',
+          label: 'v16.24 攻略扩充核验',
+        },
+      ],
+    },
+  },
+  {
+    id: 'kogmaw',
+    ddragonKey: 'KogMaw',
+    name: '深渊巨口',
+    title: '克格莫',
+    aliases: ['克格莫', '大嘴'],
+    pinyin: 'kgm dz syjk dazui kegemo',
+    roles: ['marksman', 'mage'],
+    tier: 'T0',
+    winRate: 56.1,
+    pickRate: 8.8,
+    funIndex: 5,
+    difficulty: '中等',
+    aramBuff: {
+      damageDealt: '-10%',
+      damageTaken: '+8%',
+    },
+    oneLiner: 'W百分比混伤天生适配双修与攻速特效海克斯，前排万血肉坦头号克星',
+    recommendedAugments: {
+      prismatic: [
+        {
+          augmentId: 'masterof_duality',
+          priority: 'S+',
+          reason: '超高攻速瞬间叠满法强，同时放大W最大生命百分比伤害',
+        },
+        {
+          augmentId: 'dual_wield',
+          priority: 'S+',
+          reason: '攻速突破上限化身移动百分比加特林',
+        },
+        {
+          augmentId: 'scopiest_weapons',
+          priority: 'S',
+          reason: '叠加W射程在绝对安全距离融化前排',
+        },
+      ],
+      gold: [
+        {
+          augmentId: 'firebrand',
+          priority: 'S+',
+          reason: '高频分裂普攻叠加无限层最大生命灼烧',
+        },
+        {
+          augmentId: 'vampirism',
+          priority: 'S',
+          reason: '弥补无位移短板，站撸吸血顶住消耗',
+        },
+      ],
+      silver: [
+        {
+          augmentId: 'esc_apade',
+          priority: 'S+',
+          reason: '联动物法皆修实现每次普攻永久叠加高额攻击力',
+        },
+        {
+          augmentId: 'deft',
+          priority: 'S',
+          reason: '平滑度过前期攻速空窗',
+        },
+      ],
+    },
+    builds: [
+      {
+        id: 'build_kogmaw_duality',
+        name: '羊刀飓风百分比融坦装',
+        styleTag: '混伤特效机关枪',
+        bootsId: '3006',
+        coreItemIds: ['6672', '3124', '3085', '3153'],
+        situationalItemIds: ['3091', '3748'],
+        summary: '海妖+羊刀+飓风极速触发W百分比魔法伤害与物法皆修叠层，补智慧末刃或巨九兼顾坦度。',
+        allySynergy: ['有璐璐、布隆、塔姆等保排辅助时胜率断档领先'],
+        counterEnemyComps: ['tanks', 'fighters'],
+        avoidEnemyComps: ['assassins'],
+        provenance: {
+          gamePatch: '16.24',
+          generatedAt: '2026-12-25 18:12 UTC+8',
+          verifiedAt: '2026-12-25 18:12 UTC+8',
+          freshness: 'current',
+          sources: [
+            {
+              type: 'nga',
+              label: 'NGA 海斗大嘴/VN攻速特效与海妖起手出装心得',
+              refUrl: 'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGdmwv0EBgll9Xc99cVCIKlKchyTh6bwAjdvmPlmnYcQ9RLzslG0nQqIASgu7HBeG5WVXOO7huNkwOycJ9H1Px4OdY7mClH1BN2y3VAEgqeNOWYXrWg0DPGcwOyC-Q=',
+            },
+          ],
+        },
+      },
+    ],
+    anvilPriorities: [
+      {
+        statKey: 'attack_speed',
+        label: '攻击速度',
+        tier: 'T1',
+        reason: 'W开启8秒窗口内每多A一发都是成吨百分比混伤',
+      },
+      {
+        statKey: 'omnivamp',
+        label: '全能吸血',
+        tier: 'T1',
+        reason: '混伤输出唯有全能吸血能吃满双系回复',
+      },
+      {
+        statKey: 'health',
+        label: '最大生命值',
+        tier: 'T2',
+        reason: '本身输出完全溢出，补血量防止被不明AOE秒杀',
+      },
+    ],
+    comboIds: ['combo_kogmaw_masterof_duality_esc_apade'],
+    tips: ['W技能真空期绝不往前站，用E减速与R远程收残血，W转好再开火推进。'],
+    pitfalls: ['三件输出装后伤害已完全足够融化任何坦克，末两件优先补魔抗或血量防装避免暴毙'],
+    provenance: {
+      gamePatch: '16.24',
+      generatedAt: '2026-12-25 18:23 UTC+8',
+      verifiedAt: '2026-12-25 18:23 UTC+8',
+      freshness: 'current',
+      sources: [
+        {
+          type: 'curator',
+          label: 'v16.24 攻略扩充核验',
+        },
+      ],
+    },
+  },
+  {
+    id: 'amumu',
+    ddragonKey: 'Amumu',
+    name: '殇之木乃伊',
+    title: '阿木木',
+    aliases: ['阿木木', '木木'],
+    pinyin: 'amm mm szmny amumu',
+    roles: ['tank', 'mage'],
+    tier: 'T0',
+    winRate: 55.6,
+    pickRate: 9.1,
+    funIndex: 5,
+    difficulty: '简单',
+    aramBuff: {
+      damageDealt: '-5%',
+      damageTaken: '+5%',
+    },
+    oneLiner: '双Q加团控大招高频触发巨像护盾，搭配慢炖与W双灼烧粘死全场',
+    recommendedAugments: {
+      prismatic: [
+        {
+          augmentId: 'courageofthe_colossus',
+          priority: 'S+',
+          reason: '两段Q与大招群体禁锢连续刷新巨额生命护盾',
+        },
+        {
+          augmentId: 'slow_cooker',
+          priority: 'S+',
+          reason: '与W绝望光环和日炎形成三重范围持续灼烧',
+        },
+        {
+          augmentId: 'cant_touch_this',
+          priority: 'S',
+          reason: '开大控住五人同时进入无敌免疫集火',
+        },
+      ],
+      gold: [
+        {
+          augmentId: 'impassable',
+          priority: 'S+',
+          reason: '同时触发余震双抗爆炸与冰川减速领域',
+        },
+        {
+          augmentId: 'apex_inventor',
+          priority: 'S',
+          reason: '加快心之钢与无终恨意回血频率',
+        },
+      ],
+      silver: [
+        {
+          augmentId: 'adamant',
+          priority: 'S',
+          reason: '多段硬控轻松叠满双抗加成',
+        },
+      ],
+    },
+    builds: [
+      {
+        id: 'build_amumu_furnace',
+        name: '心之钢日炎三重熔炉装',
+        styleTag: '团控不死熔炉',
+        bootsId: '3047',
+        coreItemIds: ['3084', '3068', '2502', '6653'],
+        situationalItemIds: ['3065', '3075'],
+        summary: '高血量放大慢炖与日炎范围烫伤，无终恨意提供持久团战吸取续航，补大面具强化被动真伤。',
+        allySynergy: ['搭配火男、女枪、卡特等AOE英雄，大招控住瞬间毁天灭地'],
+        counterEnemyComps: ['squishy', 'fighters', 'assassins'],
+        avoidEnemyComps: ['tanks'],
+        provenance: {
+          gamePatch: '16.24',
+          generatedAt: '2026-12-25 18:12 UTC+8',
+          verifiedAt: '2026-12-25 18:12 UTC+8',
+          freshness: 'current',
+          sources: [
+            {
+              type: 'reddit',
+              label: 'r/ARAM Courage of the Colossus + Slow Cooker Tank Guide',
+              refUrl: 'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGS1ew2wVQfvFymn_R72pCTGi3Bvl2HWn8Dgx49JoyU-nhIUlmDDKA4ExROhPF-3uxS_fcnl0887aDpG6NhSEr3ufvHmSlMXxH2wEsROk-NKDQmmRzeumOLysmqjt5TTNchSd3FlhZCcsaY5_GyO3EgJNhkz0BM4plUgRd-OBVDC9kfeKNDI5h3xxNHCIuwCX9VHl7bDVU2axPi',
+            },
+          ],
+        },
+      },
+    ],
+    anvilPriorities: [
+      {
+        statKey: 'health',
+        label: '最大生命值',
+        tier: 'T1',
+        reason: '同步提高巨像护盾厚度与慢炖每秒灼烧伤害',
+      },
+      {
+        statKey: 'resist',
+        label: '护甲/魔抗双抗',
+        tier: 'T1',
+        reason: '配合E被动物理减伤让敌方根本打不动护盾',
+      },
+      {
+        statKey: 'haste',
+        label: '技能急速',
+        tier: 'T2',
+        reason: '缩短两发Q与大招开团冷却',
+      },
+    ],
+    comboIds: ['combo_amumu_courageofthe_colossus_slow_coo'],
+    tips: ['利用雪球近身先R控住多人，留两发Q技能分别打断敌方后续进场或追击交闪的C位。'],
+    pitfalls: ['进场前留意队友跟进距离，避免雪球加Q超远脱节导致队友跟不上输出'],
+    provenance: {
+      gamePatch: '16.24',
+      generatedAt: '2026-12-25 18:23 UTC+8',
+      verifiedAt: '2026-12-25 18:23 UTC+8',
+      freshness: 'current',
+      sources: [
+        {
+          type: 'curator',
+          label: 'v16.24 攻略扩充核验',
+        },
+      ],
+    },
+  },
+  {
+    id: 'sion',
+    ddragonKey: 'Sion',
+    name: '亡灵战神',
+    title: '塞恩',
+    aliases: ['塞恩', '老司机'],
+    pinyin: 'se wlzs saien laosiji',
+    roles: ['tank', 'fighter'],
+    tier: 'T1',
+    winRate: 54.3,
+    pickRate: 8.5,
+    funIndex: 5,
+    difficulty: '简单',
+    aramBuff: {
+      damageDealt: '-10%',
+      damageTaken: '+10%',
+    },
+    oneLiner: 'W被动无限涨血天然契合慢炖与心之钢，后期两万血体型堵死整座桥',
+    recommendedAugments: {
+      prismatic: [
+        {
+          augmentId: 'slow_cooker',
+          priority: 'S+',
+          reason: '塞恩天生超高最大生命值让慢炖灼烧伤害冠绝全场',
+        },
+        {
+          augmentId: 'goliath',
+          priority: 'S+',
+          reason: '百分比放大被动与心之钢海量血量',
+        },
+        {
+          augmentId: 'courageofthe_colossus',
+          priority: 'S',
+          reason: 'Q击飞与R撞击生成数千点超厚护盾',
+        },
+      ],
+      gold: [
+        {
+          augmentId: 'apex_inventor',
+          priority: 'S+',
+          reason: '高频触发心之钢叠层与无终恨意吸血',
+        },
+        {
+          augmentId: 'impassable',
+          priority: 'S',
+          reason: '蓄力Q或R命中瞬间铺开冰川减速带',
+        },
+      ],
+      silver: [
+        {
+          augmentId: 'dive_bomber',
+          priority: 'S',
+          reason: '阵亡自爆真伤再接尸体狂暴拍人双重威胁',
+        },
+        {
+          augmentId: 'adamant',
+          priority: 'S',
+          reason: '弥补自身+10%承伤Debuff，越控越肉',
+        },
+      ],
+    },
+    builds: [
+      {
+        id: 'build_sion_colossus',
+        name: '万血体修熔炉血铠装',
+        styleTag: '万血巨兽平推',
+        bootsId: '3047',
+        coreItemIds: ['3084', '3068', '2502', '2501'],
+        situationalItemIds: ['3748', '3065'],
+        summary: '心之钢+日炎+无终恨意撑起过万生命值持续烫人，第四件补霸王血铠将万血转化为数百攻击力。',
+        allySynergy: ['我方有长手射手或法师跟在巨型身板后安全输出'],
+        counterEnemyComps: ['squishy', 'assassins', 'fighters'],
+        avoidEnemyComps: ['tanks'],
+        provenance: {
+          gamePatch: '16.24',
+          generatedAt: '2026-12-25 18:12 UTC+8',
+          verifiedAt: '2026-12-25 18:12 UTC+8',
+          freshness: 'current',
+          sources: [
+            {
+              type: 'bilibili',
+              label: 'B站 海斗纯肉体修心之钢万血巨兽流攻略',
+              refUrl: 'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHKVTSW5ZWfWxmMsGL2ZC8vw8jyNZTsCrBFslG2JLKHqcifNmxfV2mV8x-Ac4TOaaEBXQ5Bcp299UBMTz5is1olIflt8cyhd9oZOyLwnA9aAOYUbsPwFii7O2iu51OP8Pq7ww==',
+            },
+          ],
+        },
+      },
+    ],
+    anvilPriorities: [
+      {
+        statKey: 'resist',
+        label: '护甲/魔抗双抗',
+        tier: 'T1',
+        reason: '本身血量极高且有+10%承伤修正，补双抗有效生命翻倍',
+      },
+      {
+        statKey: 'health',
+        label: '最大生命值',
+        tier: 'T1',
+        reason: '同步放大慢炖、日炎、血铠与巨九收益',
+      },
+      {
+        statKey: 'haste',
+        label: '技能急速',
+        tier: 'T2',
+        reason: '加快W护盾循环吸收消耗',
+      },
+    ],
+    comboIds: ['combo_amumu_courageofthe_colossus_slow_coo'],
+    tips: ['多卡嚎哭深渊两侧草丛盲视野蓄力满Q，阵亡后尸体普攻同样可以触发心之钢当啷叠层！'],
+    pitfalls: ['遇到大嘴、薇恩、火男等百分比打肉英雄时尽早补振奋或兰顿抗性装，切忌纯裸血量'],
+    provenance: {
+      gamePatch: '16.24',
+      generatedAt: '2026-12-25 18:23 UTC+8',
+      verifiedAt: '2026-12-25 18:23 UTC+8',
+      freshness: 'current',
+      sources: [
+        {
+          type: 'curator',
+          label: 'v16.24 攻略扩充核验',
+        },
+      ],
+    },
+  },
+  {
+    id: 'xerath',
+    ddragonKey: 'Xerath',
+    name: '远古巫灵',
+    title: '泽拉斯',
+    aliases: ['泽拉斯', '法术炮台'],
+    pinyin: 'zls ygwl zelasi',
+    roles: ['mage'],
+    tier: 'T0',
+    winRate: 54.7,
+    pickRate: 10.6,
+    funIndex: 5,
+    difficulty: '中等',
+    aramBuff: {
+      damageDealt: '-10%',
+      damageTaken: '+10%',
+    },
+    oneLiner: '超远QWR天生满触发精准奇才弹幕与法术苏醒震波，一发技能三重打击',
+    recommendedAugments: {
+      prismatic: [
+        {
+          augmentId: 'trueshot_prodigy',
+          priority: 'S+',
+          reason: '每一次远程Q/W/R命中都额外自动发射一道精准弹幕',
+        },
+        {
+          augmentId: 'spellwake',
+          priority: 'S+',
+          reason: '超长施法距离生成贯穿全桥的地面爆炸震波',
+        },
+        {
+          augmentId: 'eureka',
+          priority: 'S',
+          reason: '高法强转海量急速化身无限重炮台',
+        },
+      ],
+      gold: [
+        {
+          augmentId: 'skilled_sniper',
+          priority: 'S+',
+          reason: '远距离非指向技能命中大幅返还冷却实现连发Q',
+        },
+        {
+          augmentId: 'magic_missile',
+          priority: 'S',
+          reason: '距离越远附带最大生命百分比真伤越高',
+        },
+      ],
+      silver: [
+        {
+          augmentId: 'erosion',
+          priority: 'A',
+          reason: '高频Poke削减敌方魔抗',
+        },
+      ],
+    },
+    builds: [
+      {
+        id: 'build_xerath_artillery',
+        name: '卢登视界超远重炮装',
+        styleTag: '全屏重炮压制',
+        bootsId: '3020',
+        coreItemIds: ['6655', '4628', '3089', '4645'],
+        situationalItemIds: ['3135', '3157'],
+        summary: '卢登提供蓝量与溅射清线，视界专注全程覆盖远程增伤与视野显形，配合大帽影焰远程秒脆皮。',
+        allySynergy: ['有前排或反手保护辅助卡住桥面防止刺客强突'],
+        counterEnemyComps: ['squishy', 'immobile'],
+        avoidEnemyComps: ['assassins'],
+        provenance: {
+          gamePatch: '16.24',
+          generatedAt: '2026-12-25 18:12 UTC+8',
+          verifiedAt: '2026-12-25 18:12 UTC+8',
+          freshness: 'current',
+          sources: [
+            {
+              type: 'reddit',
+              label: 'r/ARAM Trueshot Prodigy Artillery Poke Discussion',
+              refUrl: 'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH55dwyeyUoDDBVplR35Xorg8K2XKXcb9azORBNjZmswhh59WTC5Ce9G6DCnVTm9_x58L9-l38U4bX0Ib0vMl0_OArozT1RTZbLZb9VR452RhTgsC1zaOSIsPWp4RAayunBe5jdMIkHOj0FVAMuMVKcCcgIIbITnlVsvXyFV8y9QmJUmFh6eFr_iNeKiusF1ljbAME=',
+            },
+          ],
+        },
+      },
+    ],
+    anvilPriorities: [
+      {
+        statKey: 'penetration',
+        label: '法术穿透',
+        tier: 'T1',
+        reason: '抵消大乱斗-10%输出削弱，打脆皮接近真伤',
+      },
+      {
+        statKey: 'ap',
+        label: '法术强度',
+        tier: 'T1',
+        reason: '直接拉高QWR与法术苏醒震波面板',
+      },
+      {
+        statKey: 'haste',
+        label: '技能急速',
+        tier: 'T2',
+        reason: '提高消耗压制频率',
+      },
+    ],
+    comboIds: ['combo_xerath_spellwake_trueshot_prodigy'],
+    tips: ['先丢W中心减速再秒接蓄力Q命中率极高，被动回蓝冷却好后可平A敌方英雄获取双倍回蓝。'],
+    pitfalls: ['开大招原地架炮时切忌站在敌方雪球射程内，务必退回塔后安全位置再开启R'],
+    provenance: {
+      gamePatch: '16.24',
+      generatedAt: '2026-12-25 18:23 UTC+8',
+      verifiedAt: '2026-12-25 18:23 UTC+8',
+      freshness: 'current',
+      sources: [
+        {
+          type: 'curator',
+          label: 'v16.24 攻略扩充核验',
+        },
+      ],
+    },
+  },
+  {
+    id: 'ziggs',
+    ddragonKey: 'Ziggs',
+    name: '爆破鬼才',
+    title: '吉格斯',
+    aliases: ['吉格斯', '炸弹人'],
+    pinyin: 'jgs zdr bpgc jigesi zhadanren',
+    roles: ['mage'],
+    tier: 'T1',
+    winRate: 53.9,
+    pickRate: 9.8,
+    funIndex: 5,
+    difficulty: '简单',
+    aramBuff: {
+      damageDealt: '-15%',
+      damageTaken: '+15%',
+    },
+    oneLiner: '满地雷区封锁窄桥走位，搭配法术苏醒与特效触发弥补减伤光速推塔',
+    recommendedAugments: {
+      prismatic: [
+        {
+          augmentId: 'spellwake',
+          priority: 'S+',
+          reason: '高频弹跳炸弹与雷区持续触发地面震波补足爆发',
+        },
+        {
+          augmentId: 'trueshot_prodigy',
+          priority: 'S+',
+          reason: '远程炸弹与大招蹭到即触发全屏精准弹幕',
+        },
+        {
+          augmentId: 'infernal_conduit',
+          priority: 'S',
+          reason: '雷区持续触发灼烧减冷却无限铺雷',
+        },
+      ],
+      gold: [
+        {
+          augmentId: 'magic_missile',
+          priority: 'S+',
+          reason: '固定百分比真伤无视吉格斯-15%大乱斗减伤修正',
+        },
+        {
+          augmentId: 'skilled_sniper',
+          priority: 'S',
+          reason: '远距离Q命中连续刷新炸弹',
+        },
+      ],
+      silver: [
+        {
+          augmentId: 'erosion',
+          priority: 'S',
+          reason: 'E技能雷区多段减速快速叠满破抗帮全队增伤',
+        },
+      ],
+    },
+    builds: [
+      {
+        id: 'build_ziggs_artillery',
+        name: '火炬视界铺场拆塔装',
+        styleTag: '特效消耗拆塔',
+        bootsId: '3020',
+        coreItemIds: ['2503', '4628', '6653', '3089'],
+        situationalItemIds: ['3165', '3135'],
+        summary: '利用火炬+大面具+视界专注固定特效灼烧绕开自身减伤Debuff，配合W定点爆破残血防御塔。',
+        allySynergy: ['搭配前排抗线推进，兵线进塔几秒即可爆破防御塔'],
+        counterEnemyComps: ['immobile', 'tanks'],
+        avoidEnemyComps: ['assassins'],
+        provenance: {
+          gamePatch: '16.24',
+          generatedAt: '2026-12-25 18:12 UTC+8',
+          verifiedAt: '2026-12-25 18:12 UTC+8',
+          freshness: 'current',
+          sources: [
+            {
+              type: 'bilibili',
+              label: 'B站 海克斯大乱斗炮台丢子流通用公式',
+              refUrl: 'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGcNd9omPmGBTlgWdhBTrJ_Ng7a8dvIiOkXgoudGP-_0RgqqX5zeQe0Gdv8wpOVvcsElzJxLPgXy9aBlz6jJebeibIjuZMjGW0Ngo4es_2Ebo5cK8RLymzu-oMVoMYdszU=',
+            },
+          ],
+        },
+      },
+    ],
+    anvilPriorities: [
+      {
+        statKey: 'haste',
+        label: '技能急速',
+        tier: 'T1',
+        reason: '全程无缝铺设E雷区封死桥面',
+      },
+      {
+        statKey: 'penetration',
+        label: '法术穿透',
+        tier: 'T1',
+        reason: '放大双面具灼烧与法术苏醒震波伤害',
+      },
+      {
+        statKey: 'ap',
+        label: '法术强度',
+        tier: 'T2',
+        reason: '强化被动拆塔普攻与大招清兵效率',
+      },
+    ],
+    comboIds: ['combo_xerath_spellwake_trueshot_prodigy'],
+    tips: ['吉格斯在大乱斗有-15%伤害修正，优先选择魔法飞弹、法术苏醒与双面具等特效伤害收益远高于纯堆面板。'],
+    pitfalls: ['W定点爆破既是拆塔神技也是唯一位移逃生手段，敌方有突脸英雄时不要随意交W清兵'],
+    provenance: {
+      gamePatch: '16.24',
+      generatedAt: '2026-12-25 18:23 UTC+8',
+      verifiedAt: '2026-12-25 18:23 UTC+8',
+      freshness: 'current',
+      sources: [
+        {
+          type: 'curator',
+          label: 'v16.24 攻略扩充核验',
+        },
+      ],
+    },
+  },
+  {
+    id: 'veigar',
+    ddragonKey: 'Veigar',
+    name: '邪恶小法师',
+    title: '维迦',
+    aliases: ['维迦', '小法', '小法师'],
+    pinyin: 'wj xf xexfs weijia xiaofa',
+    roles: ['mage'],
+    tier: 'T0',
+    winRate: 55.4,
+    pickRate: 10.3,
+    funIndex: 5,
+    difficulty: '简单',
+    aramBuff: {
+      damageDealt: '-10%',
+      damageTaken: '+10%',
+    },
+    oneLiner: '扭曲空间封死半座桥，被动无限叠法强配法术苏醒或尤里卡后期一招秒人',
+    recommendedAugments: {
+      prismatic: [
+        {
+          augmentId: 'spellwake',
+          priority: 'S+',
+          reason: 'E扭曲空间困住敌人后W与Q必中连环触发地面震波',
+        },
+        {
+          augmentId: 'eureka',
+          priority: 'S+',
+          reason: '被动白嫖上千法强直接转化为超高技能急速，几秒一个E笼子',
+        },
+        {
+          augmentId: 'jeweled_gauntlet',
+          priority: 'S',
+          reason: '千法面板配合大招技能暴击满血蒸发前排',
+        },
+      ],
+      gold: [
+        {
+          augmentId: 'phenomenal_evil',
+          priority: 'S',
+          reason: '与自身被动双重无限叠加法强',
+        },
+        {
+          augmentId: 'magic_missile',
+          priority: 'S',
+          reason: '高频Q消耗附带真伤',
+        },
+      ],
+      silver: [
+        {
+          augmentId: 'mindto_matter',
+          priority: 'A',
+          reason: '蓝量装兼顾生命值提升站场容错',
+        },
+      ],
+    },
+    builds: [
+      {
+        id: 'build_veigar_cage',
+        name: '千法大帽视界秒杀装',
+        styleTag: '封路控场核爆',
+        bootsId: '3020',
+        coreItemIds: ['6655', '3089', '4628', '3135'],
+        situationalItemIds: ['3157', '2502'],
+        summary: '第二件直接裸大帽放大被动层数，视界专注与法穿棒成型后QR瞬秒任何走位失误的敌人，大后期可补肉装防秒。',
+        allySynergy: ['与任何AOE或钩子/击退英雄配合都能把E技能变成必死牢笼'],
+        counterEnemyComps: ['fighters', 'immobile', 'squishy'],
+        avoidEnemyComps: ['assassins'],
+        provenance: {
+          gamePatch: '16.24',
+          generatedAt: '2026-12-25 18:12 UTC+8',
+          verifiedAt: '2026-12-25 18:12 UTC+8',
+          freshness: 'current',
+          sources: [
+            {
+              type: 'data_site',
+              label: 'Mobalytics ARAM Mayhem Spellwake Mage Guide',
+              refUrl: 'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHQZKwiIyyNYSy0OPgY22dIvgL9Sfy7deitKUmUOuE96i2Da6qFeIKAfQ3kNHAKBJaLNYuBcdlGEHVosJMG7WD7M5NuvuFzMWZMUVgTOR44mATRN975JmBx4pBs5OBLkq_N_Cy8_Gd3yQ-JZctalsDVxXk=',
+            },
+          ],
+        },
+      },
+    ],
+    anvilPriorities: [
+      {
+        statKey: 'haste',
+        label: '技能急速',
+        tier: 'T1',
+        reason: '小法不缺法强，缩短E扭曲空间冷却才是团战胜负手',
+      },
+      {
+        statKey: 'penetration',
+        label: '法术穿透',
+        tier: 'T1',
+        reason: '让上千法强实打实穿透敌方魔抗',
+      },
+      {
+        statKey: 'movespeed',
+        label: '移动速度',
+        tier: 'T2',
+        reason: '方便拉扯上前放E框人后安全后撤',
+      },
+    ],
+    comboIds: ['combo_xerath_spellwake_trueshot_prodigy'],
+    tips: ['大后期法强破千后，第五、六件直接补狂徒、心之钢或无终恨意等肉装，既秒人又打不死。'],
+    pitfalls: ['放E时尽量用边缘直接刮晕敌人，或把整个敌方阵型分割成前后两截'],
+    provenance: {
+      gamePatch: '16.24',
+      generatedAt: '2026-12-25 18:23 UTC+8',
+      verifiedAt: '2026-12-25 18:23 UTC+8',
+      freshness: 'current',
+      sources: [
+        {
+          type: 'curator',
+          label: 'v16.24 攻略扩充核验',
+        },
+      ],
+    },
+  },
+  {
+    id: 'syndra',
+    ddragonKey: 'Syndra',
+    name: '暗黑元首',
+    title: '辛德拉',
+    aliases: ['辛德拉', '球女'],
+    pinyin: 'xdl qn ahys xindela',
+    roles: ['mage'],
+    tier: 'T1',
+    winRate: 53.5,
+    pickRate: 8.2,
+    funIndex: 5,
+    difficulty: '中等',
+    aramBuff: {
+      damageDealt: '0%',
+      damageTaken: '0%',
+    },
+    oneLiner: '大乱斗零削弱高爆发法核，QE超远推球群晕接大招斩杀统治中后期',
+    recommendedAugments: {
+      prismatic: [
+        {
+          augmentId: 'jeweled_gauntlet',
+          priority: 'S+',
+          reason: '多球大招享受暴击加成直接满血蒸发C位',
+        },
+        {
+          augmentId: 'spellwake',
+          priority: 'S',
+          reason: 'QE远距离推球眩晕稳定吃满震波伤害',
+        },
+      ],
+      gold: [
+        {
+          augmentId: 'skilled_sniper',
+          priority: 'S',
+          reason: '远距离QE命中刷新技能循环',
+        },
+        {
+          augmentId: 'magic_missile',
+          priority: 'S',
+          reason: '提升远程消耗压血能力',
+        },
+      ],
+      silver: [
+        {
+          augmentId: 'adapt',
+          priority: 'S+',
+          reason: '解锁NGA热议魔切+青龙刀转千法面板邪修路线',
+        },
+        {
+          augmentId: 'mindto_matter',
+          priority: 'S',
+          reason: '双眼泪构筑同步获得高额额外生命值',
+        },
+      ],
+    },
+    builds: [
+      {
+        id: 'build_syndra_burst',
+        name: '卢登影焰零削弱秒杀装',
+        styleTag: '远程群控爆发',
+        bootsId: '3020',
+        coreItemIds: ['6655', '4645', '3089', '3135'],
+        situationalItemIds: ['3157', '4628'],
+        summary: '大乱斗罕见0减伤法师，被动满层自带大招斩杀与额外法强百分比加成，影焰大帽成型一套瞬秒。',
+        allySynergy: ['有前排顶视野即可在后排反复利用QE超远摸奖开团'],
+        counterEnemyComps: ['squishy', 'fighters'],
+        avoidEnemyComps: ['assassins'],
+        provenance: {
+          gamePatch: '16.24',
+          generatedAt: '2026-12-25 18:12 UTC+8',
+          verifiedAt: '2026-12-25 18:12 UTC+8',
+          freshness: 'current',
+          sources: [
+            {
+              type: 'nga',
+              label: 'NGA 海斗辛德拉物转法与法核出装讨论',
+              refUrl: 'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEMKH-QrhVM232u65-wZH2loclQGJ165rBPeMqW6hC_DV_Fp3woNvjpIf0ZQ1O5hi62-XppZfn2rS5fA9SMOgFD4OWGI4mJObRc6q6kgz7UJZGynsFjyeckhNYhzOWZ',
+            },
+          ],
+        },
+      },
+    ],
+    anvilPriorities: [
+      {
+        statKey: 'ap',
+        label: '法术强度',
+        tier: 'T1',
+        reason: '联动被动120层法强百分比增幅',
+      },
+      {
+        statKey: 'haste',
+        label: '技能急速',
+        tier: 'T1',
+        reason: '场上能同时存留更多暗黑法球提高大招球数',
+      },
+      {
+        statKey: 'penetration',
+        label: '法术穿透',
+        tier: 'T2',
+        reason: '提高QE二连秒后排斩杀线',
+      },
+    ],
+    comboIds: [],
+    tips: ['前期优先用Q+W消耗敌人快速叠满被动断法碎片层数，解锁Q双发充能与大招斩杀阈值。'],
+    pitfalls: ['E弱者退散是唯一反突脸保命技能，敌方刺客没交突进前留好E自保'],
+    provenance: {
+      gamePatch: '16.24',
+      generatedAt: '2026-12-25 18:23 UTC+8',
+      verifiedAt: '2026-12-25 18:23 UTC+8',
+      freshness: 'current',
+      sources: [
+        {
+          type: 'curator',
+          label: 'v16.24 攻略扩充核验',
+        },
+      ],
+    },
+  },
 ];
