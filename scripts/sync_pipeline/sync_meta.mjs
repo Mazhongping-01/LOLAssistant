@@ -632,7 +632,7 @@ async function main() {
       apiName: a.apiName || '',
       name: a.name || '',
       desc: a.desc || '',
-      cleanDesc: interpolateCdragonDesc(a.desc, a.dataValues || {}),
+      cleanDesc: interpolateCdragonDesc(a.desc, a.dataValues || {}, a.rarity),
       dataValues: a.dataValues || {},
       rarity: a.rarity,
       iconSmall: a.iconSmall || '',

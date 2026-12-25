@@ -251,17 +251,34 @@ const EXCLUDED_AUGMENT_APIS = new Set([
   'GoHSacrificeForPrismatic',
 ]);
 
-export function interpolateCdragonDesc(rawDesc, dataValues = {}) {
+const KEYBIND_TOKENS = {
+  spell1keybind: 'Q技能',
+  spell2keybind: 'W技能',
+  spell3keybind: 'E技能',
+  spell4keybind: 'R技能',
+};
+
+export function interpolateCdragonDesc(rawDesc, dataValues = {}, rarity = 1) {
+  const rankIdx = rarity === 2 ? 3 : rarity === 1 ? 2 : 1;
   const dvLower = {};
   for (const [k, v] of Object.entries(dataValues || {})) {
     if (typeof v === 'number' && Number.isFinite(v)) {
       dvLower[k.toLowerCase()] = v;
+    } else if (Array.isArray(v) && v.length > 0) {
+      const picked = v[Math.min(rankIdx, v.length - 1)];
+      if (typeof picked === 'number' && Number.isFinite(picked)) {
+        dvLower[k.toLowerCase()] = picked;
+      }
     }
   }
   return String(rawDesc || '')
     .replace(/\{\{\s*Item_Keyword_OnHit\s*\}\}/gi, '攻击特效')
     .replace(/@([^@]+)@(%?)/g, (_m, expr, pctSign) => {
-      const m = String(expr || '').trim().match(/^([A-Za-z0-9_]+)(?:\*([0-9.]+))?$/);
+      const trimmedExpr = String(expr || '').trim();
+      const keybind = KEYBIND_TOKENS[trimmedExpr.toLowerCase()];
+      if (keybind) return `${keybind}${pctSign}`;
+
+      const m = trimmedExpr.match(/^([A-Za-z0-9_]+)(?:\*([0-9.]+))?$/);
       if (m) {
         const base = dvLower[m[1].toLowerCase()];
         if (typeof base === 'number') {
@@ -272,14 +289,16 @@ export function interpolateCdragonDesc(rawDesc, dataValues = {}) {
           return `${rounded}${pctSign}`;
         }
       }
-      return pctSign ? '高额比例' : '高额';
+      return pctSign ? '一定比例' : '动态数值';
     })
     .replace(/<br\s*\/?>/gi, '；')
     .replace(/<[^>]+>/g, '')
     .replace(/%i:[^%]+%/g, '')
     .replace(/\{\{[^}]+\}\}/g, '')
     .replace(/\s+/g, ' ')
+    .replace(/\.\s*；/g, '。')
     .replace(/。；+/g, '。')
+    .replace(/。+/g, '。')
     .replace(/；+/g, '；')
     .replace(/[；;，,\s]+$/g, '')
     .trim();
@@ -490,7 +509,9 @@ export async function buildOfflineCatalog() {
 
     const tier = tierMap[ca.rarity] || 'gold';
     const desc =
-      ca.cleanDesc || interpolateCdragonDesc(ca.desc, ca.dataValues) || `${ca.name}官方强化符文`;
+      interpolateCdragonDesc(ca.desc, ca.dataValues, ca.rarity) ||
+      ca.cleanDesc ||
+      `${ca.name}官方强化符文`;
     const shortDesc = desc.length > 34 ? `${desc.slice(0, 33)}…` : desc;
     const { category, bestRoles } = inferAugmentMeta(ca.name, desc);
     const iconPath = ca.iconSmall
