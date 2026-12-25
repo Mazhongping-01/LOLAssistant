@@ -167,6 +167,7 @@ export interface ComboBuild {
   bonusAugmentIds: string[];
   championIds: string[];
   coreItemIds: string[];
+  situationalItemIds?: string[];
   anvilPriorities: AnvilStatRec[];
   allySynergy: string[];
   counterEnemyComps: EnemyCompTag[];
@@ -208,8 +209,16 @@ export interface ComboSubmission {
   rawText: string;
   sourceUrl: string;
   championHint: string;
-  status: 'pending_review' | 'approved' | 'rejected';
+  status: 'pending_review' | 'approved' | 'merged' | 'rejected';
   createdAt: string;
+  confidenceScore?: number;
+  confidenceTier?: 'high' | 'medium' | 'low';
+  riskFlags?: string[];
+  scoreBreakdownText?: string;
+  similarTargetId?: string;
+  similarTargetName?: string;
+  similarityScore?: number;
+  extractedCombo?: Partial<ComboBuild>;
 }
 
 export interface MetaBundle {

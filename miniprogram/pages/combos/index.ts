@@ -23,6 +23,7 @@ interface ResolvedCombo extends ComboBuild {
   coreAugments: Augment[];
   resolvedChampions: Array<{ id: string; title: string; avatarUrl: string }>;
   resolvedItems: Array<ItemInfo & { iconUrl: string }>;
+  resolvedSituationalItems: Array<ItemInfo & { iconUrl: string }>;
   counterText: string;
   avoidText: string;
   allyText: string;
@@ -93,7 +94,12 @@ Page({
       allChamps.length,
       allAugs.length,
       activeCombos.map(
-        (c) => `${c.id}:${c.provenance?.updatedAt || ''}:${c.provenance?.freshness || ''}`
+        (c) =>
+          `${c.id}:${c.provenance?.updatedAt || ''}:${c.provenance?.verifiedAt || ''}:${
+            c.provenance?.freshness || ''
+          }:${(c.coreItemIds || []).join(',')}:${(c.situationalItemIds || []).join(',')}:${
+            (c.provenance?.sources || []).length
+          }`
       ),
       session,
       this.data.comboQuery,
@@ -136,6 +142,9 @@ Page({
           .filter((a): a is Augment => Boolean(a)),
         resolvedChampions,
         resolvedItems: c.coreItemIds
+          .map((id) => (itemMap[id] ? { ...itemMap[id], iconUrl: getItemIconUrl(id) } : null))
+          .filter((x): x is ItemInfo & { iconUrl: string } => Boolean(x)),
+        resolvedSituationalItems: (c.situationalItemIds || [])
           .map((id) => (itemMap[id] ? { ...itemMap[id], iconUrl: getItemIconUrl(id) } : null))
           .filter((x): x is ItemInfo & { iconUrl: string } => Boolean(x)),
         counterText: c.counterEnemyComps.map((k) => safeEnumLabel(ENEMY_COMP_LABELS, k)).join(' · '),

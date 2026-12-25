@@ -140,12 +140,23 @@ function resolveIdsFromMentions(nameList, rawCorpus, entries, maxCount = 6) {
  * 将投喂记录（无论是否有 DeepSeek extractedDraft）转换为结构完整、带标准实体 ID 的 ComboBuild
  */
 function buildApprovedComboFromSubmission(submissionId, sub, currentPatch = '16.24', lexicon = BASE_LEXICON) {
-  const draft = (sub && sub.extractedDraft && typeof sub.extractedDraft === 'object') ? sub.extractedDraft : {};
+  const rawDraft = (sub && (sub.extractedDraft || sub.extractedCombo)) || null;
+  const draft = rawDraft && typeof rawDraft === 'object' ? rawDraft : {};
   const rawCorpus = `${(sub && sub.championHint) || ''} ${(sub && sub.rawText) || ''}`.trim();
 
-  const championIds = resolveIdsFromMentions(draft.championNames, rawCorpus, lexicon.champions, 5);
-  const coreAugmentIds = resolveIdsFromMentions(draft.coreAugmentNames, rawCorpus, lexicon.augments, 4);
-  const coreItemIds = resolveIdsFromMentions(draft.coreItemNames, rawCorpus, lexicon.items, 5);
+  const championIds =
+    Array.isArray(draft.championIds) && draft.championIds.length > 0
+      ? draft.championIds
+      : resolveIdsFromMentions(draft.championNames, rawCorpus, lexicon.champions, 5);
+  const coreAugmentIds =
+    Array.isArray(draft.coreAugmentIds) && draft.coreAugmentIds.length > 0
+      ? draft.coreAugmentIds
+      : resolveIdsFromMentions(draft.coreAugmentNames, rawCorpus, lexicon.augments, 4);
+  const coreItemIds =
+    Array.isArray(draft.coreItemIds) && draft.coreItemIds.length > 0
+      ? draft.coreItemIds
+      : resolveIdsFromMentions(draft.coreItemNames, rawCorpus, lexicon.items, 5);
+  const bonusAugmentIds = Array.isArray(draft.bonusAugmentIds) ? draft.bonusAugmentIds : [];
 
   const validStyles = ['爆发', '无限火力', '特效机关枪', '不死战神', '整活黑科技', '刺客秒杀'];
   const styleTag = validStyles.includes(draft.styleTag) ? draft.styleTag : '整活黑科技';
@@ -187,30 +198,34 @@ function buildApprovedComboFromSubmission(submissionId, sub, currentPatch = '16.
     funScore: 5,
     winPower: 4,
     coreAugmentIds,
-    bonusAugmentIds: [],
+    bonusAugmentIds,
     championIds,
     coreItemIds,
-    anvilPriorities: [],
+    situationalItemIds: Array.isArray(draft.situationalItemIds) ? draft.situationalItemIds : [],
+    anvilPriorities: Array.isArray(draft.anvilPriorities) ? draft.anvilPriorities : [],
     allySynergy:
       Array.isArray(draft.allySynergy) && draft.allySynergy.length > 0
         ? draft.allySynergy
         : ['灵活百搭，根据阵容补控制或前排'],
     counterEnemyComps,
-    avoidEnemyComps: [],
+    avoidEnemyComps: Array.isArray(draft.avoidEnemyComps) ? draft.avoidEnemyComps : [],
     gameplay: gameplay.length > 0 ? gameplay : ['实战投喂精选构筑'],
-    counters: '',
+    counters: draft.counters || '',
     provenance: {
       gamePatch: currentPatch,
       generatedAt: (sub && sub.generatedAt) || cst,
       verifiedAt: cst,
       freshness: 'current',
-      sources: [
-        {
-          type: 'user_submit',
-          label: '社区玩家投喂 · 维护者审核上线',
-          refUrl: (sub && sub.sourceUrl) || '',
-        },
-      ],
+      sources:
+        draft.provenance && Array.isArray(draft.provenance.sources) && draft.provenance.sources.length > 0
+          ? draft.provenance.sources
+          : [
+              {
+                type: 'user_submit',
+                label: '社区投喂 / 多源采集 · 维护者审核上线',
+                refUrl: (sub && sub.sourceUrl) || '',
+              },
+            ],
     },
   };
 }
@@ -270,8 +285,119 @@ async function loadExtendedLexicon(bundleFileId) {
   }
 }
 
+const CLOUD_BOOT_IDS = new Set(['3020', '3006', '3158', '3047', '3111', '3009', '3117', '2422']);
+
+function buildCloudSituationalClause(itemId, itemName) {
+  if (['3157', '3026', '3053', '3102', '6333'].includes(itemId)) {
+    return `敌方刺客或强突脸多时可替换【${itemName}】保命`;
+  }
+  if (['3165', '3033', '3075', '6609'].includes(itemId)) {
+    return `敌方强回复奶妈多时可替换【${itemName}】挂重伤`;
+  }
+  if (['3135', '3036', '6694', '3071'].includes(itemId)) {
+    return `敌方前排抗性成型时可补【${itemName}】破防`;
+  }
+  if (['3111', '3065', '3091', '3156', '4401'].includes(itemId)) {
+    return `敌方法系爆发或控制多时可换【${itemName}】`;
+  }
+  if (['3158', '3009'].includes(itemId)) {
+    return `追求技能循环或拉扯移速时鞋靴可换【${itemName}】`;
+  }
+  return `特定阵容下末位装备可替换为【${itemName}】`;
+}
+
+function mergeCloudComboIntoTarget(base, incoming, currentPatch, lexicon = BASE_LEXICON) {
+  const now = new Date(Date.now() + 8 * 3600 * 1000);
+  const cst = `${now.toISOString().slice(0, 16).replace('T', ' ')} UTC+8`;
+
+  const sharedCoreAugs = (base.coreAugmentIds || []).filter((id) =>
+    (incoming.coreAugmentIds || []).includes(id)
+  );
+  const nextCoreAugs = sharedCoreAugs.length > 0 ? sharedCoreAugs : [...(base.coreAugmentIds || [])];
+  const diffAugs = [...(base.coreAugmentIds || []), ...(incoming.coreAugmentIds || [])].filter(
+    (id) => !nextCoreAugs.includes(id)
+  );
+  const nextBonusAugs = Array.from(
+    new Set([...diffAugs, ...(base.bonusAugmentIds || []), ...(incoming.bonusAugmentIds || [])])
+  )
+    .filter((id) => !nextCoreAugs.includes(id))
+    .slice(0, 5);
+
+  const baseBoot = (base.coreItemIds || []).find((id) => CLOUD_BOOT_IDS.has(id)) || '';
+  const incBoot = (incoming.coreItemIds || []).find((id) => CLOUD_BOOT_IDS.has(id)) || '';
+  const primaryBoot = baseBoot || incBoot;
+  const extraBoot = baseBoot && incBoot && baseBoot !== incBoot ? incBoot : '';
+
+  const baseMajors = (base.coreItemIds || []).filter((id) => !CLOUD_BOOT_IDS.has(id));
+  const incMajors = (incoming.coreItemIds || []).filter((id) => !CLOUD_BOOT_IDS.has(id));
+  const sharedMajors = baseMajors.filter((id) => incMajors.includes(id));
+  const baseOnly = baseMajors.filter((id) => !incMajors.includes(id));
+  const incOnly = incMajors.filter((id) => !baseMajors.includes(id));
+
+  const targetCount = Math.min(4, Math.max(sharedMajors.length, Math.min(baseMajors.length, 3)));
+  const nextMajors = [...sharedMajors];
+  for (const id of [...baseOnly, ...incOnly]) {
+    if (nextMajors.length >= targetCount) break;
+    if (!nextMajors.includes(id)) nextMajors.push(id);
+  }
+  const nextCoreItems = primaryBoot ? [primaryBoot, ...nextMajors] : nextMajors;
+  const leftover = [...baseOnly, ...incOnly, ...(extraBoot ? [extraBoot] : [])].filter(
+    (id) => !nextCoreItems.includes(id)
+  );
+  const nextSituationalItems = Array.from(
+    new Set([...leftover, ...(base.situationalItemIds || []), ...(incoming.situationalItemIds || [])])
+  )
+    .filter((id) => !nextCoreItems.includes(id))
+    .slice(0, 4);
+
+  const itemNameMap = new Map(
+    ((lexicon && lexicon.items) || []).map((entry) => [entry.id, (entry.keys && entry.keys[0]) || entry.id])
+  );
+  let nextCounters = base.counters || incoming.counters || '';
+  for (const sitId of leftover) {
+    const itemName = itemNameMap.get(sitId);
+    if (itemName && !nextCounters.includes(itemName)) {
+      const clause = buildCloudSituationalClause(sitId, itemName);
+      nextCounters = nextCounters ? `${nextCounters}；${clause}` : clause;
+    }
+  }
+
+  const nextChamps = Array.from(
+    new Set([...(base.championIds || []), ...(incoming.championIds || [])])
+  ).slice(0, 6);
+
+  const seenSrc = new Set();
+  const nextSources = [];
+  for (const s of [...(base.provenance?.sources || []), ...(incoming.provenance?.sources || [])]) {
+    if (!s) continue;
+    const k = (s.refUrl || `${s.type}:${s.label}`).toLowerCase();
+    if (!seenSrc.has(k)) {
+      seenSrc.add(k);
+      nextSources.push(s);
+    }
+  }
+
+  return {
+    ...base,
+    coreAugmentIds: nextCoreAugs,
+    bonusAugmentIds: nextBonusAugs,
+    championIds: nextChamps,
+    coreItemIds: nextCoreItems,
+    situationalItemIds: nextSituationalItems,
+    counters: nextCounters,
+    provenance: {
+      ...(base.provenance || {}),
+      gamePatch: currentPatch,
+      verifiedAt: cst,
+      freshness: 'current',
+      sources: nextSources,
+    },
+  };
+}
+
 exports.BASE_LEXICON = BASE_LEXICON;
 exports.buildApprovedComboFromSubmission = buildApprovedComboFromSubmission;
+exports.mergeCloudComboIntoTarget = mergeCloudComboIntoTarget;
 
 exports.main = async (event) => {
   const { OPENID } = cloud.getWXContext();
@@ -357,23 +483,97 @@ exports.main = async (event) => {
   }
 
   if (action === 'reviewSubmission') {
-    const { submissionId, decision } = event;
-    if (!submissionId || !['approved', 'rejected'].includes(decision)) {
+    const {
+      submissionId,
+      decision,
+      similarTargetId: explicitTargetId,
+      submissionPayload,
+      targetBaseCombo,
+    } = event;
+    if (!submissionId || !['approved', 'merged', 'rejected'].includes(decision)) {
       return { ok: false, message: '参数无效' };
     }
 
-    const subSnap = await db.collection('combo_submissions').doc(submissionId).get();
-    const sub = subSnap.data;
-    await db.collection('combo_submissions').doc(submissionId).update({
-      data: {
-        auditStatus: decision,
-        reviewedAt: db.serverDate(),
-      },
-    });
+    let sub = null;
+    try {
+      const subSnap = await db.collection('combo_submissions').doc(submissionId).get();
+      sub = subSnap && subSnap.data ? subSnap.data : null;
+    } catch (e) {
+      sub = null;
+    }
+    if (!sub && submissionPayload && typeof submissionPayload === 'object') {
+      sub = submissionPayload;
+    }
 
-    if (decision === 'approved' && sub) {
+    try {
+      await db.collection('combo_submissions').doc(submissionId).update({
+        data: {
+          auditStatus: decision,
+          reviewedAt: db.serverDate(),
+        },
+      });
+    } catch (e) {
+      if (sub) {
+        const { id: _ignoreId, _id: _ignoreDocId, ...restSub } = sub;
+        await db.collection('combo_submissions').doc(submissionId).set({
+          data: {
+            ...restSub,
+            auditStatus: decision,
+            createdAt: db.serverDate(),
+            reviewedAt: db.serverDate(),
+          },
+        });
+      }
+    }
+
+    if (decision === 'rejected' || decision === 'merged') {
+      try {
+        await db.collection('approved_combos').doc(`usr_${submissionId}`).remove();
+      } catch (e) {
+        // ignore if standalone doc did not exist
+      }
+    }
+
+    if ((decision === 'approved' || decision === 'merged') && sub) {
       const lexicon = await loadExtendedLexicon(globalCfg.bundleFileId);
       const comboDoc = buildApprovedComboFromSubmission(submissionId, sub, currentPatch, lexicon);
+      const targetComboId = explicitTargetId || sub.similarTargetId || '';
+
+      if (decision === 'merged' && targetComboId) {
+        let baseCombo = null;
+        try {
+          const existingApproved = await db.collection('approved_combos').doc(targetComboId).get();
+          if (existingApproved && existingApproved.data) {
+            baseCombo = existingApproved.data;
+          }
+        } catch (e) {
+          baseCombo = null;
+        }
+        if (!baseCombo && globalCfg.bundleFileId) {
+          try {
+            const fileRes = await cloud.downloadFile({ fileID: globalCfg.bundleFileId });
+            const bundle = JSON.parse(fileRes.fileContent.toString('utf8'));
+            baseCombo = (bundle.combos || []).find((c) => c.id === targetComboId) || null;
+          } catch (e) {
+            baseCombo = null;
+          }
+        }
+        if (!baseCombo && targetBaseCombo && targetBaseCombo.id === targetComboId) {
+          baseCombo = targetBaseCombo;
+        }
+
+        if (baseCombo) {
+          const mergedDoc = mergeCloudComboIntoTarget(baseCombo, comboDoc, currentPatch, lexicon);
+          await db.collection('approved_combos').doc(targetComboId).set({
+            data: {
+              ...mergedDoc,
+              approvedAt: db.serverDate(),
+            },
+          });
+          return { ok: true, mergedInto: targetComboId };
+        }
+      }
+
       await db.collection('approved_combos').doc(comboDoc.id).set({
         data: {
           ...comboDoc,

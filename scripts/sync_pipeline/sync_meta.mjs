@@ -638,6 +638,7 @@ async function main() {
     championCount: champions.length,
     aramItemCount: Object.keys(aramItems).length,
     augmentCount: cdragonAugments.length,
+    champions,
     items: aramItems,
     augments: cdragonAugments,
   };

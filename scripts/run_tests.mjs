@@ -125,6 +125,7 @@ async function run() {
     ...tsFiles,
     ...walkFiles(path.join(ROOT, 'cloudfunctions'), ['.js']),
     ...walkFiles(path.join(ROOT, 'scripts'), ['.mjs']),
+    ...walkFiles(path.join(ROOT, '.agents/skills'), ['.mjs']),
   ];
   for (const cf of codeFiles) {
     execFileSync(process.execPath, ['--check', cf]);
@@ -792,7 +793,9 @@ async function run() {
     for (const aid of [...cb.coreAugmentIds, ...cb.bonusAugmentIds]) {
       assert.ok(seedAugIdSet.has(aid), `流派 ${cb.id} 海克斯不存在: ${aid}`);
     }
-    for (const iid of cb.coreItemIds) assert.ok(seedItemIdSet.has(iid), `流派 ${cb.id} 装备不存在: ${iid}`);
+    for (const iid of [...cb.coreItemIds, ...(cb.situationalItemIds || [])]) {
+      assert.ok(seedItemIdSet.has(iid), `流派 ${cb.id} 装备不存在: ${iid}`);
+    }
   }
 
   const { BASE_LEXICON } = requireCjs(path.join(ROOT, 'cloudfunctions/adminReview/index.js'));
@@ -1056,6 +1059,527 @@ async function run() {
 
   passed++;
   console.log('[PASS 19] 页面切换防闪烁优化（单帧合并渲染、Tab 脏检查零重绘与即时响应）单测通过');
+
+  // 20. 仓库级 hextech-curator Skill 单测：版本硬核验一票否决、风险上限锁、三档置信度分流、新实体自动补全与审核台转正
+  const { inspectRepoState } = await import(
+    pathToFileURL(
+      path.join(ROOT, '.agents/skills/hextech-curator/scripts/inspect_repo_state.mjs')
+    ).href
+  );
+  const { processCurationPayload } = await import(
+    pathToFileURL(
+      path.join(ROOT, '.agents/skills/hextech-curator/scripts/curate_data.mjs')
+    ).href
+  );
+
+  const repoInspection = await inspectRepoState({ checkOnline: false });
+  assert.ok(repoInspection.patchStatus.effectiveOfficialPatch.length >= 4);
+  assert.ok(repoInspection.officialSnapshotCounts.aramPurchasableItems >= 300);
+  assert.ok(repoInspection.officialSnapshotCounts.cdragonAugments >= 200);
+  assert.ok(
+    repoInspection.gaps.uncuratedPopularHeroes.every((h) => !seedChampIdSet.has(h.id)),
+    '未收录推荐英雄列表不应包含已存在于 SEED_CHAMPIONS 中的英雄'
+  );
+
+  const snapshotData = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'scripts/sync_pipeline/state/prev-snapshot.json'), 'utf8')
+  );
+
+  // 构造隔离的测试基线（确保即使后续正式库真正收录了 sion / veigar / spellwake / 3748，单测依然幂等成立）
+  const isolatedSeedBundle = {
+    ...SEED_META_BUNDLE,
+    champions: SEED_META_BUNDLE.champions.filter((c) => c.id !== 'sion' && c.id !== 'veigar'),
+    augments: SEED_META_BUNDLE.augments.filter((a) => a.id !== 'spellwake'),
+    combos: SEED_META_BUNDLE.combos.filter(
+      (c) => c.name !== '老司机俯冲尸爆流' && c.name !== '老司机万血巨九尸爆流'
+    ),
+    items: Object.fromEntries(
+      Object.entries(SEED_META_BUNDLE.items).filter(([k]) => k !== '3748' && k !== '4628')
+    ),
+  };
+  const isolatedLexicon = {
+    champions: BASE_LEXICON.champions.filter((c) => c.id !== 'sion' && c.id !== 'veigar'),
+    augments: BASE_LEXICON.augments.filter((a) => a.id !== 'spellwake'),
+    items: BASE_LEXICON.items.filter((i) => i.id !== '3748' && i.id !== '4628'),
+  };
+
+  const curationRes = processCurationPayload({
+    seedBundle: isolatedSeedBundle,
+    stagedSubmissions: [],
+    adminLexicon: isolatedLexicon,
+    snapshot: snapshotData,
+    diffReport: {
+      removedItems: [],
+      removedAugments: [],
+      changedAugments: [{ id: '135', name: '法术苏醒', oldDesc: '旧', newDesc: '新' }],
+    },
+    nowCst: '2026-12-25 16:30 UTC+8',
+    payload: {
+      targetPatch: '16.24',
+      combos: [
+        // 候选 1：混入老赛季已移除装备「神圣分离者」 -> 一票否决 0 分淘汰
+        {
+          name: '过期神分流',
+          champions: ['伊泽瑞尔'],
+          coreAugments: ['珠光护手'],
+          coreItems: ['神圣分离者', '魔宗'],
+          sourcePatch: '16.24',
+          sources: [{ type: 'bilibili', label: '过期搬运帖', refUrl: 'https://www.bilibili.com/video/BV1old' }],
+        },
+        // 候选 2：无法力值英雄（瑟提）出魔宗 -> 机制硬冲突 0 分淘汰
+        {
+          name: '错误魔切腕豪',
+          champions: ['瑟提'],
+          coreAugments: ['歌利亚巨人'],
+          coreItems: ['魔宗', '心之钢'],
+          sourcePatch: '16.24',
+          sources: [{ type: 'reddit', label: 'Wrong Build', refUrl: 'https://www.reddit.com/r/ARAM/comments/bad' }],
+        },
+        // 候选 3：版本过旧 (16.20) + 单一简短孤证 -> 低置信度 (< 55) 直接淘汰
+        {
+          name: '远古版本孤证帖',
+          champions: ['布兰德'],
+          coreAugments: ['玻璃大炮'],
+          coreItems: ['卢登的配枪', '中娅沙漏'],
+          sourcePatch: '16.20',
+          synergyLevel: 'generic',
+          sources: [{ type: 'nga', label: '老帖一句话', refUrl: 'https://bbs.nga.cn/read.php?tid=1' }],
+        },
+        // 候选 4：多源高分但核心海克斯【法术苏醒】命中当期改动 -> 风险上限锁封顶 75 分 -> 转入维护者审核台
+        {
+          name: '小法法术苏醒震波流',
+          subtitle: '法术苏醒 + 尤里卡，满屏地裂震波控场',
+          styleTag: '无限火力',
+          champions: ['维迦'],
+          coreAugments: ['法术苏醒', '尤里卡'],
+          coreItems: ['法师之靴', '灭世者的死亡之帽', '视界专注'],
+          sourcePatch: '16.24',
+          hasMatchProof: true,
+          synergyLevel: 'closed_loop',
+          counterEnemyComps: ['immobile', 'tanks'],
+          avoidEnemyComps: ['assassins'],
+          anvilPriorities: [
+            { statKey: 'ap', label: '法术强度', tier: 'T1', reason: '同步放大被动与尤里卡急速' },
+            { statKey: 'penetration', label: '法术穿透', tier: 'T1', reason: '强化震波打前排伤害' },
+          ],
+          gameplay: [
+            '利用维迦高频 Q 与 E 扭曲空间眩晕保证【法术苏醒】震波必中，配合【尤里卡】无限铺场。',
+            '第三件补出视界专注放大远距离震波与大招斩杀伤害。',
+          ],
+          counters: '怕高机动刺客绕开扭曲空间强杀。',
+          sources: [
+            { type: 'bilibili', label: 'B站 16.24 实测', refUrl: 'https://www.bilibili.com/video/BV1veigar' },
+            { type: 'reddit', label: 'r/ARAM Spellwake Veigar', refUrl: 'https://www.reddit.com/r/ARAM/comments/veigar' },
+          ],
+        },
+        // 候选 5：当前版本 16.24 + 双平台实测 + 0 风险 + 全新独立机制（俯冲轰炸+扇巴掌）+ 未收录新英雄【塞恩】与新装备【巨型九头蛇】 -> 高置信度 (>=80) 独立直通！
+        {
+          name: '老司机俯冲尸爆流',
+          subtitle: '俯冲轰炸 + 扇巴掌 + 心之钢 + 巨型九头蛇，阵亡自爆接被动两拳清场',
+          styleTag: '整活黑科技',
+          champions: ['塞恩'],
+          coreAugments: ['俯冲轰炸', '扇巴掌'],
+          bonusAugments: ['星界躯体'],
+          coreItems: ['铁板靴', '心之钢', '霸王血铠', '巨型九头蛇'],
+          sourcePatch: '16.24',
+          hasMatchProof: true,
+          hasInferredCoreSlots: false,
+          synergyLevel: 'closed_loop',
+          counterEnemyComps: ['squishy', 'fighters'],
+          avoidEnemyComps: ['tanks'],
+          anvilPriorities: [
+            { statKey: 'health', label: '最大生命值', tier: 'T1', reason: '同时放大血铠攻击力与巨九顺劈' },
+            { statKey: 'resist', label: '护甲/魔抗双抗', tier: 'T1', reason: '万血身板补双抗收益最高' },
+          ],
+          gameplay: [
+            '塞恩 W 被动无限叠血叠加【歌利亚巨人】与高频【心之钢】，中后期轻松突破一万二生命值。',
+            '【霸王血铠】与【巨型九头蛇】把万血转化为数百攻击力，阵亡后被动两拳即可拍碎后排。',
+          ],
+          counters: '怕薇恩与百分比灼烧法师风筝，需利用大招开车直切后排。',
+          sources: [
+            { type: 'bilibili', label: 'B站海斗塞恩实测', refUrl: 'https://www.bilibili.com/video/BV1sion' },
+            { type: 'youtube', label: 'YouTube ARAM Mayhem Sion', refUrl: 'https://www.youtube.com/watch?v=sion1624' },
+          ],
+        },
+        // 候选 6：与现有【炼狱无限烧烤流】同核心海克斯+同英雄的新平台佐证 -> 自动增量合并来源，不重复建卡
+        {
+          name: '火男炼狱飞弹双灼烧',
+          subtitle: '炼狱导管 + 魔法飞弹新实测佐证',
+          styleTag: '无限火力',
+          champions: ['布兰德'],
+          coreAugments: ['炼狱导管', '魔法飞弹'],
+          coreItems: ['黯炎火炬', '兰德里的折磨', '瑞莱的冰晶节杖'],
+          sourcePatch: '16.24',
+          hasMatchProof: true,
+          synergyLevel: 'closed_loop',
+          counterEnemyComps: ['tanks'],
+          avoidEnemyComps: ['assassins'],
+          anvilPriorities: [
+            { statKey: 'penetration', label: '法术穿透', tier: 'T1', reason: '放大灼烧伤害' },
+            { statKey: 'ap', label: '法术强度', tier: 'T1', reason: '提升基础伤害' },
+          ],
+          gameplay: [
+            '被动持续灼烧高频触发炼狱导管缩减冷却并连续发射魔法飞弹。',
+            '搭配冰杖群体减速让前排寸步难行。',
+          ],
+          counters: '怕刺客突脸秒杀。',
+          sources: [
+            { type: 'youtube', label: 'YouTube Brand Conduit 16.24', refUrl: 'https://www.youtube.com/watch?v=brandnew' },
+            { type: 'reddit', label: 'r/ARAM Brand Conduit', refUrl: 'https://www.reddit.com/r/ARAM/comments/brandnew' },
+          ],
+        },
+      ],
+    },
+  });
+
+  assert.equal(curationRes.summary.rejectedCount, 3, '神圣分离者、无蓝条魔宗与远古孤证帖应全部被淘汰');
+  assert.equal(curationRes.scorecard[0].hardVeto, true);
+  assert.equal(curationRes.scorecard[1].hardVeto, true);
+  assert.equal(curationRes.scorecard[2].action, 'reject');
+
+  // 验证候选 4 被风险上限锁封顶在 75 分并转入审核台
+  assert.equal(curationRes.scorecard[3].action, 'admin_review');
+  assert.equal(curationRes.scorecard[3].finalScore, 75, '命中当期改动的套路必须被风险上限锁封顶在 75 分');
+  assert.ok(curationRes.scorecard[3].riskFlags.includes('命中当期改动'));
+  assert.equal(curationRes.routedToReview.length, 1);
+  assert.equal(curationRes.routedToReview[0].confidenceScore, 75);
+
+  // 验证候选 5 高置信度直通 + 自动补全塞恩完整攻略卡、法术苏醒官方海克斯、巨型九头蛇/视界专注装备
+  assert.equal(curationRes.scorecard[4].action, 'auto_approve');
+  assert.ok(curationRes.scorecard[4].finalScore >= 80);
+  assert.equal(curationRes.autoApproved.length, 1);
+  assert.equal(curationRes.mergedExisting.length, 1, '同构筑新信源应自动增量合并而不产生重复卡片');
+  assert.ok(
+    curationRes.backfill.champions.some((c) => c.id === 'sion' && c.builds.length > 0),
+    '未收录新英雄塞恩应自动补齐完整攻略卡片'
+  );
+  assert.ok(
+    curationRes.backfill.augments.some((a) => a.id === 'spellwake' && a.tier === 'prismatic'),
+    '应从官方 CommunityDragon 快照自动解析并补齐【法术苏醒】棱彩海克斯'
+  );
+  assert.ok(
+    Boolean(curationRes.backfill.items['3748']),
+    '应从官方大乱斗快照自动解析并补齐【巨型九头蛇 (3748)】'
+  );
+
+  // 验证管理员在小程序审核台点「通过」中等置信度草稿时，完整保留结构化攻略与锻体数据
+  const stagedDraft = curationRes.routedToReview[0];
+  const existingLocalSubs = globalThis.wx.getStorageSync('hex_aram_submissions') || [];
+  globalThis.wx.setStorageSync('hex_aram_submissions', [stagedDraft, ...existingLocalSubs]);
+  updateLocalSubmissionStatus(stagedDraft.id, 'approved');
+  const promotedCombo = getActiveCombos().find((c) => c.id === `usr_${stagedDraft.id}`);
+  assert.ok(promotedCombo, '中等置信度草稿在审核台点击通过后应立即上线');
+  assert.equal(promotedCombo.name, '小法法术苏醒震波流');
+  assert.equal(promotedCombo.anvilPriorities.length, 2, '转正后应完整保留结构化锻体优先级而非退化为空数组');
+  assert.equal(promotedCombo.provenance.sources.length, 2, '转正后应完整保留多平台原始链接溯源');
+  updateLocalSubmissionStatus(stagedDraft.id, 'rejected');
+
+  passed++;
+  console.log('[PASS 20] 仓库级 hextech-curator 技能（版本硬核验、风险封顶、三档分流与审核转正）单测通过');
+
+  // 21. 三维加权相似度、非核心差异装转备选、审核台「并入原流派」第3按钮与待审池双孤证自动合流转正单测
+  const {
+    buildCuratorContext,
+    computeComboSimilarity,
+    mergeApprovedCombo,
+  } = await import(
+    pathToFileURL(
+      path.join(ROOT, '.agents/skills/hextech-curator/scripts/scoring_engine.mjs')
+    ).href
+  );
+  const {
+    mergeCloudComboIntoTarget,
+    buildApprovedComboFromSubmission: buildCloudCombo,
+  } = requireCjs(
+    path.join(ROOT, 'cloudfunctions/adminReview/index.js')
+  );
+  const { getLocalSubmissions } = await import(
+    pathToFileURL(path.join(ROOT, 'miniprogram/services/userService.ts')).href
+  );
+
+  const simCtx = buildCuratorContext({
+    seedBundle: isolatedSeedBundle,
+    snapshot: snapshotData,
+    currentPatch: '16.24',
+  });
+
+  // 21a) 子集核心 + 换鞋 + 1 件非核心防装差异 -> 相似度 >= 0.75；零交集核心 / 物理法系互斥 -> 硬熔断阻止合并
+  const burnBase = SEED_META_BUNDLE.combos.find((c) => c.id === 'combo_burn_conduit');
+  const burnZhonyaVariant = {
+    ...burnBase,
+    id: 'combo_brand_sub',
+    coreAugmentIds: ['infernal_conduit'],
+    bonusAugmentIds: ['magic_missile'],
+    coreItemIds: ['3158', '2503', '6653', '3116', '3157'], // 明朗鞋 + 黑火炬 + 大面具 + 冰杖 + 金身（原卡为无鞋+法穿棒）
+  };
+  const simSameArchetype = computeComboSimilarity(burnBase, burnZhonyaVariant, simCtx);
+  assert.equal(simSameArchetype.blocked, false);
+  assert.ok(
+    simSameArchetype.totalScore >= 0.75,
+    `同核心仅换鞋与末位保命装应达到自动合并阈值 >=0.75，实际 ${simSameArchetype.totalScore}`
+  );
+
+  const zeroAnchorCombo = {
+    ...burnBase,
+    id: 'combo_brand_crit_other',
+    coreAugmentIds: ['jeweled_gauntlet'],
+    bonusAugmentIds: ['glass_cannon'],
+  };
+  const simZeroAnchor = computeComboSimilarity(burnBase, zeroAnchorCombo, simCtx);
+  assert.equal(simZeroAnchor.blocked, true, '核心质变海克斯零交集必须触发熔断禁止合并');
+
+  const adUntouchable = {
+    id: 'combo_ad_untouch',
+    championIds: ['pyke', 'jayce'],
+    coreAugmentIds: ['cant_touch_this', 'its_killing_time'],
+    bonusAugmentIds: [],
+    coreItemIds: ['3158', '3142', '6698', '3157', '6676'],
+  };
+  const apUntouchable = {
+    id: 'combo_ap_untouch',
+    championIds: ['katarina', 'sylas'],
+    coreAugmentIds: ['cant_touch_this', 'its_killing_time'],
+    bonusAugmentIds: [],
+    coreItemIds: ['3020', '6655', '4645', '3089', '3157'],
+  };
+  const simAdVsAp = computeComboSimilarity(adUntouchable, apUntouchable, simCtx);
+  assert.equal(simAdVsAp.blocked, true, '物理穿甲装与法系爆发装即使共享海克斯与金身也必须熔断禁止合并');
+
+  // 21b) 非核心差异出装融合：单鞋去重 + 共有成装锁骨架 + 差异件进 situationalItemIds + 自动生成替换提示
+  const burnWithBoot = {
+    ...burnBase,
+    coreItemIds: ['3020', '2503', '6653', '3116', '3135'],
+  };
+  const mergedBurn = mergeApprovedCombo(
+    burnWithBoot,
+    burnZhonyaVariant,
+    '16.24',
+    '2026-12-25 18:00 UTC+8',
+    simCtx
+  );
+  const bootIdsInCore = mergedBurn.coreItemIds.filter((id) => ['3020', '3158'].includes(id));
+  assert.equal(bootIdsInCore.length, 1, '合并后主装备栏最多只能保留 1 双战靴');
+  assert.ok(
+    mergedBurn.situationalItemIds.includes('3157') &&
+      mergedBurn.situationalItemIds.includes('3158'),
+    '差异出的中娅沙漏与明朗之靴应自动收入 situationalItemIds'
+  );
+  assert.ok(
+    mergedBurn.counters.includes('中娅沙漏'),
+    '应根据差异备选装类别自动补充针对性替换文案'
+  );
+
+  // 21c) 0.50~0.74 近似变体灰区打标 + 维护者审核台第 3 按钮「并入原流派」(merged) 端到端验证
+  const variantRes = processCurationPayload({
+    seedBundle: isolatedSeedBundle,
+    stagedSubmissions: [],
+    adminLexicon: isolatedLexicon,
+    snapshot: snapshotData,
+    nowCst: '2026-12-25 18:05 UTC+8',
+    payload: {
+      targetPatch: '16.24',
+      combos: [
+        {
+          name: '双刀物法皆修混伤特效流',
+          subtitle: '双刀流 + 物法皆修，普攻叠法强混伤融坦',
+          styleTag: '特效机关枪',
+          champions: ['薇恩', '克格莫'],
+          coreAugments: ['双刀流', '物法皆修'],
+          coreItems: ['狂战士胫甲', '破败王者之刃', '鬼索的狂暴之刃', '纳什之牙'],
+          sourcePatch: '16.24',
+          hasMatchProof: true,
+          synergyLevel: 'closed_loop',
+          counterEnemyComps: ['tanks'],
+          avoidEnemyComps: ['assassins'],
+          anvilPriorities: [
+            { statKey: 'attack_speed', label: '攻击速度', tier: 'T1', reason: '高频触发双刀叠层' },
+            { statKey: 'omnivamp', label: '全能吸血', tier: 'T1', reason: '站撸续航' },
+          ],
+          gameplay: [
+            '利用双刀流超高频普攻迅速叠满【物法皆修】的法强与攻击力双加成。',
+            '搭配羊刀与纳什之牙打出高额物理魔法混合特效伤害。',
+          ],
+          counters: '怕强开刺客秒杀。',
+          sources: [
+            { type: 'bilibili', label: 'B站双刀混伤实测', refUrl: 'https://www.bilibili.com/video/BV1duality' },
+            { type: 'reddit', label: 'r/ARAM Duality OnHit', refUrl: 'https://www.reddit.com/r/ARAM/comments/duality' },
+          ],
+        },
+      ],
+    },
+  });
+  assert.equal(variantRes.routedToReview.length, 1, '0.50~0.74 近似变体应送入审核台而非武断合并或直通');
+  const variantSub = variantRes.routedToReview[0];
+  assert.equal(variantSub.similarTargetId, 'combo_dual_gatling');
+  assert.ok(variantSub.similarityScore >= 50 && variantSub.similarityScore < 75);
+
+  // 模拟管理员点击第 3 按钮「并入原流派」(merged)
+  const subsBefore = globalThis.wx.getStorageSync('hex_aram_submissions') || [];
+  globalThis.wx.setStorageSync('hex_aram_submissions', [variantSub, ...subsBefore]);
+  updateLocalSubmissionStatus(variantSub.id, 'merged');
+  const activeCombosAfterMerge = getActiveCombos();
+  assert.equal(
+    activeCombosAfterMerge.some((c) => c.id === `usr_${variantSub.id}`),
+    false,
+    '点击并入原流派不得生成独立重复的 usr_ 新卡片'
+  );
+  const upgradedGatling = activeCombosAfterMerge.find((c) => c.id === 'combo_dual_gatling');
+  assert.ok(upgradedGatling);
+  assert.ok(
+    (upgradedGatling.situationalItemIds || []).includes('3115') ||
+      upgradedGatling.coreItemIds.includes('3115'),
+    '原流派卡片应自动吸收变体中的纳什之牙(3115)'
+  );
+  const cloudFromExtractedCombo = buildCloudCombo('staged_sym_test', variantSub, '16.24');
+  assert.deepEqual(
+    cloudFromExtractedCombo.coreAugmentIds,
+    variantSub.extractedCombo.coreAugmentIds,
+    '云函数审核应同时兼容前端 ComboSubmission 的 extractedCombo 字段'
+  );
+  const cloudMergedSample = mergeCloudComboIntoTarget(
+    SEED_META_BUNDLE.combos.find((c) => c.id === 'combo_dual_gatling'),
+    cloudFromExtractedCombo,
+    '16.24',
+    {
+      ...BASE_LEXICON,
+      items: [...BASE_LEXICON.items, ...variantRes.backfill.lexicon.items],
+    }
+  );
+  assert.ok((cloudMergedSample.situationalItemIds || []).includes('3115'));
+  assert.ok(cloudMergedSample.counters.includes('纳什之牙'));
+  updateLocalSubmissionStatus(variantSub.id, 'rejected');
+
+  // 验证陈旧待审 staged_ 缓存在毕业移出 STAGED_SUBMISSIONS 后会被自动清理，而已人工审核的决策则保留
+  const ghostPendingStaged = { ...variantSub, id: 'staged_ghost_graduated', status: 'pending_review' };
+  const decidedStaged = { ...variantSub, id: 'staged_admin_decided', status: 'rejected' };
+  globalThis.wx.setStorageSync('hex_aram_submissions', [
+    ghostPendingStaged,
+    decidedStaged,
+    ...subsBefore,
+  ]);
+  const cleanedLocalSubs = getLocalSubmissions();
+  assert.equal(
+    cleanedLocalSubs.some((s) => s.id === 'staged_ghost_graduated'),
+    false,
+    '已移出 STAGED_SUBMISSIONS 的陈旧 pending_review 草稿缓存应自动清理'
+  );
+  assert.equal(
+    cleanedLocalSubs.some((s) => s.id === 'staged_admin_decided' && s.status === 'rejected'),
+    true,
+    '管理员已作过审核决策的 staged 记录应完整保留'
+  );
+  globalThis.wx.setStorageSync('hex_aram_submissions', subsBefore);
+
+  // 21d) 待审池双孤证自动合流转正 & 同 URL 镜像防刷单测
+  const orphanPayloadNga = {
+    targetPatch: '16.24',
+    combos: [
+      {
+        name: '维迦星原法术苏醒控场流',
+        subtitle: '法术苏醒 + 星原之准，扭曲空间困住满屏刮痧转核爆',
+        styleTag: '无限火力',
+        champions: ['维迦'],
+        coreAugments: ['法术苏醒', '星原之准'],
+        coreItems: ['法师之靴', '时光之杖', '灭世者的死亡之帽', '视界专注'],
+        sourcePatch: '16.24',
+        hasMatchProof: false,
+        synergyLevel: 'closed_loop',
+        counterEnemyComps: ['immobile', 'fighters'],
+        avoidEnemyComps: ['assassins'],
+        anvilPriorities: [
+          { statKey: 'ap', label: '法术强度', tier: 'T1', reason: '提升法强与大招斩杀' },
+          { statKey: 'haste', label: '技能急速', tier: 'T1', reason: '高频释放 E 技能框人' },
+        ],
+        gameplay: [
+          '利用维迦 E 技能扭曲空间限制走位，同时吃满【星原之准】环绕卫星与【法术苏醒】地面震波。',
+          '时光之杖保证中近距离站场容错，第三件大帽直接迎来伤害质变。',
+        ],
+        counters: '怕奥拉夫或莫甘娜黑盾无视控制冲脸。',
+        sources: [{ type: 'nga', label: 'NGA 小法新套路分享', refUrl: 'https://bbs.nga.cn/read.php?tid=88888' }],
+      },
+    ],
+  };
+
+  // 第一轮：仅单一孤证 -> 75 分封顶进入 nextStaged
+  const round1 = processCurationPayload({
+    seedBundle: isolatedSeedBundle,
+    stagedSubmissions: [],
+    adminLexicon: isolatedLexicon,
+    snapshot: snapshotData,
+    nowCst: '2026-12-25 18:10 UTC+8',
+    payload: orphanPayloadNga,
+  });
+  assert.equal(round1.autoApproved.length, 0);
+  assert.equal(round1.nextStaged.length, 1);
+  assert.ok(round1.nextStaged[0].riskFlags.includes('单一孤证'));
+
+  // 第二轮（防伪测试）：同一条 NGA 帖子仅加了追踪参数 ?utm_source=share -> 不得解除单一孤证，不得虚增转正
+  const round2SameSource = processCurationPayload({
+    seedBundle: isolatedSeedBundle,
+    stagedSubmissions: round1.nextStaged,
+    adminLexicon: isolatedLexicon,
+    snapshot: snapshotData,
+    nowCst: '2026-12-25 18:15 UTC+8',
+    payload: {
+      targetPatch: '16.24',
+      combos: [
+        {
+          ...orphanPayloadNga.combos[0],
+          sources: [
+            {
+              type: 'nga',
+              label: 'NGA 小法新套路分享',
+              refUrl: 'https://bbs.nga.cn/read.php?tid=88888&utm_source=wechat_share',
+            },
+          ],
+        },
+      ],
+    },
+  });
+  assert.equal(round2SameSource.summary.promotedFromStagedCount, 0, '同源追踪链接镜像帖不得伪造双源转正');
+  assert.equal(round2SameSource.nextStaged.length, 1);
+
+  // 第三轮（真实第二平台合流）：Reddit 独立实测帖（末位装由视界专注换为中娅沙漏）-> 双源合流解除孤证自动转正并移出待审池！
+  const round3RealSecondSource = processCurationPayload({
+    seedBundle: isolatedSeedBundle,
+    stagedSubmissions: round1.nextStaged,
+    adminLexicon: isolatedLexicon,
+    snapshot: snapshotData,
+    nowCst: '2026-12-25 18:20 UTC+8',
+    payload: {
+      targetPatch: '16.24',
+      combos: [
+        {
+          ...orphanPayloadNga.combos[0],
+          name: 'Veigar Spellwake Orbit Control',
+          coreItems: ['法师之靴', '时光之杖', '灭世者的死亡之帽', '中娅沙漏'],
+          sources: [
+            {
+              type: 'reddit',
+              label: 'r/ARAM Veigar Spellwake + Center of Universe',
+              refUrl: 'https://www.reddit.com/r/ARAM/comments/veigar_orbit',
+            },
+          ],
+        },
+      ],
+    },
+  });
+  assert.equal(round3RealSecondSource.summary.promotedFromStagedCount, 1, '凑齐两个独立平台实测后应自动合流转正');
+  assert.equal(round3RealSecondSource.nextStaged.length, 0, '自动毕业转正后必须从待审队列移除旧孤证');
+  const promotedVeigar = round3RealSecondSource.promotedFromStaged[0];
+  assert.equal(promotedVeigar.provenance.sources.length, 2);
+  assert.ok(
+    promotedVeigar.situationalItemIds.includes('3157') ||
+      promotedVeigar.situationalItemIds.includes('4628'),
+    '双源合流转正后非核心差异装备（中娅沙漏/视界专注）应自动收入 situationalItemIds'
+  );
+  assert.ok(
+    Boolean(round3RealSecondSource.backfill.items['4628']),
+    '双源合流转正时应确保来自第一轮待审草稿的新装备(4628)也同步纳入 backfill'
+  );
+
+  passed++;
+  console.log('[PASS 21] 三维加权相似度、差异装转备选、审核台并入按钮与待审池双孤证合流转正单测通过');
 
   console.log(`\n🎉 全部 ${passed} 组自动化测试通过！`);
 }

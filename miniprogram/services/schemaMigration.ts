@@ -176,6 +176,7 @@ export function normalizeCombo(raw: any, defaultPatch?: string): ComboBuild {
     bonusAugmentIds: asArray<string>(obj.bonusAugmentIds),
     championIds: asArray<string>(obj.championIds),
     coreItemIds: asArray<string>(obj.coreItemIds),
+    situationalItemIds: asArray<string>(obj.situationalItemIds),
     anvilPriorities: normalizeAnvilList(obj.anvilPriorities),
     allySynergy: asArray<string>(obj.allySynergy),
     counterEnemyComps: asArray(obj.counterEnemyComps),

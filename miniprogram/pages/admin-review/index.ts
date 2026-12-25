@@ -58,9 +58,24 @@ Page({
           rawText: s.rawText || '',
           sourceUrl: s.sourceUrl || '',
           championHint: s.championHint || '',
-          status: s.auditStatus || 'pending_review',
-          createdAt: s.generatedAt || '',
+          status: s.auditStatus || s.status || 'pending_review',
+          createdAt: s.generatedAt || s.createdAt || '',
+          confidenceScore:
+            typeof s.confidenceScore === 'number' ? s.confidenceScore : undefined,
+          confidenceTier: s.confidenceTier,
+          riskFlags: Array.isArray(s.riskFlags) ? s.riskFlags : undefined,
+          scoreBreakdownText: s.scoreBreakdownText || '',
+          similarTargetId: s.similarTargetId || undefined,
+          similarTargetName: s.similarTargetName || undefined,
+          similarityScore:
+            typeof s.similarityScore === 'number' ? s.similarityScore : undefined,
+          extractedCombo: s.extractedDraft || s.extractedCombo,
         }));
+        const cloudSubIds = new Set(mappedSubs.map((s) => s.id));
+        const localStagedOrSubs = getLocalSubmissions().filter(
+          (ls) => ls && ls.id && !cloudSubIds.has(ls.id)
+        );
+        const combinedSubs = [...mappedSubs, ...localStagedOrSubs];
         const currentPatch = getMetaBundleSync().patchVersion;
         const mappedRemoved: RemovedItemView[] = (res.removedTargets || []).map((r: any) => {
           const patch = r.gamePatch || currentPatch;
@@ -77,7 +92,7 @@ Page({
           isAdmin: true,
           authNote: '已通过云端维护者 OpenID 鉴权',
           thresholdInput: String(res.threshold || getNetDislikesThreshold()),
-          submissions: mappedSubs,
+          submissions: combinedSubs,
           removedList: mappedRemoved,
           loading: false,
         });
@@ -139,17 +154,39 @@ Page({
     wx.showToast({ title: `阈值已更新为 ${val}`, icon: 'success' });
   },
 
-  async onReviewSub(e: WechatMiniprogram.TouchEvent<{ id: string; decision: 'approved' | 'rejected' }>) {
-    const { id, decision } = e.currentTarget.dataset;
+  async onReviewSub(
+    e: WechatMiniprogram.TouchEvent<{
+      id: string;
+      decision: 'approved' | 'merged' | 'rejected';
+      target?: string;
+    }>
+  ) {
+    const { id, decision, target } = e.currentTarget.dataset;
+    const toastTitle =
+      decision === 'merged'
+        ? '已并入原流派（备选装与信源已更新）'
+        : decision === 'approved'
+        ? '已审核上线（流派页即时可见）'
+        : '已驳回';
+
     if (isCloudEnabled()) {
+      const currentSub = this.data.submissions.find((s) => s.id === id);
+      const targetId = target || currentSub?.similarTargetId || '';
+      const targetBaseCombo = targetId
+        ? getMetaBundleSync().combos.find((c) => c.id === targetId)
+        : undefined;
       const res = await callCloudFunction<{ ok: boolean; message?: string }>('adminReview', {
         action: 'reviewSubmission',
         submissionId: id,
         decision,
+        similarTargetId: targetId,
+        submissionPayload: currentSub,
+        targetBaseCombo,
       });
       if (res && res.ok) {
+        updateLocalSubmissionStatus(id, decision);
         await preloadMetaData(true);
-        wx.showToast({ title: decision === 'approved' ? '已审核通过上线' : '已驳回', icon: 'success' });
+        wx.showToast({ title: toastTitle, icon: decision === 'rejected' ? 'none' : 'success' });
         this.loadDashboard();
         return;
       }
@@ -157,8 +194,8 @@ Page({
 
     updateLocalSubmissionStatus(id, decision);
     wx.showToast({
-      title: decision === 'approved' ? '已审核上线（流派页即时可见）' : '已驳回',
-      icon: decision === 'approved' ? 'success' : 'none',
+      title: toastTitle,
+      icon: decision === 'rejected' ? 'none' : 'success',
     });
     this.loadDashboard();
   },
