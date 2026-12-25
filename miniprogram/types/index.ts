@@ -97,6 +97,9 @@ export interface ChampionAugmentRec {
   augmentId: string;
   priority: AugmentPriority;
   reason: string;
+  winRate?: number;
+  pickRate?: number;
+  games?: number;
 }
 
 export interface ItemInfo {
@@ -116,6 +119,9 @@ export interface ChampionBuild {
   bootsId: string;
   coreItemIds: string[];
   situationalItemIds: string[];
+  winRate?: number;
+  pickRate?: number;
+  games?: number;
   summary: string;
   allySynergy: string[];
   counterEnemyComps: EnemyCompTag[];

@@ -8,7 +8,7 @@ export const APP_CONFIG = {
    * 数据结构版本号（整数递增，与游戏补丁号解耦）
    * 每次代码迭代新增/调整字段时 +1，触发本地缓存与旧记录无损增量补全
    */
-  CURRENT_SCHEMA_VERSION: 7,
+  CURRENT_SCHEMA_VERSION: 8,
 
   /**
    * 当前内置游戏补丁版本标识与完整 Data Dragon 资源版本号

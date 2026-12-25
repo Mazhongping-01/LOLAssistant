@@ -148,7 +148,37 @@
 .aug-rec-left {
   display: flex;
   align-items: center;
-  gap: 10rpx;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  flex: 1;
+  min-width: 0;
+  padding-right: 12rpx;
+}
+
+.wr-badge {
+  font-size: 20rpx;
+  font-weight: 700;
+  padding: 2rpx 10rpx;
+  border-radius: 8rpx;
+  white-space: nowrap;
+}
+
+.wr-high {
+  color: #36F1A4;
+  background: rgba(54, 241, 164, 0.14);
+  border: 1rpx solid rgba(54, 241, 164, 0.36);
+}
+
+.wr-mid {
+  color: #DCE6F2;
+  background: rgba(220, 230, 242, 0.12);
+  border: 1rpx solid rgba(220, 230, 242, 0.28);
+}
+
+.wr-low {
+  color: #FF7B8E;
+  background: rgba(255, 123, 142, 0.14);
+  border: 1rpx solid rgba(255, 123, 142, 0.36);
 }
 
 .quick-live-pill {
@@ -203,7 +233,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8rpx;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-bottom: 10rpx;
+}
+
+.build-head-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8rpx;
 }
 
 .build-name {

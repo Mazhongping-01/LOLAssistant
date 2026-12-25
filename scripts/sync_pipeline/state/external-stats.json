@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-25 22:52 UTC+8",
+  "fetchedAt": "2026-12-26 00:01 UTC+8",
   "statsCount": 173,
   "balanceCount": 171,
   "sources": [
@@ -16,6 +16,7 @@
   ],
   "statsById": {
     "kayle": {
+      "slug": "kayle",
       "winRate": 57.81,
       "pickRate": 7.54,
       "tier": "T0",
@@ -24,6 +25,7 @@
       "statsSource": "MayhemMeta"
     },
     "belveth": {
+      "slug": "belveth",
       "winRate": 57.61,
       "pickRate": 4.12,
       "tier": "T0",
@@ -32,6 +34,7 @@
       "statsSource": "MayhemMeta"
     },
     "zaahen": {
+      "slug": "zaahen",
       "winRate": 56.46,
       "pickRate": 3.61,
       "tier": "T0",
@@ -40,6 +43,7 @@
       "statsSource": "MayhemMeta"
     },
     "masteryi": {
+      "slug": "masteryi",
       "winRate": 56.35,
       "pickRate": 7.49,
       "tier": "T0",
@@ -48,6 +52,7 @@
       "statsSource": "MayhemMeta"
     },
     "xinzhao": {
+      "slug": "xinzhao",
       "winRate": 56.13,
       "pickRate": 5.33,
       "tier": "T0",
@@ -56,6 +61,7 @@
       "statsSource": "MayhemMeta"
     },
     "gwen": {
+      "slug": "gwen",
       "winRate": 56.11,
       "pickRate": 2.74,
       "tier": "T0",
@@ -64,6 +70,7 @@
       "statsSource": "MayhemMeta"
     },
     "nilah": {
+      "slug": "nilah",
       "winRate": 55.81,
       "pickRate": 1.91,
       "tier": "T0",
@@ -72,6 +79,7 @@
       "statsSource": "MayhemMeta"
     },
     "ryze": {
+      "slug": "ryze",
       "winRate": 55.78,
       "pickRate": 6.18,
       "tier": "T0",
@@ -80,6 +88,7 @@
       "statsSource": "MayhemMeta"
     },
     "fiora": {
+      "slug": "fiora",
       "winRate": 55.39,
       "pickRate": 2.27,
       "tier": "T0",
@@ -88,6 +97,7 @@
       "statsSource": "MayhemMeta"
     },
     "rell": {
+      "slug": "rell",
       "winRate": 54.52,
       "pickRate": 4.69,
       "tier": "T0",
@@ -96,6 +106,7 @@
       "statsSource": "MayhemMeta"
     },
     "sett": {
+      "slug": "sett",
       "winRate": 54.32,
       "pickRate": 8.3,
       "tier": "T0",
@@ -104,6 +115,7 @@
       "statsSource": "MayhemMeta"
     },
     "sona": {
+      "slug": "sona",
       "winRate": 54.27,
       "pickRate": 6.08,
       "tier": "T0",
@@ -112,6 +124,7 @@
       "statsSource": "MayhemMeta"
     },
     "lillia": {
+      "slug": "lillia",
       "winRate": 54.2,
       "pickRate": 7,
       "tier": "T1",
@@ -120,6 +133,7 @@
       "statsSource": "MayhemMeta"
     },
     "viego": {
+      "slug": "viego",
       "winRate": 54.17,
       "pickRate": 4.43,
       "tier": "T1",
@@ -128,6 +142,7 @@
       "statsSource": "MayhemMeta"
     },
     "rengar": {
+      "slug": "rengar",
       "winRate": 54.17,
       "pickRate": 5.55,
       "tier": "T1",
@@ -136,6 +151,7 @@
       "statsSource": "MayhemMeta"
     },
     "yuumi": {
+      "slug": "yuumi",
       "winRate": 54.13,
       "pickRate": 5.45,
       "tier": "T1",
@@ -144,6 +160,7 @@
       "statsSource": "MayhemMeta"
     },
     "shyvana": {
+      "slug": "shyvana",
       "winRate": 54.12,
       "pickRate": 4.34,
       "tier": "T1",
@@ -152,6 +169,7 @@
       "statsSource": "MayhemMeta"
     },
     "tryndamere": {
+      "slug": "tryndamere",
       "winRate": 53.64,
       "pickRate": 3.76,
       "tier": "T1",
@@ -160,6 +178,7 @@
       "statsSource": "MayhemMeta"
     },
     "galio": {
+      "slug": "galio",
       "winRate": 53.58,
       "pickRate": 6.38,
       "tier": "T1",
@@ -168,6 +187,7 @@
       "statsSource": "MayhemMeta"
     },
     "janna": {
+      "slug": "janna",
       "winRate": 53.56,
       "pickRate": 4.84,
       "tier": "T1",
@@ -176,6 +196,7 @@
       "statsSource": "MayhemMeta"
     },
     "taric": {
+      "slug": "taric",
       "winRate": 53.44,
       "pickRate": 2.78,
       "tier": "T1",
@@ -184,6 +205,7 @@
       "statsSource": "MayhemMeta"
     },
     "alistar": {
+      "slug": "alistar",
       "winRate": 53.37,
       "pickRate": 6.56,
       "tier": "T1",
@@ -192,6 +214,7 @@
       "statsSource": "MayhemMeta"
     },
     "ekko": {
+      "slug": "ekko",
       "winRate": 53.3,
       "pickRate": 6.41,
       "tier": "T1",
@@ -200,6 +223,7 @@
       "statsSource": "MayhemMeta"
     },
     "poppy": {
+      "slug": "poppy",
       "winRate": 53.28,
       "pickRate": 3.71,
       "tier": "T1",
@@ -208,6 +232,7 @@
       "statsSource": "MayhemMeta"
     },
     "kled": {
+      "slug": "kled",
       "winRate": 53.25,
       "pickRate": 1.5,
       "tier": "T1",
@@ -216,6 +241,7 @@
       "statsSource": "MayhemMeta"
     },
     "kassadin": {
+      "slug": "kassadin",
       "winRate": 53.24,
       "pickRate": 3.77,
       "tier": "T1",
@@ -224,6 +250,7 @@
       "statsSource": "MayhemMeta"
     },
     "ambessa": {
+      "slug": "ambessa",
       "winRate": 53.09,
       "pickRate": 2.76,
       "tier": "T1",
@@ -232,6 +259,7 @@
       "statsSource": "MayhemMeta"
     },
     "drmundo": {
+      "slug": "drmundo",
       "winRate": 52.94,
       "pickRate": 7.98,
       "tier": "T1",
@@ -240,6 +268,7 @@
       "statsSource": "MayhemMeta"
     },
     "ivern": {
+      "slug": "ivern",
       "winRate": 52.88,
       "pickRate": 3.26,
       "tier": "T1",
@@ -248,6 +277,7 @@
       "statsSource": "MayhemMeta"
     },
     "draven": {
+      "slug": "draven",
       "winRate": 52.81,
       "pickRate": 5.92,
       "tier": "T1",
@@ -256,6 +286,7 @@
       "statsSource": "MayhemMeta"
     },
     "trundle": {
+      "slug": "trundle",
       "winRate": 52.67,
       "pickRate": 3.87,
       "tier": "T1",
@@ -264,6 +295,7 @@
       "statsSource": "MayhemMeta"
     },
     "ahri": {
+      "slug": "ahri",
       "winRate": 52.64,
       "pickRate": 8.38,
       "tier": "T1",
@@ -272,6 +304,7 @@
       "statsSource": "MayhemMeta"
     },
     "yasuo": {
+      "slug": "yasuo",
       "winRate": 52.39,
       "pickRate": 5.8,
       "tier": "T1",
@@ -280,6 +313,7 @@
       "statsSource": "MayhemMeta"
     },
     "viktor": {
+      "slug": "viktor",
       "winRate": 52.38,
       "pickRate": 6.18,
       "tier": "T1",
@@ -288,6 +322,7 @@
       "statsSource": "MayhemMeta"
     },
     "twistedfate": {
+      "slug": "twistedfate",
       "winRate": 52.34,
       "pickRate": 8.33,
       "tier": "T1",
@@ -296,6 +331,7 @@
       "statsSource": "MayhemMeta"
     },
     "aurelionsol": {
+      "slug": "aurelionsol",
       "winRate": 52.33,
       "pickRate": 8.76,
       "tier": "T1",
@@ -304,6 +340,7 @@
       "statsSource": "MayhemMeta"
     },
     "pantheon": {
+      "slug": "pantheon",
       "winRate": 52.25,
       "pickRate": 5.6,
       "tier": "T1",
@@ -312,6 +349,7 @@
       "statsSource": "MayhemMeta"
     },
     "yunara": {
+      "slug": "yunara",
       "winRate": 52.24,
       "pickRate": 7.8,
       "tier": "T1",
@@ -320,6 +358,7 @@
       "statsSource": "MayhemMeta"
     },
     "aphelios": {
+      "slug": "aphelios",
       "winRate": 52.15,
       "pickRate": 4.38,
       "tier": "T1",
@@ -328,6 +367,7 @@
       "statsSource": "MayhemMeta"
     },
     "tahmkench": {
+      "slug": "tahmkench",
       "winRate": 52.07,
       "pickRate": 9.22,
       "tier": "T1",
@@ -336,6 +376,7 @@
       "statsSource": "MayhemMeta"
     },
     "volibear": {
+      "slug": "volibear",
       "winRate": 52,
       "pickRate": 6.85,
       "tier": "T1",
@@ -344,6 +385,7 @@
       "statsSource": "MayhemMeta"
     },
     "annie": {
+      "slug": "annie",
       "winRate": 51.92,
       "pickRate": 4.46,
       "tier": "T1",
@@ -352,6 +394,7 @@
       "statsSource": "MayhemMeta"
     },
     "renata": {
+      "slug": "renata",
       "winRate": 51.81,
       "pickRate": 4.09,
       "tier": "T1",
@@ -360,6 +403,7 @@
       "statsSource": "MayhemMeta"
     },
     "vayne": {
+      "slug": "vayne",
       "winRate": 51.79,
       "pickRate": 8.67,
       "tier": "T1",
@@ -368,6 +412,7 @@
       "statsSource": "MayhemMeta"
     },
     "aurora": {
+      "slug": "aurora",
       "winRate": 51.48,
       "pickRate": 5.22,
       "tier": "T1",
@@ -376,6 +421,7 @@
       "statsSource": "MayhemMeta"
     },
     "graves": {
+      "slug": "graves",
       "winRate": 51.37,
       "pickRate": 6.66,
       "tier": "T2",
@@ -384,6 +430,7 @@
       "statsSource": "MayhemMeta"
     },
     "teemo": {
+      "slug": "teemo",
       "winRate": 51.26,
       "pickRate": 10.11,
       "tier": "T2",
@@ -392,6 +439,7 @@
       "statsSource": "MayhemMeta"
     },
     "morgana": {
+      "slug": "morgana",
       "winRate": 51.19,
       "pickRate": 10.71,
       "tier": "T2",
@@ -400,6 +448,7 @@
       "statsSource": "MayhemMeta"
     },
     "shen": {
+      "slug": "shen",
       "winRate": 51.19,
       "pickRate": 4.8,
       "tier": "T2",
@@ -408,6 +457,7 @@
       "statsSource": "MayhemMeta"
     },
     "milio": {
+      "slug": "milio",
       "winRate": 51.13,
       "pickRate": 5.42,
       "tier": "T2",
@@ -416,6 +466,7 @@
       "statsSource": "MayhemMeta"
     },
     "leona": {
+      "slug": "leona",
       "winRate": 51.11,
       "pickRate": 6.84,
       "tier": "T2",
@@ -424,6 +475,7 @@
       "statsSource": "MayhemMeta"
     },
     "corki": {
+      "slug": "corki",
       "winRate": 51.09,
       "pickRate": 6.08,
       "tier": "T2",
@@ -432,6 +484,7 @@
       "statsSource": "MayhemMeta"
     },
     "nocturne": {
+      "slug": "nocturne",
       "winRate": 51.09,
       "pickRate": 2.56,
       "tier": "T2",
@@ -440,6 +493,7 @@
       "statsSource": "MayhemMeta"
     },
     "smolder": {
+      "slug": "smolder",
       "winRate": 51.01,
       "pickRate": 10.99,
       "tier": "T2",
@@ -448,6 +502,7 @@
       "statsSource": "MayhemMeta"
     },
     "syndra": {
+      "slug": "syndra",
       "winRate": 51,
       "pickRate": 6.66,
       "tier": "T2",
@@ -456,6 +511,7 @@
       "statsSource": "MayhemMeta"
     },
     "kalista": {
+      "slug": "kalista",
       "winRate": 50.97,
       "pickRate": 3.76,
       "tier": "T2",
@@ -464,6 +520,7 @@
       "statsSource": "MayhemMeta"
     },
     "talon": {
+      "slug": "talon",
       "winRate": 50.93,
       "pickRate": 4.54,
       "tier": "T2",
@@ -472,6 +529,7 @@
       "statsSource": "MayhemMeta"
     },
     "jax": {
+      "slug": "jax",
       "winRate": 50.84,
       "pickRate": 4.37,
       "tier": "T2",
@@ -480,6 +538,7 @@
       "statsSource": "MayhemMeta"
     },
     "nasus": {
+      "slug": "nasus",
       "winRate": 50.8,
       "pickRate": 4.73,
       "tier": "T2",
@@ -488,6 +547,7 @@
       "statsSource": "MayhemMeta"
     },
     "gangplank": {
+      "slug": "gangplank",
       "winRate": 50.75,
       "pickRate": 8.53,
       "tier": "T2",
@@ -496,6 +556,7 @@
       "statsSource": "MayhemMeta"
     },
     "nami": {
+      "slug": "nami",
       "winRate": 50.72,
       "pickRate": 6.17,
       "tier": "T2",
@@ -504,6 +565,7 @@
       "statsSource": "MayhemMeta"
     },
     "jinx": {
+      "slug": "jinx",
       "winRate": 50.71,
       "pickRate": 10.64,
       "tier": "T2",
@@ -512,6 +574,7 @@
       "statsSource": "MayhemMeta"
     },
     "vex": {
+      "slug": "vex",
       "winRate": 50.69,
       "pickRate": 3.5,
       "tier": "T2",
@@ -520,6 +583,7 @@
       "statsSource": "MayhemMeta"
     },
     "kayn": {
+      "slug": "kayn",
       "winRate": 50.66,
       "pickRate": 4.37,
       "tier": "T2",
@@ -528,6 +592,7 @@
       "statsSource": "MayhemMeta"
     },
     "velkoz": {
+      "slug": "velkoz",
       "winRate": 50.59,
       "pickRate": 7.78,
       "tier": "T2",
@@ -536,6 +601,7 @@
       "statsSource": "MayhemMeta"
     },
     "fizz": {
+      "slug": "fizz",
       "winRate": 50.59,
       "pickRate": 6.25,
       "tier": "T2",
@@ -544,6 +610,7 @@
       "statsSource": "MayhemMeta"
     },
     "sivir": {
+      "slug": "sivir",
       "winRate": 50.59,
       "pickRate": 6.72,
       "tier": "T2",
@@ -552,6 +619,7 @@
       "statsSource": "MayhemMeta"
     },
     "zed": {
+      "slug": "zed",
       "winRate": 50.5,
       "pickRate": 7.19,
       "tier": "T2",
@@ -560,6 +628,7 @@
       "statsSource": "MayhemMeta"
     },
     "seraphine": {
+      "slug": "seraphine",
       "winRate": 50.5,
       "pickRate": 8.39,
       "tier": "T2",
@@ -568,6 +637,7 @@
       "statsSource": "MayhemMeta"
     },
     "evelynn": {
+      "slug": "evelynn",
       "winRate": 50.48,
       "pickRate": 2.11,
       "tier": "T2",
@@ -576,6 +646,7 @@
       "statsSource": "MayhemMeta"
     },
     "bard": {
+      "slug": "bard",
       "winRate": 50.47,
       "pickRate": 5.37,
       "tier": "T2",
@@ -584,6 +655,7 @@
       "statsSource": "MayhemMeta"
     },
     "olaf": {
+      "slug": "olaf",
       "winRate": 50.39,
       "pickRate": 2.51,
       "tier": "T2",
@@ -592,6 +664,7 @@
       "statsSource": "MayhemMeta"
     },
     "reksai": {
+      "slug": "reksai",
       "winRate": 50.33,
       "pickRate": 1.23,
       "tier": "T2",
@@ -600,6 +673,7 @@
       "statsSource": "MayhemMeta"
     },
     "vladimir": {
+      "slug": "vladimir",
       "winRate": 50.3,
       "pickRate": 5.42,
       "tier": "T2",
@@ -608,6 +682,7 @@
       "statsSource": "MayhemMeta"
     },
     "zilean": {
+      "slug": "zilean",
       "winRate": 50.29,
       "pickRate": 6.27,
       "tier": "T2",
@@ -616,6 +691,7 @@
       "statsSource": "MayhemMeta"
     },
     "yone": {
+      "slug": "yone",
       "winRate": 50.26,
       "pickRate": 6.08,
       "tier": "T2",
@@ -624,6 +700,7 @@
       "statsSource": "MayhemMeta"
     },
     "sion": {
+      "slug": "sion",
       "winRate": 50.22,
       "pickRate": 6.25,
       "tier": "T2",
@@ -632,6 +709,7 @@
       "statsSource": "MayhemMeta"
     },
     "taliyah": {
+      "slug": "taliyah",
       "winRate": 50.12,
       "pickRate": 3.3,
       "tier": "T2",
@@ -640,6 +718,7 @@
       "statsSource": "MayhemMeta"
     },
     "singed": {
+      "slug": "singed",
       "winRate": 50.07,
       "pickRate": 6.39,
       "tier": "T2",
@@ -648,6 +727,7 @@
       "statsSource": "MayhemMeta"
     },
     "rumble": {
+      "slug": "rumble",
       "winRate": 50.07,
       "pickRate": 4.44,
       "tier": "T2",
@@ -656,6 +736,7 @@
       "statsSource": "MayhemMeta"
     },
     "zyra": {
+      "slug": "zyra",
       "winRate": 50.07,
       "pickRate": 6.64,
       "tier": "T2",
@@ -664,6 +745,7 @@
       "statsSource": "MayhemMeta"
     },
     "thresh": {
+      "slug": "thresh",
       "winRate": 50.03,
       "pickRate": 9.12,
       "tier": "T2",
@@ -672,6 +754,7 @@
       "statsSource": "MayhemMeta"
     },
     "malzahar": {
+      "slug": "malzahar",
       "winRate": 50.02,
       "pickRate": 7.88,
       "tier": "T2",
@@ -680,6 +763,7 @@
       "statsSource": "MayhemMeta"
     },
     "warwick": {
+      "slug": "warwick",
       "winRate": 49.98,
       "pickRate": 3.59,
       "tier": "T2",
@@ -688,6 +772,7 @@
       "statsSource": "MayhemMeta"
     },
     "briar": {
+      "slug": "briar",
       "winRate": 49.95,
       "pickRate": 3.28,
       "tier": "T2",
@@ -696,6 +781,7 @@
       "statsSource": "MayhemMeta"
     },
     "maokai": {
+      "slug": "maokai",
       "winRate": 49.95,
       "pickRate": 7.14,
       "tier": "T2",
@@ -704,6 +790,7 @@
       "statsSource": "MayhemMeta"
     },
     "hwei": {
+      "slug": "hwei",
       "winRate": 49.93,
       "pickRate": 6,
       "tier": "T2",
@@ -712,6 +799,7 @@
       "statsSource": "MayhemMeta"
     },
     "heimerdinger": {
+      "slug": "heimerdinger",
       "winRate": 49.88,
       "pickRate": 5.66,
       "tier": "T2",
@@ -720,6 +808,7 @@
       "statsSource": "MayhemMeta"
     },
     "xayah": {
+      "slug": "xayah",
       "winRate": 49.88,
       "pickRate": 6.2,
       "tier": "T2",
@@ -728,6 +817,7 @@
       "statsSource": "MayhemMeta"
     },
     "soraka": {
+      "slug": "soraka",
       "winRate": 49.88,
       "pickRate": 5.86,
       "tier": "T2",
@@ -736,6 +826,7 @@
       "statsSource": "MayhemMeta"
     },
     "twitch": {
+      "slug": "twitch",
       "winRate": 49.84,
       "pickRate": 9.77,
       "tier": "T2",
@@ -744,6 +835,7 @@
       "statsSource": "MayhemMeta"
     },
     "nautilus": {
+      "slug": "nautilus",
       "winRate": 49.78,
       "pickRate": 7.96,
       "tier": "T2",
@@ -752,6 +844,7 @@
       "statsSource": "MayhemMeta"
     },
     "mel": {
+      "slug": "mel",
       "winRate": 49.78,
       "pickRate": 8.18,
       "tier": "T2",
@@ -760,6 +853,7 @@
       "statsSource": "MayhemMeta"
     },
     "caitlyn": {
+      "slug": "caitlyn",
       "winRate": 49.75,
       "pickRate": 12.01,
       "tier": "T2",
@@ -768,6 +862,7 @@
       "statsSource": "MayhemMeta"
     },
     "elise": {
+      "slug": "elise",
       "winRate": 49.73,
       "pickRate": 2.06,
       "tier": "T2",
@@ -776,6 +871,7 @@
       "statsSource": "MayhemMeta"
     },
     "sylas": {
+      "slug": "sylas",
       "winRate": 49.63,
       "pickRate": 6.4,
       "tier": "T2",
@@ -784,6 +880,7 @@
       "statsSource": "MayhemMeta"
     },
     "darius": {
+      "slug": "darius",
       "winRate": 49.61,
       "pickRate": 5.14,
       "tier": "T2",
@@ -792,6 +889,7 @@
       "statsSource": "MayhemMeta"
     },
     "ziggs": {
+      "slug": "ziggs",
       "winRate": 49.57,
       "pickRate": 7.02,
       "tier": "T2",
@@ -800,6 +898,7 @@
       "statsSource": "MayhemMeta"
     },
     "azir": {
+      "slug": "azir",
       "winRate": 49.57,
       "pickRate": 2.77,
       "tier": "T2",
@@ -808,6 +907,7 @@
       "statsSource": "MayhemMeta"
     },
     "amumu": {
+      "slug": "amumu",
       "winRate": 49.54,
       "pickRate": 5.45,
       "tier": "T2",
@@ -816,6 +916,7 @@
       "statsSource": "MayhemMeta"
     },
     "xerath": {
+      "slug": "xerath",
       "winRate": 49.51,
       "pickRate": 8.01,
       "tier": "T2",
@@ -824,6 +925,7 @@
       "statsSource": "MayhemMeta"
     },
     "missfortune": {
+      "slug": "missfortune",
       "winRate": 49.45,
       "pickRate": 11.95,
       "tier": "T2",
@@ -832,6 +934,7 @@
       "statsSource": "MayhemMeta"
     },
     "vi": {
+      "slug": "vi",
       "winRate": 49.35,
       "pickRate": 4.25,
       "tier": "T2",
@@ -840,6 +943,7 @@
       "statsSource": "MayhemMeta"
     },
     "veigar": {
+      "slug": "veigar",
       "winRate": 49.32,
       "pickRate": 8.73,
       "tier": "T2",
@@ -848,6 +952,7 @@
       "statsSource": "MayhemMeta"
     },
     "kogmaw": {
+      "slug": "kogmaw",
       "winRate": 49.31,
       "pickRate": 7.45,
       "tier": "T2",
@@ -856,6 +961,7 @@
       "statsSource": "MayhemMeta"
     },
     "ornn": {
+      "slug": "ornn",
       "winRate": 49.27,
       "pickRate": 4.52,
       "tier": "T2",
@@ -864,6 +970,7 @@
       "statsSource": "MayhemMeta"
     },
     "orianna": {
+      "slug": "orianna",
       "winRate": 49.25,
       "pickRate": 5.57,
       "tier": "T2",
@@ -872,6 +979,7 @@
       "statsSource": "MayhemMeta"
     },
     "jhin": {
+      "slug": "jhin",
       "winRate": 49.24,
       "pickRate": 11.73,
       "tier": "T2",
@@ -880,6 +988,7 @@
       "statsSource": "MayhemMeta"
     },
     "swain": {
+      "slug": "swain",
       "winRate": 49.23,
       "pickRate": 9.01,
       "tier": "T2",
@@ -888,6 +997,7 @@
       "statsSource": "MayhemMeta"
     },
     "illaoi": {
+      "slug": "illaoi",
       "winRate": 49.18,
       "pickRate": 4.02,
       "tier": "T2",
@@ -896,6 +1006,7 @@
       "statsSource": "MayhemMeta"
     },
     "tristana": {
+      "slug": "tristana",
       "winRate": 49.1,
       "pickRate": 8.19,
       "tier": "T2",
@@ -904,6 +1015,7 @@
       "statsSource": "MayhemMeta"
     },
     "wukong": {
+      "slug": "monkeyking",
       "winRate": 49.04,
       "pickRate": 3.58,
       "tier": "T2",
@@ -912,6 +1024,7 @@
       "statsSource": "MayhemMeta"
     },
     "katarina": {
+      "slug": "katarina",
       "winRate": 48.88,
       "pickRate": 6.94,
       "tier": "T2",
@@ -920,6 +1033,7 @@
       "statsSource": "MayhemMeta"
     },
     "camille": {
+      "slug": "camille",
       "winRate": 48.86,
       "pickRate": 1.54,
       "tier": "T2",
@@ -928,6 +1042,7 @@
       "statsSource": "MayhemMeta"
     },
     "gragas": {
+      "slug": "gragas",
       "winRate": 48.84,
       "pickRate": 4.9,
       "tier": "T2",
@@ -936,6 +1051,7 @@
       "statsSource": "MayhemMeta"
     },
     "udyr": {
+      "slug": "udyr",
       "winRate": 48.82,
       "pickRate": 4.08,
       "tier": "T2",
@@ -944,6 +1060,7 @@
       "statsSource": "MayhemMeta"
     },
     "brand": {
+      "slug": "brand",
       "winRate": 48.81,
       "pickRate": 11.5,
       "tier": "T2",
@@ -952,6 +1069,7 @@
       "statsSource": "MayhemMeta"
     },
     "lissandra": {
+      "slug": "lissandra",
       "winRate": 48.81,
       "pickRate": 4.48,
       "tier": "T2",
@@ -960,6 +1078,7 @@
       "statsSource": "MayhemMeta"
     },
     "zeri": {
+      "slug": "zeri",
       "winRate": 48.78,
       "pickRate": 3.82,
       "tier": "T2",
@@ -968,6 +1087,7 @@
       "statsSource": "MayhemMeta"
     },
     "varus": {
+      "slug": "varus",
       "winRate": 48.72,
       "pickRate": 9.39,
       "tier": "T2",
@@ -976,6 +1096,7 @@
       "statsSource": "MayhemMeta"
     },
     "quinn": {
+      "slug": "quinn",
       "winRate": 48.66,
       "pickRate": 2.93,
       "tier": "T2",
@@ -984,6 +1105,7 @@
       "statsSource": "MayhemMeta"
     },
     "kindred": {
+      "slug": "kindred",
       "winRate": 48.62,
       "pickRate": 4.37,
       "tier": "T2",
@@ -992,6 +1114,7 @@
       "statsSource": "MayhemMeta"
     },
     "lucian": {
+      "slug": "lucian",
       "winRate": 48.62,
       "pickRate": 9.34,
       "tier": "T2",
@@ -1000,6 +1123,7 @@
       "statsSource": "MayhemMeta"
     },
     "irelia": {
+      "slug": "irelia",
       "winRate": 48.55,
       "pickRate": 2.7,
       "tier": "T2",
@@ -1008,6 +1132,7 @@
       "statsSource": "MayhemMeta"
     },
     "karma": {
+      "slug": "karma",
       "winRate": 48.36,
       "pickRate": 6.43,
       "tier": "T2",
@@ -1016,6 +1141,7 @@
       "statsSource": "MayhemMeta"
     },
     "lux": {
+      "slug": "lux",
       "winRate": 48.29,
       "pickRate": 9.74,
       "tier": "T2",
@@ -1024,6 +1150,7 @@
       "statsSource": "MayhemMeta"
     },
     "samira": {
+      "slug": "samira",
       "winRate": 48.29,
       "pickRate": 6.09,
       "tier": "T2",
@@ -1032,6 +1159,7 @@
       "statsSource": "MayhemMeta"
     },
     "mordekaiser": {
+      "slug": "mordekaiser",
       "winRate": 48.2,
       "pickRate": 5.6,
       "tier": "T2",
@@ -1040,6 +1168,7 @@
       "statsSource": "MayhemMeta"
     },
     "khazix": {
+      "slug": "khazix",
       "winRate": 48.15,
       "pickRate": 4.77,
       "tier": "T2",
@@ -1048,6 +1177,7 @@
       "statsSource": "MayhemMeta"
     },
     "sejuani": {
+      "slug": "sejuani",
       "winRate": 48.11,
       "pickRate": 3,
       "tier": "T2",
@@ -1056,6 +1186,7 @@
       "statsSource": "MayhemMeta"
     },
     "senna": {
+      "slug": "senna",
       "winRate": 48.03,
       "pickRate": 10.42,
       "tier": "T2",
@@ -1064,6 +1195,7 @@
       "statsSource": "MayhemMeta"
     },
     "riven": {
+      "slug": "riven",
       "winRate": 47.98,
       "pickRate": 2.26,
       "tier": "T2",
@@ -1072,6 +1204,7 @@
       "statsSource": "MayhemMeta"
     },
     "karthus": {
+      "slug": "karthus",
       "winRate": 47.97,
       "pickRate": 9.29,
       "tier": "T2",
@@ -1080,6 +1213,7 @@
       "statsSource": "MayhemMeta"
     },
     "hecarim": {
+      "slug": "hecarim",
       "winRate": 47.87,
       "pickRate": 4.11,
       "tier": "T2",
@@ -1088,6 +1222,7 @@
       "statsSource": "MayhemMeta"
     },
     "lulu": {
+      "slug": "lulu",
       "winRate": 47.74,
       "pickRate": 4.49,
       "tier": "T2",
@@ -1096,6 +1231,7 @@
       "statsSource": "MayhemMeta"
     },
     "rammus": {
+      "slug": "rammus",
       "winRate": 47.74,
       "pickRate": 3.31,
       "tier": "T2",
@@ -1104,6 +1240,7 @@
       "statsSource": "MayhemMeta"
     },
     "skarner": {
+      "slug": "skarner",
       "winRate": 47.68,
       "pickRate": 2.42,
       "tier": "T2",
@@ -1112,6 +1249,7 @@
       "statsSource": "MayhemMeta"
     },
     "rakan": {
+      "slug": "rakan",
       "winRate": 47.62,
       "pickRate": 2.71,
       "tier": "T2",
@@ -1120,6 +1258,7 @@
       "statsSource": "MayhemMeta"
     },
     "diana": {
+      "slug": "diana",
       "winRate": 47.54,
       "pickRate": 3.56,
       "tier": "T2",
@@ -1128,6 +1267,7 @@
       "statsSource": "MayhemMeta"
     },
     "braum": {
+      "slug": "braum",
       "winRate": 47.47,
       "pickRate": 3.35,
       "tier": "T2",
@@ -1136,6 +1276,7 @@
       "statsSource": "MayhemMeta"
     },
     "shaco": {
+      "slug": "shaco",
       "winRate": 47.38,
       "pickRate": 11.09,
       "tier": "T2",
@@ -1144,6 +1285,7 @@
       "statsSource": "MayhemMeta"
     },
     "zoe": {
+      "slug": "zoe",
       "winRate": 47.34,
       "pickRate": 5.07,
       "tier": "T2",
@@ -1152,6 +1294,7 @@
       "statsSource": "MayhemMeta"
     },
     "pyke": {
+      "slug": "pyke",
       "winRate": 47.32,
       "pickRate": 7.22,
       "tier": "T2",
@@ -1160,6 +1303,7 @@
       "statsSource": "MayhemMeta"
     },
     "cassiopeia": {
+      "slug": "cassiopeia",
       "winRate": 47.23,
       "pickRate": 2.4,
       "tier": "T2",
@@ -1168,6 +1312,7 @@
       "statsSource": "MayhemMeta"
     },
     "chogath": {
+      "slug": "chogath",
       "winRate": 47.18,
       "pickRate": 8.46,
       "tier": "T2",
@@ -1176,6 +1321,7 @@
       "statsSource": "MayhemMeta"
     },
     "zac": {
+      "slug": "zac",
       "winRate": 47.12,
       "pickRate": 3.96,
       "tier": "T2",
@@ -1184,6 +1330,7 @@
       "statsSource": "MayhemMeta"
     },
     "malphite": {
+      "slug": "malphite",
       "winRate": 47.11,
       "pickRate": 9.42,
       "tier": "T2",
@@ -1192,6 +1339,7 @@
       "statsSource": "MayhemMeta"
     },
     "qiyana": {
+      "slug": "qiyana",
       "winRate": 46.85,
       "pickRate": 3.13,
       "tier": "T2",
@@ -1200,6 +1348,7 @@
       "statsSource": "MayhemMeta"
     },
     "locke": {
+      "slug": "locke",
       "winRate": 46.82,
       "pickRate": 5.14,
       "tier": "T2",
@@ -1208,6 +1357,7 @@
       "statsSource": "MayhemMeta"
     },
     "renekton": {
+      "slug": "renekton",
       "winRate": 46.81,
       "pickRate": 2.53,
       "tier": "T2",
@@ -1216,6 +1366,7 @@
       "statsSource": "MayhemMeta"
     },
     "urgot": {
+      "slug": "urgot",
       "winRate": 46.77,
       "pickRate": 2.8,
       "tier": "T2",
@@ -1224,6 +1375,7 @@
       "statsSource": "MayhemMeta"
     },
     "jayce": {
+      "slug": "jayce",
       "winRate": 46.76,
       "pickRate": 6.18,
       "tier": "T2",
@@ -1232,6 +1384,7 @@
       "statsSource": "MayhemMeta"
     },
     "akshan": {
+      "slug": "akshan",
       "winRate": 46.76,
       "pickRate": 5.76,
       "tier": "T2",
@@ -1240,6 +1393,7 @@
       "statsSource": "MayhemMeta"
     },
     "nidalee": {
+      "slug": "nidalee",
       "winRate": 46.62,
       "pickRate": 7.53,
       "tier": "T2",
@@ -1248,6 +1402,7 @@
       "statsSource": "MayhemMeta"
     },
     "kaisa": {
+      "slug": "kaisa",
       "winRate": 46.58,
       "pickRate": 11.05,
       "tier": "T2",
@@ -1256,6 +1411,7 @@
       "statsSource": "MayhemMeta"
     },
     "aatrox": {
+      "slug": "aatrox",
       "winRate": 46.51,
       "pickRate": 2.62,
       "tier": "T2",
@@ -1264,6 +1420,7 @@
       "statsSource": "MayhemMeta"
     },
     "fiddlesticks": {
+      "slug": "fiddlesticks",
       "winRate": 46.5,
       "pickRate": 5.38,
       "tier": "T2",
@@ -1272,6 +1429,7 @@
       "statsSource": "MayhemMeta"
     },
     "yorick": {
+      "slug": "yorick",
       "winRate": 46.4,
       "pickRate": 1.82,
       "tier": "T2",
@@ -1280,6 +1438,7 @@
       "statsSource": "MayhemMeta"
     },
     "jarvaniv": {
+      "slug": "jarvaniv",
       "winRate": 46.09,
       "pickRate": 4.45,
       "tier": "T2",
@@ -1288,6 +1447,7 @@
       "statsSource": "MayhemMeta"
     },
     "gnar": {
+      "slug": "gnar",
       "winRate": 46.08,
       "pickRate": 3.39,
       "tier": "T2",
@@ -1296,6 +1456,7 @@
       "statsSource": "MayhemMeta"
     },
     "nunu": {
+      "slug": "nunu",
       "winRate": 46,
       "pickRate": 5.03,
       "tier": "T2",
@@ -1304,6 +1465,7 @@
       "statsSource": "MayhemMeta"
     },
     "ezreal": {
+      "slug": "ezreal",
       "winRate": 45.96,
       "pickRate": 12.07,
       "tier": "T2",
@@ -1312,6 +1474,7 @@
       "statsSource": "MayhemMeta"
     },
     "akali": {
+      "slug": "akali",
       "winRate": 45.92,
       "pickRate": 4.32,
       "tier": "T2",
@@ -1320,6 +1483,7 @@
       "statsSource": "MayhemMeta"
     },
     "blitzcrank": {
+      "slug": "blitzcrank",
       "winRate": 45.83,
       "pickRate": 9.63,
       "tier": "T2",
@@ -1328,6 +1492,7 @@
       "statsSource": "MayhemMeta"
     },
     "neeko": {
+      "slug": "neeko",
       "winRate": 45.69,
       "pickRate": 5.28,
       "tier": "T3",
@@ -1336,6 +1501,7 @@
       "statsSource": "MayhemMeta"
     },
     "anivia": {
+      "slug": "anivia",
       "winRate": 45.64,
       "pickRate": 4.53,
       "tier": "T3",
@@ -1344,6 +1510,7 @@
       "statsSource": "MayhemMeta"
     },
     "naafiri": {
+      "slug": "naafiri",
       "winRate": 45.51,
       "pickRate": 3.02,
       "tier": "T3",
@@ -1352,6 +1519,7 @@
       "statsSource": "MayhemMeta"
     },
     "ashe": {
+      "slug": "ashe",
       "winRate": 45.5,
       "pickRate": 12.75,
       "tier": "T3",
@@ -1360,6 +1528,7 @@
       "statsSource": "MayhemMeta"
     },
     "kennen": {
+      "slug": "kennen",
       "winRate": 44.62,
       "pickRate": 3.2,
       "tier": "T3",
@@ -1368,6 +1537,7 @@
       "statsSource": "MayhemMeta"
     },
     "leesin": {
+      "slug": "leesin",
       "winRate": 44.5,
       "pickRate": 5.82,
       "tier": "T3",
@@ -1376,6 +1546,7 @@
       "statsSource": "MayhemMeta"
     },
     "garen": {
+      "slug": "garen",
       "winRate": 44.32,
       "pickRate": 4.99,
       "tier": "T3",
@@ -1384,6 +1555,7 @@
       "statsSource": "MayhemMeta"
     },
     "leblanc": {
+      "slug": "leblanc",
       "winRate": 44.01,
       "pickRate": 4.23,
       "tier": "T3",
@@ -1392,6 +1564,7 @@
       "statsSource": "MayhemMeta"
     },
     "ksante": {
+      "slug": "ksante",
       "winRate": 43.56,
       "pickRate": 1.62,
       "tier": "T3",

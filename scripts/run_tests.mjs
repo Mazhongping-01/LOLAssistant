@@ -1822,6 +1822,34 @@ async function run() {
   });
   assert.equal(assembledNoStats.champions[0].winRate, null, '同步管线遇到无第三方统计的新英雄时 winRate 必须为 null');
 
+  // 校验全量 173 英雄均已接入 MayhemMeta 单英雄专属高胜率出装与符文胜率，且详情页正确渲染 winRateText
+  const heroesWithBuildWr = SEED_META_BUNDLE.champions.filter((c) =>
+    c.builds.some((b) => typeof b.winRate === 'number' && b.winRate > 0)
+  );
+  const heroesWithAugWr = SEED_META_BUNDLE.champions.filter((c) =>
+    [
+      ...c.recommendedAugments.prismatic,
+      ...c.recommendedAugments.gold,
+      ...c.recommendedAugments.silver,
+    ].some((r) => typeof r.winRate === 'number' && r.winRate > 0)
+  );
+  assert.ok(heroesWithBuildWr.length >= 170, `应有 >=170 位英雄具备真实出装胜率，当前 ${heroesWithBuildWr.length}`);
+  assert.ok(heroesWithAugWr.length >= 170, `应有 >=170 位英雄具备真实符文胜率，当前 ${heroesWithAugWr.length}`);
+
+  const kayleDetail = mountPage('miniprogram/pages/champion-detail/index.ts');
+  kayleDetail.onLoad({ id: 'kayle', mode: 'global' });
+  assert.ok(kayleDetail.data.resolvedBuilds[0]?.winRateText?.endsWith('%'), '凯尔详情页出装卡片应展示真实胜率');
+  assert.ok(
+    kayleDetail.data.resolvedBuilds[0]?.coreItems.some((it) => it.id === '3115'),
+    '凯尔主流出装应为 MayhemMeta 真实核心装纳什之牙(3115)，而非通用模板'
+  );
+  assert.ok(
+    [...kayleDetail.data.prismaticRecs, ...kayleDetail.data.goldRecs].some((r) =>
+      r.winRateText.endsWith('%')
+    ),
+    '凯尔详情页推荐海克斯应展示真实胜率'
+  );
+
   passed++;
   console.log('[PASS 23] 第三方真实胜率/暗改抓取解析与无统计防误导展示单测通过');
 

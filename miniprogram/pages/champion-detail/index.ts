@@ -39,6 +39,8 @@ interface ResolvedAugRec {
   augment: Augment;
   priority: string;
   reason: string;
+  winRateText: string;
+  winRateTone: 'high' | 'mid' | 'low' | 'none';
 }
 
 interface ResolvedItem extends ItemInfo {
@@ -50,6 +52,9 @@ interface ResolvedBuild {
   name: string;
   styleTag: string;
   summary: string;
+  winRateText: string;
+  winRateTone: 'high' | 'mid' | 'low' | 'none';
+  gamesText: string;
   boots: ResolvedItem | null;
   coreItems: ResolvedItem[];
   situationalItems: ResolvedItem[];
@@ -306,13 +311,27 @@ Page({
     const augMap = new Map(allAugs.map((a) => [a.id, a]));
     const itemMap = getItemMap();
 
+    const getWrTone = (wr?: number): 'high' | 'mid' | 'low' | 'none' => {
+      if (typeof wr !== 'number' || wr <= 0) return 'none';
+      if (wr >= 52) return 'high';
+      if (wr >= 48) return 'mid';
+      return 'low';
+    };
+
     const mapRecs = (list: Champion['recommendedAugments']['prismatic']): ResolvedAugRec[] =>
       list
         .map((r) => {
           const aug = augMap.get(r.augmentId);
-          return aug
-            ? { augmentId: aug.id, augment: aug, priority: r.priority, reason: r.reason }
-            : null;
+          if (!aug) return null;
+          const hasWr = typeof r.winRate === 'number' && r.winRate > 0;
+          return {
+            augmentId: aug.id,
+            augment: aug,
+            priority: r.priority,
+            reason: r.reason,
+            winRateText: hasWr ? `${r.winRate}%` : '',
+            winRateTone: getWrTone(r.winRate),
+          };
         })
         .filter((x): x is ResolvedAugRec => Boolean(x));
 
@@ -321,21 +340,28 @@ Page({
       return info ? { ...info, iconUrl: getItemIconUrl(id) } : null;
     };
 
-    const resolvedBuilds: ResolvedBuild[] = champ.builds.map((b) => ({
-      id: b.id,
-      name: b.name,
-      styleTag: b.styleTag,
-      summary: b.summary,
-      boots: resolveItem(b.bootsId),
-      coreItems: b.coreItemIds.map(resolveItem).filter((x): x is ResolvedItem => Boolean(x)),
-      situationalItems: b.situationalItemIds
-        .map(resolveItem)
-        .filter((x): x is ResolvedItem => Boolean(x)),
-      counterText: b.counterEnemyComps.map((k) => safeEnumLabel(ENEMY_COMP_LABELS, k)).join(' · '),
-      avoidText: b.avoidEnemyComps.map((k) => safeEnumLabel(ENEMY_COMP_LABELS, k)).join(' · '),
-      allyText: b.allySynergy.join('；'),
-      provenance: b.provenance,
-    }));
+    const resolvedBuilds: ResolvedBuild[] = champ.builds.map((b) => {
+      const hasWr = typeof b.winRate === 'number' && b.winRate > 0;
+      const hasGames = typeof b.games === 'number' && b.games > 0;
+      return {
+        id: b.id,
+        name: b.name,
+        styleTag: b.styleTag,
+        summary: b.summary,
+        winRateText: hasWr ? `${b.winRate}%` : '',
+        winRateTone: getWrTone(b.winRate),
+        gamesText: hasGames ? `${b.games}局` : '',
+        boots: resolveItem(b.bootsId),
+        coreItems: b.coreItemIds.map(resolveItem).filter((x): x is ResolvedItem => Boolean(x)),
+        situationalItems: b.situationalItemIds
+          .map(resolveItem)
+          .filter((x): x is ResolvedItem => Boolean(x)),
+        counterText: b.counterEnemyComps.map((k) => safeEnumLabel(ENEMY_COMP_LABELS, k)).join(' · '),
+        avoidText: b.avoidEnemyComps.map((k) => safeEnumLabel(ENEMY_COMP_LABELS, k)).join(' · '),
+        allyText: b.allySynergy.join('；'),
+        provenance: b.provenance,
+      };
+    });
 
     const heroComboIdSet = new Set(champ.comboIds || []);
     const heroCombos: HeroComboView[] = getActiveCombos()

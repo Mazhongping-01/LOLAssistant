@@ -11,6 +11,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   fetchExternalChampionStats,
+  loadCachedExternalDetails,
   loadCachedExternalStats,
   normalizeExternalChampionId,
 } from './fetch_external_stats.mjs';
@@ -444,8 +445,10 @@ export async function buildOfflineCatalog(options = {}) {
     (options.refreshStats
       ? await fetchExternalChampionStats({ saveCache: true })
       : loadCachedExternalStats());
+  const externalDetails = options.externalDetails || loadCachedExternalDetails();
   const statsById = externalStats.statsById || {};
   const balanceById = externalStats.balanceById || {};
+  const detailsById = externalDetails.detailsById || {};
 
   const { SEED_CHAMPIONS } = await import(
     pathToFileURL(path.join(ROOT_DIR, 'miniprogram/data/champions.ts')).href
@@ -642,6 +645,96 @@ export async function buildOfflineCatalog(options = {}) {
   const formatCompactRows = (rows) =>
     rows.length === 0 ? '[]' : `[\n${rows.map((r) => `  ${JSON.stringify(r)},`).join('\n')}\n]`;
 
+  // 3b. 将 MayhemMeta 单英雄真实分品阶高胜率海克斯与核心出装映射并校验到全量 173 英雄
+  const validItemIdSet = new Set([
+    ...Object.keys(SEED_ITEMS),
+    ...compactItems.map((it) => it.id),
+  ]);
+  const augIdByCleanEn = new Map();
+  const augMetaById = new Map();
+  for (const sa of SEED_AUGMENTS) {
+    augMetaById.set(sa.id, { tier: sa.tier, shortDesc: sa.shortDesc });
+    if (sa.enName) augIdByCleanEn.set(cleanKey(sa.enName), sa.id);
+    augIdByCleanEn.set(cleanKey(sa.id), sa.id);
+  }
+  for (const ca of compactAugments) {
+    if (!augMetaById.has(ca.id)) {
+      augMetaById.set(ca.id, { tier: ca.tier, shortDesc: ca.short });
+    }
+    const ck = cleanKey(ca.en);
+    if (ck && !augIdByCleanEn.has(ck)) augIdByCleanEn.set(ck, ca.id);
+    const ckId = cleanKey(ca.id);
+    if (ckId && !augIdByCleanEn.has(ckId)) augIdByCleanEn.set(ckId, ca.id);
+  }
+
+  const ROLE_DEFAULT_BOOTS = {
+    marksman: '3006',
+    mage: '3020',
+    tank: '3047',
+    fighter: '3111',
+    assassin: '3158',
+    support: '3158',
+  };
+
+  for (const row of compactChampions) {
+    const extKey = normalizeExternalChampionId(row.id);
+    const det = detailsById[extKey] || detailsById[normalizeExternalChampionId(row.key)];
+    if (!det) continue;
+
+    // 匹配分品阶高胜率海克斯（优先 100+ 样本，去重，每品阶最多保留 3 个核心推荐）
+    const tierAugTuples = { p: [], g: [], s: [] };
+    const tierMapKey = [
+      ['prismatic', 'p'],
+      ['gold', 'g'],
+      ['silver', 's'],
+    ];
+    for (const [srcTier, shortKey] of tierMapKey) {
+      const seenAug = new Set();
+      for (const a of det.augments?.[srcTier] || []) {
+        const mappedId = augIdByCleanEn.get(cleanKey(a.enName));
+        if (!mappedId || seenAug.has(mappedId)) continue;
+        const meta = augMetaById.get(mappedId);
+        if (!meta || meta.tier !== srcTier) continue;
+        seenAug.add(mappedId);
+        tierAugTuples[shortKey].push([mappedId, a.winRate, a.games]);
+        if (tierAugTuples[shortKey].length >= 3) break;
+      }
+    }
+    if (tierAugTuples.p.length || tierAugTuples.g.length || tierAugTuples.s.length) {
+      row.augs = tierAugTuples;
+    }
+
+    // 匹配真实核心三件套出装 + 热门鞋靴 + 热门备选件（所有装备 ID 严格受限于 validItemIdSet）
+    const primaryRole = row.roles[0] || 'fighter';
+    const topBoot = (det.boots || []).find((b) => validItemIdSet.has(b.id));
+    const resolvedBootId = topBoot?.id || ROLE_DEFAULT_BOOTS[primaryRole] || '3111';
+    const popValidIds = (det.popularItems || [])
+      .map((p) => p.id)
+      .filter((id) => validItemIdSet.has(id) && id !== resolvedBootId);
+
+    const buildTuples = [];
+    const seenBuildSig = new Set();
+    for (const b of det.builds || []) {
+      const validCore = [];
+      for (const iid of b.itemIds || []) {
+        if (validItemIdSet.has(iid) && !validCore.includes(iid)) {
+          validCore.push(iid);
+        }
+      }
+      if (validCore.length < 2) continue;
+      const sig = validCore.join(',');
+      if (seenBuildSig.has(sig)) continue;
+      seenBuildSig.add(sig);
+
+      const sitIds = popValidIds.filter((id) => !validCore.includes(id)).slice(0, 3);
+      buildTuples.push([resolvedBootId, validCore, sitIds, b.winRate, b.games]);
+      if (buildTuples.length >= 2) break;
+    }
+    if (buildTuples.length > 0) {
+      row.blds = buildTuples;
+    }
+  }
+
   // 4. 写出 miniprogram/data/officialCatalog.ts（紧凑表 + 运行时按定位与法力条智能组装完整可玩攻略）
   const tsSource = `import { APP_CONFIG } from '../config/env';
 import type {
@@ -663,6 +756,9 @@ import type {
  * 并由 applyOfficialLiveStats 实时覆盖最新的第三方真实胜率、梯队与大乱斗暗改数值。
  */
 
+type CompactAugTuple = [string, number, number]; // [augmentId, winRate, games]
+type CompactBuildTuple = [string, string[], string[], number, number]; // [bootsId, coreItemIds, situationalItemIds, winRate, games]
+
 interface CompactOfficialChampion {
   id: string;
   key: string;
@@ -677,6 +773,12 @@ interface CompactOfficialChampion {
   pr: number | null;
   src?: string;
   buff: [string, string] | [string, string, string];
+  augs?: {
+    p: CompactAugTuple[];
+    g: CompactAugTuple[];
+    s: CompactAugTuple[];
+  };
+  blds?: CompactBuildTuple[];
 }
 
 interface CompactOfficialAugment {
@@ -951,6 +1053,60 @@ function buildRoleDefaultBuild(row: CompactOfficialChampion, prov: DataProvenanc
   };
 }
 
+const AUG_SHORT_DESC_MAP: Record<string, string> = Object.fromEntries(
+  OFFICIAL_AUGMENT_ROWS.map((a) => [a.id, a.short])
+);
+
+function hydrateMayhemAugmentRecs(
+  tuples: CompactAugTuple[] | undefined,
+  fallback: Champion['recommendedAugments']['prismatic']
+): Champion['recommendedAugments']['prismatic'] {
+  if (!tuples || tuples.length === 0) return fallback;
+  return tuples.map(([augmentId, winRate, games], idx) => ({
+    augmentId,
+    priority: idx === 0 && winRate >= 52 ? 'S+' : idx <= 1 ? 'S' : 'A',
+    winRate,
+    games,
+    reason:
+      AUG_SHORT_DESC_MAP[augmentId]
+        ? \`\${AUG_SHORT_DESC_MAP[augmentId]}（MayhemMeta \${games} 局实战统计）\`
+        : \`MayhemMeta \${games} 局实战高胜率精选符文\`,
+  }));
+}
+
+function hydrateMayhemBuilds(
+  row: CompactOfficialChampion,
+  prov: DataProvenance,
+  fallbackBuild: Champion['builds'][number]
+): Champion['builds'] {
+  if (!row.blds || row.blds.length === 0) return [fallbackBuild];
+  const mayhemProv: DataProvenance = {
+    ...prov,
+    sources: [
+      {
+        type: 'official_data',
+        label: \`MayhemMeta v\${APP_CONFIG.LOCAL_PATCH_VERSION} 实战出装统计\`,
+        refUrl: \`https://mayhemmeta.com/champions/\${row.id}\`,
+      },
+    ],
+  };
+  return row.blds.map(([bootsId, coreItemIds, situationalItemIds, winRate, games], idx) => ({
+    id: \`build_\${row.id}_mayhem_\${idx + 1}\`,
+    name: idx === 0 ? \`\${row.title}海斗高胜率主流出装\` : \`\${row.title}海斗热门变阵出装\`,
+    styleTag: idx === 0 ? '高胜率主流' : '热门变阵',
+    bootsId,
+    coreItemIds,
+    situationalItemIds,
+    winRate,
+    games,
+    summary: \`基于 MayhemMeta \${games} 局海克斯大乱斗真实对局统计（三件套胜率 \${winRate}%），点击装备图标可查看属性与价格。\`,
+    allySynergy: fallbackBuild.allySynergy,
+    counterEnemyComps: fallbackBuild.counterEnemyComps,
+    avoidEnemyComps: fallbackBuild.avoidEnemyComps,
+    provenance: mayhemProv,
+  }));
+}
+
 export function applyOfficialLiveStats(curatedChampions: Champion[]): Champion[] {
   const rowById = new Map<string, CompactOfficialChampion>();
   const rowByKey = new Map<string, CompactOfficialChampion>();
@@ -964,6 +1120,72 @@ export function applyOfficialLiveStats(curatedChampions: Champion[]): Champion[]
     if (!row) return ch;
     const hasLiveWr = typeof row.wr === 'number' && row.wr > 0;
     const hasLiveBuff = Boolean(row.buff && (row.buff[0] !== '0%' || row.buff[1] !== '0%' || row.buff[2]));
+
+    // 为手工精修英雄的推荐海克斯补齐 MayhemMeta 真实胜率（未命中则用该品阶高胜率条目补充）
+    const augWrMap = new Map<string, { winRate: number; games: number }>();
+    if (row.augs) {
+      for (const tup of [...row.augs.p, ...row.augs.g, ...row.augs.s]) {
+        augWrMap.set(tup[0], { winRate: tup[1], games: tup[2] });
+      }
+    }
+    const enrichRecList = (
+      curatedList: Champion['recommendedAugments']['prismatic'],
+      mayhemTuples?: CompactAugTuple[]
+    ) => {
+      const enriched = curatedList.map((r) => {
+        const hit = augWrMap.get(r.augmentId);
+        return hit ? { ...r, winRate: hit.winRate, games: hit.games } : r;
+      });
+      if (mayhemTuples && mayhemTuples.length > 0 && !enriched.some((r) => typeof r.winRate === 'number')) {
+        const [topId, topWr, topGames] = mayhemTuples[0];
+        if (!enriched.some((r) => r.augmentId === topId)) {
+          enriched.unshift({
+            augmentId: topId,
+            priority: topWr >= 52 ? 'S+' : 'S',
+            winRate: topWr,
+            games: topGames,
+            reason: AUG_SHORT_DESC_MAP[topId]
+              ? \`\${AUG_SHORT_DESC_MAP[topId]}（MayhemMeta \${topGames} 局高胜率推荐）\`
+              : \`MayhemMeta \${topGames} 局实战高胜率推荐\`,
+          });
+        }
+      }
+      return enriched;
+    };
+
+    // 为手工精修英雄的出装按核心件重合度挂载真实三件套胜率，若重合度不足则附带第 1 套 MayhemMeta 真实统计出装
+    let nextBuilds = ch.builds;
+    if (row.blds && row.blds.length > 0) {
+      let anyMatched = false;
+      nextBuilds = ch.builds.map((b) => {
+        const coreSet = new Set(b.coreItemIds);
+        let bestTuple: CompactBuildTuple | null = null;
+        let bestOverlap = 0;
+        for (const tup of row.blds!) {
+          const overlap = tup[1].filter((id) => coreSet.has(id)).length;
+          if (overlap > bestOverlap) {
+            bestOverlap = overlap;
+            bestTuple = tup;
+          }
+        }
+        if (bestTuple && bestOverlap >= 2) {
+          anyMatched = true;
+          return { ...b, winRate: bestTuple[3], games: bestTuple[4] };
+        }
+        return b;
+      });
+      if (!anyMatched) {
+        const topLiveBuild = hydrateMayhemBuilds(
+          { ...row, blds: [row.blds[0]] },
+          buildOfficialProv(),
+          ch.builds[0]
+        )[0];
+        if (topLiveBuild) {
+          nextBuilds = [topLiveBuild, ...nextBuilds];
+        }
+      }
+    }
+
     return {
       ...ch,
       ...(hasLiveWr
@@ -981,6 +1203,12 @@ export function applyOfficialLiveStats(curatedChampions: Champion[]): Champion[]
             ...(row.buff[2] ? { extra: row.buff[2] } : ch.aramBuff?.extra ? { extra: ch.aramBuff.extra } : {}),
           }
         : ch.aramBuff,
+      recommendedAugments: {
+        prismatic: enrichRecList(ch.recommendedAugments.prismatic, row.augs?.p),
+        gold: enrichRecList(ch.recommendedAugments.gold, row.augs?.g),
+        silver: enrichRecList(ch.recommendedAugments.silver, row.augs?.s),
+      },
+      builds: nextBuilds,
     };
   });
 }
@@ -994,6 +1222,8 @@ export function getOfficialExtraChampions(excludeIds: Set<string>, excludeDdrago
     if (excludeDdragonKeys && excludeDdragonKeys.has(row.key.toLowerCase())) continue;
 
     const primary = row.roles[0] || 'fighter';
+    const roleAugFallback = ROLE_DEFAULT_AUGMENTS[primary] || ROLE_DEFAULT_AUGMENTS.fighter;
+    const roleBuildFallback = buildRoleDefaultBuild(row, prov);
     list.push({
       id: row.id,
       ddragonKey: row.key,
@@ -1013,9 +1243,13 @@ export function getOfficialExtraChampions(excludeIds: Set<string>, excludeDdrago
         damageTaken: row.buff[1],
         ...(row.buff[2] ? { extra: row.buff[2] } : {}),
       },
-      oneLiner: \`\${row.title}（\${row.name}）v\${APP_CONFIG.LOCAL_PATCH_VERSION} 官方海斗实战配置与出装基线\`,
-      recommendedAugments: ROLE_DEFAULT_AUGMENTS[primary] || ROLE_DEFAULT_AUGMENTS.fighter,
-      builds: [buildRoleDefaultBuild(row, prov)],
+      oneLiner: \`\${row.title}（\${row.name}）v\${APP_CONFIG.LOCAL_PATCH_VERSION} 海斗真实胜率出装与高胜率符文配置\`,
+      recommendedAugments: {
+        prismatic: hydrateMayhemAugmentRecs(row.augs?.p, roleAugFallback.prismatic),
+        gold: hydrateMayhemAugmentRecs(row.augs?.g, roleAugFallback.gold),
+        silver: hydrateMayhemAugmentRecs(row.augs?.s, roleAugFallback.silver),
+      },
+      builds: hydrateMayhemBuilds(row, prov, roleBuildFallback),
       anvilPriorities: ROLE_DEFAULT_ANVILS[primary] || ROLE_DEFAULT_ANVILS.fighter,
       comboIds: [],
       tips: [

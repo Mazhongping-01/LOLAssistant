@@ -65,6 +65,7 @@
             <view class="aug-rec-left">
               <text class="aug-rec-name">{{item.augment.name}}</text>
               <text class="prio-badge prio-{{item.priority === 'S+' ? 'sp' : 's'}}">{{item.priority}}</text>
+              <text class="wr-badge wr-{{item.winRateTone}}" wx:if="{{item.winRateText}}">胜率 {{item.winRateText}}</text>
             </view>
             <text class="quick-live-pill" bindtap="onQuickAddRecToLive" data-id="{{item.augmentId}}">+ 记入本局</text>
           </view>
@@ -79,6 +80,7 @@
             <view class="aug-rec-left">
               <text class="aug-rec-name">{{item.augment.name}}</text>
               <text class="prio-badge prio-{{item.priority === 'S+' ? 'sp' : 's'}}">{{item.priority}}</text>
+              <text class="wr-badge wr-{{item.winRateTone}}" wx:if="{{item.winRateText}}">胜率 {{item.winRateText}}</text>
             </view>
             <text class="quick-live-pill" bindtap="onQuickAddRecToLive" data-id="{{item.augmentId}}">+ 记入本局</text>
           </view>
@@ -93,6 +95,7 @@
             <view class="aug-rec-left">
               <text class="aug-rec-name">{{item.augment.name}}</text>
               <text class="prio-badge prio-a">{{item.priority}}</text>
+              <text class="wr-badge wr-{{item.winRateTone}}" wx:if="{{item.winRateText}}">胜率 {{item.winRateText}}</text>
             </view>
             <text class="quick-live-pill" bindtap="onQuickAddRecToLive" data-id="{{item.augmentId}}">+ 记入本局</text>
           </view>
@@ -109,7 +112,12 @@
       <view class="hex-card" wx:for="{{resolvedBuilds}}" wx:key="id">
         <view class="build-head">
           <text class="build-name">{{item.name}}</text>
-          <text class="build-style">{{item.styleTag}}</text>
+          <view class="build-head-tags">
+            <text class="wr-badge wr-{{item.winRateTone}}" wx:if="{{item.winRateText}}">
+              胜率 {{item.winRateText}}{{item.gamesText ? ' · ' + item.gamesText : ''}}
+            </text>
+            <text class="build-style">{{item.styleTag}}</text>
+          </view>
         </view>
         <text class="build-summary">{{item.summary}}</text>
 

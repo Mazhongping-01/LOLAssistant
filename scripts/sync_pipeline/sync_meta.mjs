@@ -19,6 +19,7 @@ import Module from 'node:module';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
+  fetchAllMayhemMetaChampionDetails,
   fetchExternalChampionStats,
   normalizeExternalChampionId,
 } from './fetch_external_stats.mjs';
@@ -719,10 +720,14 @@ async function main() {
     generatedAt
   );
 
-  // 拉取第三方海克斯大乱斗真实胜率与官方大乱斗暗改数值
+  // 拉取第三方海克斯大乱斗真实胜率、全英雄专属符文/出装胜率与官方大乱斗暗改数值
   const externalStats = await fetchExternalChampionStats({ saveCache: true });
+  const externalDetails = await fetchAllMayhemMetaChampionDetails(externalStats.statsById, {
+    concurrency: 6,
+    saveCache: true,
+  });
   console.log(
-    `[sync] External stats: ${externalStats.statsCount} winRates, ${externalStats.balanceCount} ARAM balance modifiers`
+    `[sync] External stats: ${externalStats.statsCount} winRates, ${externalDetails.count} champion details, ${externalStats.balanceCount} ARAM balance modifiers`
   );
 
   // 组装完整可热更 MetaBundle
@@ -771,8 +776,8 @@ async function main() {
 
   fs.writeFileSync(PREV_SNAPSHOT, JSON.stringify(currentSnapshot, null, 2), 'utf8');
 
-  // 将最新全量官方数据与真实胜率/暗改同步刷新进离线内置图鉴与云函数词库
-  await buildOfflineCatalog({ externalStats });
+  // 将最新全量官方数据与真实胜率/暗改/专属出装同步刷新进离线内置图鉴与云函数词库
+  await buildOfflineCatalog({ externalStats, externalDetails });
 
   const diffOutPath = path.join(OUT_DIR, 'patch-diff-report.json');
   const draftsOutPath = path.join(OUT_DIR, 'combo-drafts.json');
