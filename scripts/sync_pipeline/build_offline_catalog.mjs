@@ -9,6 +9,11 @@ import fs from 'node:fs';
 import Module, { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import {
+  fetchExternalChampionStats,
+  loadCachedExternalStats,
+  normalizeExternalChampionId,
+} from './fetch_external_stats.mjs';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(SCRIPT_DIR, '../..');
@@ -425,7 +430,7 @@ function deriveItemCategory(tags = [], cost = 0, name = '') {
   return cost >= 2000 ? '大乱斗成装' : '过渡合成组件';
 }
 
-export async function buildOfflineCatalog() {
+export async function buildOfflineCatalog(options = {}) {
   if (!fs.existsSync(SNAPSHOT_PATH)) {
     throw new Error(`未找到官方快照文件: ${SNAPSHOT_PATH}`);
   }
@@ -433,6 +438,14 @@ export async function buildOfflineCatalog() {
   const patchVersion = snapshot.patchVersion || '16.24';
   const ddragonVersion = snapshot.ddragonVersion || `${patchVersion}.1`;
   const generatedAt = snapshot.generatedAt || '2026-12-25 22:08 UTC+8';
+
+  const externalStats =
+    options.externalStats ||
+    (options.refreshStats
+      ? await fetchExternalChampionStats({ saveCache: true })
+      : loadCachedExternalStats());
+  const statsById = externalStats.statsById || {};
+  const balanceById = externalStats.balanceById || {};
 
   const { SEED_CHAMPIONS } = await import(
     pathToFileURL(path.join(ROOT_DIR, 'miniprogram/data/champions.ts')).href
@@ -512,6 +525,15 @@ export async function buildOfflineCatalog() {
       )
     ).join(' ');
 
+    const extKey = normalizeExternalChampionId(id);
+    const liveStat = statsById[extKey] || statsById[normalizeExternalChampionId(dKey)] || null;
+    const liveBal = balanceById[extKey] || balanceById[normalizeExternalChampionId(dKey)] || null;
+    const buffTuple = liveBal
+      ? liveBal.extra
+        ? [liveBal.damageDealt, liveBal.damageTaken, liveBal.extra]
+        : [liveBal.damageDealt, liveBal.damageTaken]
+      : ['0%', '0%'];
+
     compactChampions.push({
       id,
       key: dKey,
@@ -521,6 +543,11 @@ export async function buildOfflineCatalog() {
       pinyin: pinyinTokens,
       roles,
       mana: usesMana ? 1 : 0,
+      tier: liveStat?.tier || 'T2',
+      wr: typeof liveStat?.winRate === 'number' ? liveStat.winRate : null,
+      pr: typeof liveStat?.pickRate === 'number' ? liveStat.pickRate : null,
+      ...(liveStat?.statsSource ? { src: liveStat.statsSource } : {}),
+      buff: buffTuple,
     });
   }
   compactChampions.sort((a, b) => a.id.localeCompare(b.id));
@@ -626,12 +653,14 @@ import type {
   DataProvenance,
   ItemInfo,
   RoleType,
+  TierRank,
 } from '../types/index';
 
 /**
- * 由 scripts/sync_pipeline/build_offline_catalog.mjs 基于 Riot Data Dragon (${ddragonVersion})
- * 与 CommunityDragon 最新官方数据自动生成的全量离线图鉴基线。
- * 当 SEED_CHAMPIONS / SEED_AUGMENTS / SEED_ITEMS 中已有手工精修条目时，自动以精修条目优先。
+ * 由 scripts/sync_pipeline/build_offline_catalog.mjs 基于 Riot Data Dragon (${ddragonVersion})、
+ * CommunityDragon、MayhemMeta 真实胜率与 Meraki Analytics 官方大乱斗暗改自动生成的全量离线图鉴基线。
+ * 当 SEED_CHAMPIONS / SEED_AUGMENTS / SEED_ITEMS 中已有手工精修条目时，自动以精修条目优先，
+ * 并由 applyOfficialLiveStats 实时覆盖最新的第三方真实胜率、梯队与大乱斗暗改数值。
  */
 
 interface CompactOfficialChampion {
@@ -643,6 +672,11 @@ interface CompactOfficialChampion {
   pinyin: string;
   roles: RoleType[];
   mana: 0 | 1;
+  tier: TierRank;
+  wr: number | null;
+  pr: number | null;
+  src?: string;
+  buff: [string, string] | [string, string, string];
 }
 
 interface CompactOfficialAugment {
@@ -917,6 +951,40 @@ function buildRoleDefaultBuild(row: CompactOfficialChampion, prov: DataProvenanc
   };
 }
 
+export function applyOfficialLiveStats(curatedChampions: Champion[]): Champion[] {
+  const rowById = new Map<string, CompactOfficialChampion>();
+  const rowByKey = new Map<string, CompactOfficialChampion>();
+  for (const row of OFFICIAL_CHAMPION_ROWS) {
+    rowById.set(row.id, row);
+    rowByKey.set(row.key.toLowerCase(), row);
+  }
+
+  return curatedChampions.map((ch) => {
+    const row = rowById.get(ch.id) || rowByKey.get(ch.ddragonKey.toLowerCase());
+    if (!row) return ch;
+    const hasLiveWr = typeof row.wr === 'number' && row.wr > 0;
+    const hasLiveBuff = Boolean(row.buff && (row.buff[0] !== '0%' || row.buff[1] !== '0%' || row.buff[2]));
+    return {
+      ...ch,
+      ...(hasLiveWr
+        ? {
+            tier: row.tier,
+            winRate: row.wr,
+            pickRate: row.pr,
+            statsSource: row.src || 'MayhemMeta',
+          }
+        : {}),
+      aramBuff: hasLiveBuff
+        ? {
+            damageDealt: row.buff[0],
+            damageTaken: row.buff[1],
+            ...(row.buff[2] ? { extra: row.buff[2] } : ch.aramBuff?.extra ? { extra: ch.aramBuff.extra } : {}),
+          }
+        : ch.aramBuff,
+    };
+  });
+}
+
 export function getOfficialExtraChampions(excludeIds: Set<string>, excludeDdragonKeys?: Set<string>): Champion[] {
   const prov = buildOfficialProv();
   const list: Champion[] = [];
@@ -934,12 +1002,17 @@ export function getOfficialExtraChampions(excludeIds: Set<string>, excludeDdrago
       aliases: row.aliases,
       pinyin: row.pinyin,
       roles: row.roles,
-      tier: 'T2',
-      winRate: 50.5,
-      pickRate: 5.0,
+      tier: row.tier,
+      winRate: row.wr,
+      pickRate: row.pr,
+      ...(row.src ? { statsSource: row.src } : {}),
       funIndex: 4,
       difficulty: '中等',
-      aramBuff: { damageDealt: '0%', damageTaken: '0%' },
+      aramBuff: {
+        damageDealt: row.buff[0],
+        damageTaken: row.buff[1],
+        ...(row.buff[2] ? { extra: row.buff[2] } : {}),
+      },
       oneLiner: \`\${row.title}（\${row.name}）v\${APP_CONFIG.LOCAL_PATCH_VERSION} 官方海斗实战配置与出装基线\`,
       recommendedAugments: ROLE_DEFAULT_AUGMENTS[primary] || ROLE_DEFAULT_AUGMENTS.fighter,
       builds: [buildRoleDefaultBuild(row, prov)],
@@ -1123,7 +1196,8 @@ export function getOfficialExtraItems(excludeIds?: Set<string>): Record<string, 
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
-  buildOfflineCatalog().catch((err) => {
+  const refreshStats = process.argv.includes('--refresh-stats');
+  buildOfflineCatalog({ refreshStats }).catch((err) => {
     console.error('[offline-catalog] Fatal error:', err);
     process.exit(1);
   });

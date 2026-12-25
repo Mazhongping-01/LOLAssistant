@@ -24,6 +24,7 @@ import type {
   EnemyCompTag,
 } from '../../types/index';
 import { triggerTapHaptic } from '../../utils/haptics';
+import { syncCustomTabBar } from '../../utils/tabBar';
 
 interface EnemyCompView {
   key: EnemyCompTag;
@@ -103,7 +104,16 @@ Page({
   },
 
   onShow() {
+    this.syncTabBar();
     this.syncPageState(false);
+  },
+
+  syncTabBar() {
+    syncCustomTabBar(
+      this,
+      1,
+      Boolean(this.data.showChampPicker || this.data.showAugPicker || this.data.showCameraOverlay)
+    );
   },
 
   buildDecisionPatch(
@@ -289,11 +299,11 @@ Page({
 
   onOpenChampPicker() {
     triggerTapHaptic('light');
-    this.setData({ showChampPicker: true });
+    this.setData({ showChampPicker: true }, () => this.syncTabBar());
   },
 
   onCloseChampPicker() {
-    this.setData({ showChampPicker: false });
+    this.setData({ showChampPicker: false }, () => this.syncTabBar());
   },
 
   onSelectChampion(e: WechatMiniprogram.CustomEvent<{ championId: string }>) {
@@ -307,15 +317,18 @@ Page({
     const enemyComps = isSame ? [...(live!.enemyComps || [])] : [];
     const nextChamp = { ...champ, avatarUrl: getChampionAvatarUrl(champ.ddragonKey) };
 
-    this.setData({
-      boundLiveHeroId: isSame ? champ.id : '',
-      selectedChampion: nextChamp,
-      ownedAugmentIds: ownedIds,
-      selectedEnemyComps: enemyComps,
-      enemyCompViews: buildEnemyCompViews(enemyComps),
-      showChampPicker: false,
-      ...this.buildDecisionPatch(nextChamp, this.data.slotAugmentIds, ownedIds, enemyComps),
-    });
+    this.setData(
+      {
+        boundLiveHeroId: isSame ? champ.id : '',
+        selectedChampion: nextChamp,
+        ownedAugmentIds: ownedIds,
+        selectedEnemyComps: enemyComps,
+        enemyCompViews: buildEnemyCompViews(enemyComps),
+        showChampPicker: false,
+        ...this.buildDecisionPatch(nextChamp, this.data.slotAugmentIds, ownedIds, enemyComps),
+      },
+      () => this.syncTabBar()
+    );
   },
 
   refreshPickerAugments() {
@@ -364,7 +377,10 @@ Page({
         pickerTierFilter: defaultTier,
         pickerAutoTierTip: autoTip,
       },
-      () => this.refreshPickerAugments()
+      () => {
+        this.syncTabBar();
+        this.refreshPickerAugments();
+      }
     );
   },
 
@@ -382,12 +398,15 @@ Page({
         pickerTierFilter: 'all',
         pickerAutoTierTip: '',
       },
-      () => this.refreshPickerAugments()
+      () => {
+        this.syncTabBar();
+        this.refreshPickerAugments();
+      }
     );
   },
 
   onCloseAugPicker() {
-    this.setData({ showAugPicker: false });
+    this.setData({ showAugPicker: false }, () => this.syncTabBar());
   },
 
   onPickerQueryInput(e: WechatMiniprogram.InputEvent) {
@@ -419,32 +438,38 @@ Page({
         nextOwned.push(augId);
       }
       const nextBoundId = this.persistLiveContext(nextOwned, this.data.selectedEnemyComps);
-      this.setData({
-        boundLiveHeroId: nextBoundId,
-        ownedAugmentIds: nextOwned,
-        showAugPicker: false,
-        ...this.buildDecisionPatch(
-          this.data.selectedChampion,
-          this.data.slotAugmentIds,
-          nextOwned,
-          this.data.selectedEnemyComps
-        ),
-      });
+      this.setData(
+        {
+          boundLiveHeroId: nextBoundId,
+          ownedAugmentIds: nextOwned,
+          showAugPicker: false,
+          ...this.buildDecisionPatch(
+            this.data.selectedChampion,
+            this.data.slotAugmentIds,
+            nextOwned,
+            this.data.selectedEnemyComps
+          ),
+        },
+        () => this.syncTabBar()
+      );
       return;
     }
 
     const nextIds = [...this.data.slotAugmentIds];
     nextIds[this.data.pickingSlotIndex] = augId;
-    this.setData({
-      slotAugmentIds: nextIds,
-      showAugPicker: false,
-      ...this.buildDecisionPatch(
-        this.data.selectedChampion,
-        nextIds,
-        this.data.ownedAugmentIds,
-        this.data.selectedEnemyComps
-      ),
-    });
+    this.setData(
+      {
+        slotAugmentIds: nextIds,
+        showAugPicker: false,
+        ...this.buildDecisionPatch(
+          this.data.selectedChampion,
+          nextIds,
+          this.data.ownedAugmentIds,
+          this.data.selectedEnemyComps
+        ),
+      },
+      () => this.syncTabBar()
+    );
   },
 
   onRemoveOwnedAugment(e: WechatMiniprogram.TouchEvent<{ id: string }>) {
@@ -537,15 +562,15 @@ Page({
       this.onPickFromAlbum();
       return;
     }
-    this.setData({ showCameraOverlay: true });
+    this.setData({ showCameraOverlay: true }, () => this.syncTabBar());
   },
 
   onCloseCameraOverlay() {
-    this.setData({ showCameraOverlay: false });
+    this.setData({ showCameraOverlay: false }, () => this.syncTabBar());
   },
 
   onCameraError() {
-    this.setData({ showCameraOverlay: false });
+    this.setData({ showCameraOverlay: false }, () => this.syncTabBar());
     wx.showToast({ title: '未授权相机，已切换相册选图', icon: 'none' });
     this.onPickFromAlbum();
   },
@@ -561,20 +586,20 @@ Page({
     ctx.takePhoto({
       quality: 'normal',
       success: (res: { tempImagePath: string }) => {
-        this.setData({ showCameraOverlay: false });
+        this.setData({ showCameraOverlay: false }, () => this.syncTabBar());
         if (res.tempImagePath) {
           this.processCapturedImage(res.tempImagePath);
         }
       },
       fail: () => {
-        this.setData({ showCameraOverlay: false });
+        this.setData({ showCameraOverlay: false }, () => this.syncTabBar());
         this.onPickFromAlbum();
       },
     });
   },
 
   onPickFromAlbum() {
-    this.setData({ showCameraOverlay: false });
+    this.setData({ showCameraOverlay: false }, () => this.syncTabBar());
     const wxAny = wx as any;
     if (!wxAny.chooseMedia) {
       this.runDemoOcrRecognize();

@@ -18,6 +18,7 @@ import type {
   ItemInfo,
 } from '../../types/index';
 import { triggerTapHaptic } from '../../utils/haptics';
+import { syncCustomTabBar } from '../../utils/tabBar';
 
 interface ResolvedCombo extends ComboBuild {
   coreAugments: Augment[];
@@ -71,7 +72,12 @@ Page({
   },
 
   onShow() {
+    this.syncTabBar();
     this.refreshCombos();
+  },
+
+  syncTabBar() {
+    syncCustomTabBar(this, 2, Boolean(this.data.showItemSheet || this.data.showSubmitModal));
   },
 
   refreshCombos(force = false) {
@@ -204,11 +210,11 @@ Page({
     const item = getItemMap()[e.currentTarget.dataset.id];
     if (!item) return;
     triggerTapHaptic('light');
-    this.setData({ previewItem: item, showItemSheet: true });
+    this.setData({ previewItem: item, showItemSheet: true }, () => this.syncTabBar());
   },
 
   onCloseItemSheet() {
-    this.setData({ showItemSheet: false });
+    this.setData({ showItemSheet: false }, () => this.syncTabBar());
   },
 
   onLoadComboIntoLive(e: WechatMiniprogram.TouchEvent<{ id: string; champ: string }>) {
@@ -244,11 +250,11 @@ Page({
 
   onOpenSubmitModal() {
     triggerTapHaptic('light');
-    this.setData({ showSubmitModal: true });
+    this.setData({ showSubmitModal: true }, () => this.syncTabBar());
   },
 
   onCloseSubmitModal() {
-    this.setData({ showSubmitModal: false });
+    this.setData({ showSubmitModal: false }, () => this.syncTabBar());
   },
 
   onInputChampionHint(e: WechatMiniprogram.InputEvent) {
@@ -277,13 +283,16 @@ Page({
       sourceUrl: submitSourceUrl.trim(),
       championHint: submitChampionHint.trim(),
     });
-    this.setData({
-      submitting: false,
-      showSubmitModal: false,
-      submitChampionHint: '',
-      submitSourceUrl: '',
-      submitRawText: '',
-    });
+    this.setData(
+      {
+        submitting: false,
+        showSubmitModal: false,
+        submitChampionHint: '',
+        submitSourceUrl: '',
+        submitRawText: '',
+      },
+      () => this.syncTabBar()
+    );
 
     wx.showToast({
       title: res.message,

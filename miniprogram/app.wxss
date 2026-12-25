@@ -44,6 +44,11 @@ view, text, scroll-view, input, textarea, button {
               #070E1A;
 }
 
+/* 底部含自定义悬浮导航胶囊的四个主 Tab 页留白 */
+.tab-page-container {
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+}
+
 /* 海克斯卡片 */
 .hex-card {
   background: linear-gradient(160deg, #11203B 0%, #0C1629 100%);

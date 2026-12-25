@@ -13,9 +13,22 @@
         value="{{query}}"
         bindinput="onInput"
       />
+      <text class="picker-clear" wx:if="{{query}}" bindtap="onClearQuery">×</text>
     </view>
 
-    <scroll-view class="picker-grid-scroll" scroll-y>
+    <scroll-view class="picker-role-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="picker-role-row">
+        <view
+          class="picker-role-pill {{activeRole === item.key ? 'active' : ''}}"
+          wx:for="{{roleFilters}}"
+          wx:key="key"
+          bindtap="onSelectRole"
+          data-role="{{item.key}}"
+        >{{item.label}}</view>
+      </view>
+    </scroll-view>
+
+    <scroll-view class="picker-grid-scroll" scroll-y enhanced show-scrollbar="{{false}}">
       <view class="picker-grid">
         <view
           class="picker-item"
@@ -31,6 +44,9 @@
           <text class="picker-name">{{item.title}}</text>
           <text class="picker-sub">{{item.tier}}</text>
         </view>
+      </view>
+      <view class="picker-empty" wx:if="{{list.length === 0}}">
+        <text>未找到匹配英雄，换个昵称或首字母试试</text>
       </view>
     </scroll-view>
   </view>

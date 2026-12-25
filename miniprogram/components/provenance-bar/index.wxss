@@ -1,3 +1,7 @@
+view, text {
+  box-sizing: border-box;
+}
+
 .prov-wrap {
   margin-top: 18rpx;
   padding-top: 16rpx;

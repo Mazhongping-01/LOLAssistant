@@ -137,8 +137,14 @@ export function normalizeChampion(raw: any, defaultPatch?: string): Champion {
     pinyin: asString(obj.pinyin),
     roles: asArray(obj.roles, ['mage'] as any),
     tier: ['T0', 'T1', 'T2', 'T3'].includes(obj.tier) ? obj.tier : 'T2',
-    winRate: asNumber(obj.winRate, 50),
-    pickRate: asNumber(obj.pickRate, 5),
+    winRate:
+      typeof obj.winRate === 'number' && Number.isFinite(obj.winRate) && obj.winRate > 0
+        ? obj.winRate
+        : null,
+    pickRate:
+      typeof obj.pickRate === 'number' && Number.isFinite(obj.pickRate) && obj.pickRate > 0
+        ? obj.pickRate
+        : null,
     funIndex: asNumber(obj.funIndex, 4),
     difficulty: ['简单', '中等', '较高'].includes(obj.difficulty) ? obj.difficulty : '中等',
     aramBuff: {

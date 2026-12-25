@@ -415,7 +415,8 @@ export function analyzeRollComparison(
   let bestScore = -1;
 
   for (const c of candidates) {
-    let score = (tierScore[c.tier] || 10) + c.winRate + c.funIndex * 2;
+    const wr = typeof c.winRate === 'number' && c.winRate > 0 ? c.winRate : 50;
+    let score = (tierScore[c.tier] || 10) + wr + c.funIndex * 2;
     if (allies.length >= 2 && !hasTank && c.roles.includes('tank')) score += 8;
     if (allies.length >= 2 && hasAp && !hasAd && c.roles.includes('marksman')) score += 6;
     if (score > bestScore) {
@@ -424,7 +425,11 @@ export function analyzeRollComparison(
     }
   }
 
-  const bestPickReason = `${bestChamp.title} 当前版本 ${bestChamp.tier}（胜率 ${bestChamp.winRate}% · 爽感 ${bestChamp.funIndex}/5），综合赢面与黑科技上限最高。`;
+  const wrText =
+    typeof bestChamp.winRate === 'number' && bestChamp.winRate > 0
+      ? `胜率 ${bestChamp.winRate}%`
+      : '胜率 暂无统计';
+  const bestPickReason = `${bestChamp.title} 当前版本 ${bestChamp.tier}（${wrText} · 爽感 ${bestChamp.funIndex}/5），综合赢面与黑科技上限最高。`;
   return {
     bestPickId: bestChamp.id,
     bestPickReason,

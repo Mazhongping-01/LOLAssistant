@@ -1,4 +1,4 @@
-<view class="page-container">
+<view class="page-container tab-page-container">
   <!-- 数据概览卡 -->
   <view class="hex-card stats-card">
     <view class="stats-row">
@@ -62,7 +62,7 @@
           <image class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill" />
         </view>
         <text class="fav-name">{{item.title}}</text>
-        <text class="fav-tier">{{item.tier}} · {{item.winRate}}%</text>
+        <text class="fav-tier">{{item.tier}} · {{item.winRateText}}</text>
       </view>
     </view>
   </view>

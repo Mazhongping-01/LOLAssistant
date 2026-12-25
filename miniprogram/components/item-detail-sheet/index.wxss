@@ -1,3 +1,7 @@
+view, text, scroll-view, image {
+  box-sizing: border-box;
+}
+
 .item-sheet-mask {
   position: fixed;
   inset: 0;

@@ -15,7 +15,7 @@
           <text class="hero-name">{{champion.name}}</text>
           <tier-tag tier="{{champion.tier}}" />
         </view>
-        <text class="hero-sub">{{roleText}} · 胜率 {{champion.winRate}}% · 爽感 {{champion.funIndex}}/5★</text>
+        <text class="hero-sub">{{roleText}} · 胜率 {{winRateText}} · 爽感 {{champion.funIndex}}/5★</text>
         <view class="buff-line">
           <text class="buff-pill">造成伤害 {{champion.aramBuff.damageDealt}}</text>
           <text class="buff-pill">承受伤害 {{champion.aramBuff.damageTaken}}</text>

@@ -15,6 +15,7 @@ import {
 import { getNetDislikesThreshold } from '../../services/voteService';
 import type { Champion, MatchRecord } from '../../types/index';
 import { triggerTapHaptic } from '../../utils/haptics';
+import { syncCustomTabBar } from '../../utils/tabBar';
 
 interface ResolvedMatch extends MatchRecord {
   champTitle: string;
@@ -31,7 +32,7 @@ Page({
     updatedAt: '',
     netDislikesThreshold: 50,
 
-    favorites: [] as Array<Champion & { avatarUrl: string }>,
+    favorites: [] as Array<Champion & { avatarUrl: string; winRateText: string }>,
     matches: [] as ResolvedMatch[],
     totalMatches: 0,
     winRateText: '--',
@@ -42,6 +43,7 @@ Page({
   },
 
   async onShow() {
+    syncCustomTabBar(this, 3, false);
     this.refreshAll();
     if (isCloudEnabled()) {
       await pullUserDataFromCloud();
@@ -81,7 +83,11 @@ Page({
     const favorites = favIds
       .map((id) => champMap.get(id))
       .filter((c): c is Champion => Boolean(c))
-      .map((c) => ({ ...c, avatarUrl: getChampionAvatarUrl(c.ddragonKey) }));
+      .map((c) => ({
+        ...c,
+        avatarUrl: getChampionAvatarUrl(c.ddragonKey),
+        winRateText: typeof c.winRate === 'number' && c.winRate > 0 ? `${c.winRate}%` : '暂无统计',
+      }));
 
     const wins = rawMatches.filter((m) => m.result === 'win').length;
     const winRateText = rawMatches.length > 0 ? `${Math.round((wins / rawMatches.length) * 100)}%` : '--';

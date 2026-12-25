@@ -5,6 +5,7 @@ import { SEED_CHAMPIONS } from './champions';
 import { SEED_COMBOS } from './combos';
 import { SEED_ITEMS } from './items';
 import {
+  applyOfficialLiveStats,
   getOfficialExtraAugments,
   getOfficialExtraChampions,
   getOfficialExtraItems,
@@ -26,7 +27,7 @@ export const SEED_META_BUNDLE: MetaBundle = {
   updatedAt: APP_CONFIG.LOCAL_UPDATED_AT_CST,
   netDislikesThreshold: APP_CONFIG.DEFAULT_NET_DISLIKES_THRESHOLD,
   champions: [
-    ...SEED_CHAMPIONS,
+    ...applyOfficialLiveStats(SEED_CHAMPIONS),
     ...getOfficialExtraChampions(curatedChampIds, curatedChampDdragonKeys),
   ],
   augments: [

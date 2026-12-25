@@ -102,10 +102,17 @@ async function run() {
       `缺少选中图标: ${tab.selectedIconPath}`
     );
   }
+  if (appJson.tabBar.custom) {
+    for (const ext of ['.ts', '.wxml', '.wxss', '.json']) {
+      const target = path.join(ROOT, 'miniprogram/custom-tab-bar/index' + ext);
+      assert.ok(fs.existsSync(target), `开启 tabBar.custom 后缺少自定义底部栏文件: ${target}`);
+    }
+  }
   passed++;
   console.log(`[PASS 1] JSON 与页面资源校验通过 (${jsonFiles.length} JSON files, ${appJson.pages.length} pages)`);
 
-  // 2. WXML 静态语法禁忌扫描（禁止 .join / .indexOf / 点路径 wx:key / 空事件名）
+  // 2. WXML 静态语法禁忌扫描 + 自定义组件样式隔离与 <image> 尺寸样式存在性校验
+  const globalAppWxss = fs.readFileSync(path.join(ROOT, 'miniprogram/app.wxss'), 'utf8');
   const wxmlFiles = walkFiles(path.join(ROOT, 'miniprogram'), ['.wxml']);
   for (const wf of wxmlFiles) {
     const content = fs.readFileSync(wf, 'utf8');
@@ -115,6 +122,37 @@ async function run() {
     assert.ok(!/wx:key="[^"]+\.[^"]+"/.test(content), `${rel} 存在嵌套路径 wx:key`);
     assert.ok(!/(?:catchtap|bindtap)=""/.test(content), `${rel} 存在空字符串事件绑定`);
     assert.ok(!/<block\b[^>]*\bhidden=/.test(content), `${rel} 禁止在虚拟标签 <block> 上使用 hidden 属性`);
+
+    const localWxssPath = wf.replace(/\.wxml$/, '.wxss');
+    const localTsPath = wf.replace(/\.wxml$/, '.ts');
+    const localWxss = fs.existsSync(localWxssPath) ? fs.readFileSync(localWxssPath, 'utf8') : '';
+    const isComponent = rel.includes('components/') || rel.includes('custom-tab-bar/');
+    const hasGlobalClass =
+      !isComponent ||
+      (fs.existsSync(localTsPath) &&
+        fs.readFileSync(localTsPath, 'utf8').includes('addGlobalClass: true'));
+    const effectiveWxss = hasGlobalClass ? `${globalAppWxss}\n${localWxss}` : localWxss;
+
+    if (isComponent) {
+      assert.ok(
+        localWxss.includes('box-sizing: border-box'),
+        `自定义组件 ${rel} 对应 WXSS 必须显式声明 box-sizing: border-box（app.wxss 标签选择器不穿透组件）`
+      );
+    }
+
+    const imgTags = content.match(/<image\b[^>]*>/g) || [];
+    for (const tag of imgTags) {
+      const clsMatch = tag.match(/class="([^"]+)"/);
+      assert.ok(clsMatch, `${rel} 中的 <image> 必须绑定尺寸样式类，避免回退微信默认 320x240px: ${tag}`);
+      const staticClasses = clsMatch[1]
+        .replace(/\{\{[^}]+\}\}/g, ' ')
+        .split(/\s+/)
+        .filter(Boolean);
+      assert.ok(
+        staticClasses.some((c) => new RegExp(`\\.${c}\\b`).test(effectiveWxss)),
+        `${rel} 中的 <image> 样式类 [${staticClasses.join(', ')}] 未在生效的 WXSS 中定义（注意组件样式隔离）`
+      );
+    }
   }
   passed++;
   console.log(`[PASS 2] WXML 静态扫描通过 (${wxmlFiles.length} templates clean)`);
@@ -414,7 +452,7 @@ async function run() {
   const deepMerged = normalizeAndMergeMetaBundle(partialNestedBundle, SEED_META_BUNDLE);
   const deepBrand = deepMerged.champions.find((c) => c.id === 'brand');
   assert.equal(deepBrand.aramBuff.damageDealt, '-8%');
-  assert.equal(deepBrand.aramBuff.damageTaken, '+5%', '未覆盖的 aramBuff 子字段应无损保留');
+  assert.equal(deepBrand.aramBuff.damageTaken, brand.aramBuff.damageTaken, '未覆盖的 aramBuff 子字段应无损保留');
   assert.equal(deepBrand.recommendedAugments.prismatic.length, 1);
   assert.ok(deepBrand.recommendedAugments.gold.length > 0, '未显式提供的黄金品阶推荐不应被冲空');
   assert.ok(deepBrand.recommendedAugments.silver.length > 0, '未显式提供的白银品阶推荐不应被冲空');
@@ -1056,6 +1094,86 @@ async function run() {
   provDef.methods.syncVoteFromStore.call(provInst, false);
   assert.equal(provInst.setDataCount, 1, '票数未发生变化时 pageLifetimes.show 不应重复 setData');
 
+  // 19d) champion-picker 组件：打开时按 T0->T1->T2 梯队排序加载全量英雄，并支持定位过滤与一键清空搜索
+  const pickerDef = componentRegistry.get('miniprogram/components/champion-picker/index.ts');
+  assert.ok(pickerDef && pickerDef.options?.addGlobalClass === true, 'champion-picker 必须开启 addGlobalClass');
+  const pickerInst = {
+    ...pickerDef.methods,
+    data: structuredClone(pickerDef.data || {}),
+    setData(patch) {
+      Object.assign(this.data, patch);
+    },
+    triggerEvent() {},
+  };
+  pickerDef.observers.visible.call(pickerInst, true);
+  assert.ok(pickerInst.data.list.length >= 170, '打开选英雄弹窗应加载全量 173 位英雄');
+  assert.equal(pickerInst.data.list[0].tier, 'T0', '选英雄弹窗首屏应优先置顶 T0 强势英雄');
+  pickerInst.onSelectRole({ currentTarget: { dataset: { role: 'mage' } } });
+  assert.ok(pickerInst.data.list.every((c) => c.roles.includes('mage')), '定位胶囊应精准过滤法师');
+  pickerInst.onInput({ detail: { value: 'ax' } });
+  pickerInst.onSelectRole({ currentTarget: { dataset: { role: 'all' } } });
+  assert.ok(pickerInst.data.list.some((c) => c.id === 'ashe'));
+  pickerInst.onClearQuery();
+  assert.equal(pickerInst.data.query, '');
+
+  // 19e) custom-tab-bar 自定义高对比暗金胶囊底部栏：配置与 app.json 对齐、路由自动识别、抽屉弹出自动避让且零冗余重绘
+  const { TAB_BAR_ITEMS } = await import(
+    pathToFileURL(path.join(ROOT, 'miniprogram/utils/tabBar.ts')).href
+  );
+  assert.equal(appJson.tabBar.custom, true, 'app.json 应启用 custom-tab-bar 接管 iPhone Duo 浅色毛玻璃胶囊');
+  assert.equal(TAB_BAR_ITEMS.length, appJson.tabBar.list.length);
+  for (let i = 0; i < TAB_BAR_ITEMS.length; i++) {
+    assert.equal(TAB_BAR_ITEMS[i].pagePath, `/${appJson.tabBar.list[i].pagePath}`);
+    assert.equal(TAB_BAR_ITEMS[i].text, appJson.tabBar.list[i].text);
+    assert.equal(TAB_BAR_ITEMS[i].iconPath, `/${appJson.tabBar.list[i].iconPath}`);
+    assert.equal(TAB_BAR_ITEMS[i].selectedIconPath, `/${appJson.tabBar.list[i].selectedIconPath}`);
+  }
+
+  const tabBarDef = componentRegistry.get('miniprogram/custom-tab-bar/index.ts');
+  assert.ok(tabBarDef, '应注册 custom-tab-bar 组件');
+  let switchedUrl = '';
+  const origSwitchTab = globalThis.wx.switchTab;
+  globalThis.wx.switchTab = ({ url }) => {
+    switchedUrl = url;
+  };
+  globalThis.getCurrentPages = () => [{ route: 'pages/combos/index' }];
+  try {
+    const tabBarInst = {
+      ...tabBarDef.methods,
+      data: structuredClone(tabBarDef.data || {}),
+      setDataCount: 0,
+      setData(patch) {
+        this.setDataCount += 1;
+        Object.assign(this.data, patch);
+      },
+    };
+    tabBarDef.lifetimes.attached.call(tabBarInst);
+    assert.equal(tabBarInst.data.selected, 2, '挂载在黑科技页的 custom-tab-bar 应首帧自动锁定索引 2');
+    assert.equal(tabBarInst.setDataCount, 1);
+
+    // 点击已激活的当前 Tab 不触发跳转；点击其他 Tab 调用 wx.switchTab 且不提前污染本页实例的 selected（防回切闪烁）
+    tabBarInst.onSwitchTab({ currentTarget: { dataset: { path: '/pages/combos/index', index: 2 } } });
+    assert.equal(switchedUrl, '');
+    tabBarInst.onSwitchTab({ currentTarget: { dataset: { path: '/pages/index/index', index: 0 } } });
+    assert.equal(switchedUrl, '/pages/index/index');
+    assert.equal(tabBarInst.data.selected, 2, '离开前保持本页 tabBar 自身索引不变，避免切回瞬间闪烁');
+
+    // 页面打开底部弹窗/选人抽屉时自动隐藏悬浮底部栏，关闭后立即恢复
+    const combosWithTab = mountPage('miniprogram/pages/combos/index.ts');
+    combosWithTab.getTabBar = () => tabBarInst;
+    combosWithTab.onLoad();
+    combosWithTab.onShow();
+    assert.equal(tabBarInst.data.selected, 2);
+    assert.equal(tabBarInst.data.hidden, false);
+    combosWithTab.onOpenSubmitModal();
+    assert.equal(tabBarInst.data.hidden, true, '打开底部弹窗时应自动隐藏悬浮底部栏防止层级遮挡');
+    combosWithTab.onCloseSubmitModal();
+    assert.equal(tabBarInst.data.hidden, false, '关闭底部弹窗后应立即恢复悬浮底部栏');
+  } finally {
+    globalThis.wx.switchTab = origSwitchTab;
+    delete globalThis.getCurrentPages;
+  }
+
   passed++;
   console.log('[PASS 19] 页面切换防闪烁优化（单帧合并渲染、Tab 脏检查零重绘与即时响应）单测通过');
 
@@ -1642,6 +1760,70 @@ async function run() {
   }
   passed++;
   console.log('[PASS 22] 官网全量离线内置图鉴（全英雄可玩配置、全海克斯拼音检索与全大乱斗装备）单测通过');
+
+  // 23. 第三方真实胜率/暗改解析与无统计英雄「暂无统计 / --」防误导校验
+  const { parseMayhemMetaHtml, parseMerakiAramBalance } = await import(
+    pathToFileURL(path.join(ROOT, 'scripts/sync_pipeline/fetch_external_stats.mjs')).href
+  );
+  const { normalizeChampion } = await import(
+    pathToFileURL(path.join(ROOT, 'miniprogram/services/schemaMigration.ts')).href
+  );
+
+  const sampleHtml = `
+    <tr><th>#</th><th>Champion</th></tr>
+    <tr><td>1</td><td><a href="/champions/kayle">Kayle</a></td><td>S</td><td>57.81 %</td><td>7.54%</td></tr>
+    <tr><td>173</td><td><a href="/champions/ksante">K&#x27;Sante</a></td><td>D</td><td>43.56 %</td><td>1.62%</td></tr>
+  `;
+  const parsedStats = parseMayhemMetaHtml(sampleHtml);
+  assert.equal(parsedStats.kayle?.winRate, 57.81);
+  assert.equal(parsedStats.kayle?.tier, 'T0');
+  assert.equal(parsedStats.ksante?.winRate, 43.56);
+  assert.equal(parsedStats.ksante?.tier, 'T3');
+
+  const parsedBalance = parseMerakiAramBalance({
+    Ziggs: {
+      key: 'Ziggs',
+      stats: {
+        aramDamageDealt: { flat: 0.87 },
+        aramDamageTaken: { flat: 1.2 },
+        aramAbilityHaste: { flat: -20 },
+      },
+    },
+  });
+  assert.equal(parsedBalance.ziggs?.damageDealt, '-13%');
+  assert.equal(parsedBalance.ziggs?.damageTaken, '+20%');
+  assert.ok(parsedBalance.ziggs?.extra?.includes('技能急速 -20'));
+
+  // 校验全量英雄库已接入真实胜率分布（既有 < 50% 也有 > 50%，杜绝全员 50.5% 假数据）与真实暗改
+  const realRates = SEED_META_BUNDLE.champions
+    .map((c) => c.winRate)
+    .filter((w) => typeof w === 'number' && w > 0);
+  assert.ok(realRates.length >= 165, `应有 >=165 位英雄具备真实胜率，当前 ${realRates.length}`);
+  assert.ok(Math.min(...realRates) < 46, '真实胜率分布应包含低于 46% 的弱势英雄');
+  assert.ok(Math.max(...realRates) > 55, '真实胜率分布应包含高于 55% 的强势英雄');
+  assert.ok(
+    realRates.filter((w) => w < 50).length >= 50,
+    '真实胜率分布中低于 50% 的英雄数量应合理（>=50）'
+  );
+  const ziggsHero = SEED_META_BUNDLE.champions.find((c) => c.id === 'ziggs');
+  assert.ok(ziggsHero && ziggsHero.aramBuff.damageDealt.startsWith('-'), '炸弹人应具备真实减伤暗改');
+  assert.ok(ziggsHero && ziggsHero.aramBuff.damageTaken.startsWith('+'), '炸弹人应具备真实增承伤暗改');
+
+  // 无统计数据的英雄必须保留 winRate: null，绝不伪造 50%
+  const unmeasured = normalizeChampion({ id: 'new_hero_x', title: '测试新英雄' }, '16.24');
+  assert.equal(unmeasured.winRate, null, '缺失胜率字段时不得伪造默认 50%');
+  assert.equal(unmeasured.pickRate, null, '缺失出场率字段时不得伪造默认出场率');
+
+  const assembledNoStats = assembleFullMetaBundle({
+    seedBundle: { ...SEED_META_BUNDLE, champions: [] },
+    ddragonChampions: [{ id: 'unknownhero', ddragonKey: 'UnknownHero', name: '未知', title: '未知', tags: ['Mage'] }],
+    shortPatch: '16.24',
+    generatedAt: '2026-12-25 22:55 UTC+8',
+  });
+  assert.equal(assembledNoStats.champions[0].winRate, null, '同步管线遇到无第三方统计的新英雄时 winRate 必须为 null');
+
+  passed++;
+  console.log('[PASS 23] 第三方真实胜率/暗改抓取解析与无统计防误导展示单测通过');
 
   console.log(`\n🎉 全部 ${passed} 组自动化测试通过！`);
 }

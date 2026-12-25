@@ -18,6 +18,10 @@ import fs from 'node:fs';
 import Module from 'node:module';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import {
+  fetchExternalChampionStats,
+  normalizeExternalChampionId,
+} from './fetch_external_stats.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const STATE_DIR = path.resolve(ROOT_DIR, 'scripts/sync_pipeline/state');
@@ -384,6 +388,7 @@ export function assembleFullMetaBundle({
   cdragonAugments = [],
   auditedChampions,
   auditedCombos,
+  externalStats = null,
   shortPatch,
   generatedAt,
 }) {
@@ -413,8 +418,42 @@ export function assembleFullMetaBundle({
     };
   });
 
-  // 合并新上线英雄基础卡片（不覆盖已有精修攻略英雄）
-  const champList = [...(auditedChampions || seedBundle.champions || [])];
+  const statsById = externalStats?.statsById || {};
+  const balanceById = externalStats?.balanceById || {};
+  const resolveExtStat = (id, key) =>
+    statsById[normalizeExternalChampionId(id)] ||
+    statsById[normalizeExternalChampionId(key)] ||
+    null;
+  const resolveExtBalance = (id, key) =>
+    balanceById[normalizeExternalChampionId(id)] ||
+    balanceById[normalizeExternalChampionId(key)] ||
+    null;
+
+  // 合并新上线英雄基础卡片（不覆盖已有精修攻略英雄，但用真实第三方胜率与暗改刷新数值）
+  const champList = [...(auditedChampions || seedBundle.champions || [])].map((ch) => {
+    const st = resolveExtStat(ch.id, ch.ddragonKey);
+    const bal = resolveExtBalance(ch.id, ch.ddragonKey);
+    return {
+      ...ch,
+      ...(st
+        ? {
+            tier: st.tier,
+            winRate: st.winRate,
+            pickRate: st.pickRate,
+            statsSource: st.statsSource || 'MayhemMeta',
+          }
+        : {}),
+      ...(bal
+        ? {
+            aramBuff: {
+              damageDealt: bal.damageDealt,
+              damageTaken: bal.damageTaken,
+              ...(bal.extra ? { extra: bal.extra } : ch.aramBuff?.extra ? { extra: ch.aramBuff.extra } : {}),
+            },
+          }
+        : {}),
+    };
+  });
   const existingChampKeys = new Set(champList.map((c) => c.ddragonKey.toLowerCase()));
   const roleTagMap = {
     Mage: 'mage',
@@ -428,6 +467,8 @@ export function assembleFullMetaBundle({
   for (const dc of ddragonChampions) {
     if (!dc || !dc.ddragonKey || existingChampKeys.has(dc.ddragonKey.toLowerCase())) continue;
     const mappedRoles = (dc.tags || []).map((t) => roleTagMap[t]).filter(Boolean);
+    const st = resolveExtStat(dc.id, dc.ddragonKey);
+    const bal = resolveExtBalance(dc.id, dc.ddragonKey);
     champList.push({
       id: dc.id,
       ddragonKey: dc.ddragonKey,
@@ -436,12 +477,13 @@ export function assembleFullMetaBundle({
       aliases: [dc.name, dc.title],
       pinyin: dc.id,
       roles: mappedRoles.length > 0 ? mappedRoles : ['fighter'],
-      tier: 'T2',
-      winRate: 50.0,
-      pickRate: 4.0,
+      tier: st?.tier || 'T2',
+      winRate: typeof st?.winRate === 'number' ? st.winRate : null,
+      pickRate: typeof st?.pickRate === 'number' ? st.pickRate : null,
+      ...(st?.statsSource ? { statsSource: st.statsSource } : {}),
       funIndex: 4,
       difficulty: '中等',
-      aramBuff: { damageDealt: '0%', damageTaken: '0%' },
+      aramBuff: bal || { damageDealt: '0%', damageTaken: '0%' },
       oneLiner: `v${shortPatch} 自动同步英雄基础档案`,
       recommendedAugments: { prismatic: [], gold: [], silver: [] },
       builds: [],
@@ -677,6 +719,12 @@ async function main() {
     generatedAt
   );
 
+  // 拉取第三方海克斯大乱斗真实胜率与官方大乱斗暗改数值
+  const externalStats = await fetchExternalChampionStats({ saveCache: true });
+  console.log(
+    `[sync] External stats: ${externalStats.statsCount} winRates, ${externalStats.balanceCount} ARAM balance modifiers`
+  );
+
   // 组装完整可热更 MetaBundle
   const fullBundle = assembleFullMetaBundle({
     seedBundle: SEED_META_BUNDLE,
@@ -685,6 +733,7 @@ async function main() {
     cdragonAugments,
     auditedChampions,
     auditedCombos,
+    externalStats,
     shortPatch,
     generatedAt,
   });
@@ -722,8 +771,8 @@ async function main() {
 
   fs.writeFileSync(PREV_SNAPSHOT, JSON.stringify(currentSnapshot, null, 2), 'utf8');
 
-  // 将最新全量官方数据同步刷新进离线内置图鉴与云函数词库
-  await buildOfflineCatalog();
+  // 将最新全量官方数据与真实胜率/暗改同步刷新进离线内置图鉴与云函数词库
+  await buildOfflineCatalog({ externalStats });
 
   const diffOutPath = path.join(OUT_DIR, 'patch-diff-report.json');
   const draftsOutPath = path.join(OUT_DIR, 'combo-drafts.json');

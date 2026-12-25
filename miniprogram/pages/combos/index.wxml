@@ -1,4 +1,4 @@
-<view class="page-container">
+<view class="page-container tab-page-container">
   <!-- 顶部标题 + 用户一键投喂 -->
   <view class="combo-header">
     <view>

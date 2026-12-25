@@ -132,8 +132,9 @@ export interface Champion {
   pinyin: string;
   roles: RoleType[];
   tier: TierRank;
-  winRate: number;
-  pickRate: number;
+  winRate: number | null;
+  pickRate: number | null;
+  statsSource?: string;
   funIndex: number; // 1-5 爽感上限
   difficulty: '简单' | '中等' | '较高';
   aramBuff: {

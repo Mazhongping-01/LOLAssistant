@@ -1,4 +1,4 @@
-<view class="page-container">
+<view class="page-container tab-page-container">
   <!-- 顶部版本状态 & 快捷入口 -->
   <view class="hero-header">
     <view>
@@ -142,8 +142,8 @@
       </view>
 
       <view class="champ-stat">
-        <text class="winrate">{{item.winRate}}%</text>
-        <text class="stat-label">胜率</text>
+        <text class="winrate winrate-{{item.winRateTone}}">{{item.winRateText}}</text>
+        <text class="stat-label">{{item.winRateLabel}}</text>
         <text class="check-mark" wx:if="{{compareMode}}">{{item.isCompareSelected ? '✓ 已选' : '+ 对比'}}</text>
       </view>
     </view>
@@ -167,7 +167,7 @@
         <text class="grid-name">{{item.title}}</text>
         <view class="grid-meta">
           <text class="grid-tier">{{item.tier}}</text>
-          <text class="grid-wr">{{item.winRate}}%</text>
+          <text class="grid-wr winrate-{{item.winRateTone}}">{{item.winRateText}}</text>
         </view>
       </view>
     </view>
@@ -227,7 +227,7 @@
             <text class="cmp-name">{{item.title}}</text>
             <view class="cmp-kv">
               <text class="cmp-k">版本梯度</text>
-              <text class="cmp-v gold">{{item.tier}} · {{item.winRate}}%</text>
+              <text class="cmp-v gold">{{item.tier}} · {{item.winRateText}}</text>
             </view>
             <view class="cmp-kv">
               <text class="cmp-k">乱斗暗改</text>

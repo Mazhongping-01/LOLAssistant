@@ -7,6 +7,10 @@ import {
 import type { DataProvenance, VoteRecord } from '../../types/index';
 
 Component({
+  options: {
+    addGlobalClass: true,
+  },
+
   properties: {
     targetId: {
       type: String,

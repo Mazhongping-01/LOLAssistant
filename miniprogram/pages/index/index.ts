@@ -18,10 +18,14 @@ import { getRemovedRecords } from '../../services/voteService';
 import { ROLE_LABELS } from '../../types/index';
 import type { Champion, RoleType } from '../../types/index';
 import { triggerTapHaptic } from '../../utils/haptics';
+import { syncCustomTabBar } from '../../utils/tabBar';
 
 interface ChampionItemView extends Champion {
   avatarUrl: string;
   roleText: string;
+  winRateText: string;
+  winRateLabel: string;
+  winRateTone: 'high' | 'mid' | 'low' | 'none';
   isCompareSelected: boolean;
 }
 
@@ -84,7 +88,12 @@ Page({
   },
 
   onShow() {
+    this.syncTabBar();
     this.refreshData();
+  },
+
+  syncTabBar() {
+    syncCustomTabBar(this, 0, Boolean(this.data.showCompareModal || this.data.showAllyPicker));
   },
 
   async onPullDownRefresh() {
@@ -138,15 +147,28 @@ Page({
       if (tierOrder[a.tier] !== tierOrder[b.tier]) {
         return tierOrder[a.tier] - tierOrder[b.tier];
       }
-      return b.winRate - a.winRate;
+      return (b.winRate ?? -1) - (a.winRate ?? -1);
     });
 
-    const toView = (c: Champion, selected: boolean): ChampionItemView => ({
-      ...c,
-      avatarUrl: getChampionAvatarUrl(c.ddragonKey),
-      roleText: c.roles.map((r) => safeEnumLabel(ROLE_LABELS, r)).join(' / '),
-      isCompareSelected: selected,
-    });
+    const toView = (c: Champion, selected: boolean): ChampionItemView => {
+      const hasWr = typeof c.winRate === 'number' && c.winRate > 0;
+      const winRateTone: ChampionItemView['winRateTone'] = !hasWr
+        ? 'none'
+        : c.winRate! >= 52
+        ? 'high'
+        : c.winRate! >= 48
+        ? 'mid'
+        : 'low';
+      return {
+        ...c,
+        avatarUrl: getChampionAvatarUrl(c.ddragonKey),
+        roleText: c.roles.map((r) => safeEnumLabel(ROLE_LABELS, r)).join(' / '),
+        winRateText: hasWr ? `${c.winRate}%` : '--',
+        winRateLabel: hasWr ? '胜率' : '暂无统计',
+        winRateTone,
+        isCompareSelected: selected,
+      };
+    };
 
     const champions: ChampionItemView[] = filtered.map((c) => toView(c, compareIds.includes(c.id)));
 
@@ -272,7 +294,10 @@ Page({
         allyIds: next ? this.data.allyIds : [],
         showCompareModal: false,
       },
-      () => this.refreshData()
+      () => {
+        this.syncTabBar();
+        this.refreshData();
+      }
     );
   },
 
@@ -307,14 +332,17 @@ Page({
     }
     triggerTapHaptic('medium');
     const result = analyzeRollComparison(this.data.compareList, this.data.allyList);
-    this.setData({
-      compareResult: result,
-      showCompareModal: true,
-    });
+    this.setData(
+      {
+        compareResult: result,
+        showCompareModal: true,
+      },
+      () => this.syncTabBar()
+    );
   },
 
   onCloseCompareModal() {
-    this.setData({ showCompareModal: false });
+    this.setData({ showCompareModal: false }, () => this.syncTabBar());
   },
 
   onOpenAllyPicker() {
@@ -322,11 +350,11 @@ Page({
       wx.showToast({ title: '最多添加 4 名队友', icon: 'none' });
       return;
     }
-    this.setData({ showAllyPicker: true });
+    this.setData({ showAllyPicker: true }, () => this.syncTabBar());
   },
 
   onCloseAllyPicker() {
-    this.setData({ showAllyPicker: false });
+    this.setData({ showAllyPicker: false }, () => this.syncTabBar());
   },
 
   onSelectAlly(e: WechatMiniprogram.CustomEvent<{ championId: string }>) {
@@ -336,7 +364,10 @@ Page({
       next.push(id);
     }
     triggerTapHaptic('light');
-    this.setData({ allyIds: next, showAllyPicker: false }, () => this.refreshData());
+    this.setData({ allyIds: next, showAllyPicker: false }, () => {
+      this.syncTabBar();
+      this.refreshData();
+    });
   },
 
   onRemoveAlly(e: WechatMiniprogram.TouchEvent<{ id: string }>) {
@@ -348,7 +379,10 @@ Page({
   onJumpDetailFromCompare(e: WechatMiniprogram.TouchEvent<{ id: string }>) {
     const id = e.currentTarget.dataset.id;
     triggerTapHaptic('medium');
-    this.setData({ showCompareModal: false, compareMode: false, compareIds: [], allyIds: [] });
+    this.setData(
+      { showCompareModal: false, compareMode: false, compareIds: [], allyIds: [] },
+      () => this.syncTabBar()
+    );
     wx.navigateTo({
       url: `/pages/champion-detail/index?id=${id}&mode=live`,
     });

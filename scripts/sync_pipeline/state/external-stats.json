@@ -1,0 +1,2260 @@
+{
+  "fetchedAt": "2026-12-25 22:52 UTC+8",
+  "statsCount": 173,
+  "balanceCount": 171,
+  "sources": [
+    {
+      "type": "official",
+      "label": "MayhemMeta 海克斯大乱斗实时胜率统计",
+      "refUrl": "https://mayhemmeta.com/"
+    },
+    {
+      "type": "official",
+      "label": "Meraki Analytics 大乱斗官方平衡暗改",
+      "refUrl": "https://cdn.merakianalytics.com/riot/lol/resources/latest/en-US/champions.json"
+    }
+  ],
+  "statsById": {
+    "kayle": {
+      "winRate": 57.81,
+      "pickRate": 7.54,
+      "tier": "T0",
+      "rawTier": "S",
+      "rank": 1,
+      "statsSource": "MayhemMeta"
+    },
+    "belveth": {
+      "winRate": 57.61,
+      "pickRate": 4.12,
+      "tier": "T0",
+      "rawTier": "S",
+      "rank": 2,
+      "statsSource": "MayhemMeta"
+    },
+    "zaahen": {
+      "winRate": 56.46,
+      "pickRate": 3.61,
+      "tier": "T0",
+      "rawTier": "S",
+      "rank": 3,
+      "statsSource": "MayhemMeta"
+    },
+    "masteryi": {
+      "winRate": 56.35,
+      "pickRate": 7.49,
+      "tier": "T0",
+      "rawTier": "S",
+      "rank": 4,
+      "statsSource": "MayhemMeta"
+    },
+    "xinzhao": {
+      "winRate": 56.13,
+      "pickRate": 5.33,
+      "tier": "T0",
+      "rawTier": "S",
+      "rank": 5,
+      "statsSource": "MayhemMeta"
+    },
+    "gwen": {
+      "winRate": 56.11,
+      "pickRate": 2.74,
+      "tier": "T0",
+      "rawTier": "S",
+      "rank": 6,
+      "statsSource": "MayhemMeta"
+    },
+    "nilah": {
+      "winRate": 55.81,
+      "pickRate": 1.91,
+      "tier": "T0",
+      "rawTier": "S",
+      "rank": 7,
+      "statsSource": "MayhemMeta"
+    },
+    "ryze": {
+      "winRate": 55.78,
+      "pickRate": 6.18,
+      "tier": "T0",
+      "rawTier": "S",
+      "rank": 8,
+      "statsSource": "MayhemMeta"
+    },
+    "fiora": {
+      "winRate": 55.39,
+      "pickRate": 2.27,
+      "tier": "T0",
+      "rawTier": "S",
+      "rank": 9,
+      "statsSource": "MayhemMeta"
+    },
+    "rell": {
+      "winRate": 54.52,
+      "pickRate": 4.69,
+      "tier": "T0",
+      "rawTier": "S",
+      "rank": 10,
+      "statsSource": "MayhemMeta"
+    },
+    "sett": {
+      "winRate": 54.32,
+      "pickRate": 8.3,
+      "tier": "T0",
+      "rawTier": "S",
+      "rank": 11,
+      "statsSource": "MayhemMeta"
+    },
+    "sona": {
+      "winRate": 54.27,
+      "pickRate": 6.08,
+      "tier": "T0",
+      "rawTier": "S",
+      "rank": 12,
+      "statsSource": "MayhemMeta"
+    },
+    "lillia": {
+      "winRate": 54.2,
+      "pickRate": 7,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 13,
+      "statsSource": "MayhemMeta"
+    },
+    "viego": {
+      "winRate": 54.17,
+      "pickRate": 4.43,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 14,
+      "statsSource": "MayhemMeta"
+    },
+    "rengar": {
+      "winRate": 54.17,
+      "pickRate": 5.55,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 15,
+      "statsSource": "MayhemMeta"
+    },
+    "yuumi": {
+      "winRate": 54.13,
+      "pickRate": 5.45,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 16,
+      "statsSource": "MayhemMeta"
+    },
+    "shyvana": {
+      "winRate": 54.12,
+      "pickRate": 4.34,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 17,
+      "statsSource": "MayhemMeta"
+    },
+    "tryndamere": {
+      "winRate": 53.64,
+      "pickRate": 3.76,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 18,
+      "statsSource": "MayhemMeta"
+    },
+    "galio": {
+      "winRate": 53.58,
+      "pickRate": 6.38,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 19,
+      "statsSource": "MayhemMeta"
+    },
+    "janna": {
+      "winRate": 53.56,
+      "pickRate": 4.84,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 20,
+      "statsSource": "MayhemMeta"
+    },
+    "taric": {
+      "winRate": 53.44,
+      "pickRate": 2.78,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 21,
+      "statsSource": "MayhemMeta"
+    },
+    "alistar": {
+      "winRate": 53.37,
+      "pickRate": 6.56,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 22,
+      "statsSource": "MayhemMeta"
+    },
+    "ekko": {
+      "winRate": 53.3,
+      "pickRate": 6.41,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 23,
+      "statsSource": "MayhemMeta"
+    },
+    "poppy": {
+      "winRate": 53.28,
+      "pickRate": 3.71,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 24,
+      "statsSource": "MayhemMeta"
+    },
+    "kled": {
+      "winRate": 53.25,
+      "pickRate": 1.5,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 25,
+      "statsSource": "MayhemMeta"
+    },
+    "kassadin": {
+      "winRate": 53.24,
+      "pickRate": 3.77,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 26,
+      "statsSource": "MayhemMeta"
+    },
+    "ambessa": {
+      "winRate": 53.09,
+      "pickRate": 2.76,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 27,
+      "statsSource": "MayhemMeta"
+    },
+    "drmundo": {
+      "winRate": 52.94,
+      "pickRate": 7.98,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 28,
+      "statsSource": "MayhemMeta"
+    },
+    "ivern": {
+      "winRate": 52.88,
+      "pickRate": 3.26,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 29,
+      "statsSource": "MayhemMeta"
+    },
+    "draven": {
+      "winRate": 52.81,
+      "pickRate": 5.92,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 30,
+      "statsSource": "MayhemMeta"
+    },
+    "trundle": {
+      "winRate": 52.67,
+      "pickRate": 3.87,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 31,
+      "statsSource": "MayhemMeta"
+    },
+    "ahri": {
+      "winRate": 52.64,
+      "pickRate": 8.38,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 32,
+      "statsSource": "MayhemMeta"
+    },
+    "yasuo": {
+      "winRate": 52.39,
+      "pickRate": 5.8,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 33,
+      "statsSource": "MayhemMeta"
+    },
+    "viktor": {
+      "winRate": 52.38,
+      "pickRate": 6.18,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 34,
+      "statsSource": "MayhemMeta"
+    },
+    "twistedfate": {
+      "winRate": 52.34,
+      "pickRate": 8.33,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 35,
+      "statsSource": "MayhemMeta"
+    },
+    "aurelionsol": {
+      "winRate": 52.33,
+      "pickRate": 8.76,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 36,
+      "statsSource": "MayhemMeta"
+    },
+    "pantheon": {
+      "winRate": 52.25,
+      "pickRate": 5.6,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 37,
+      "statsSource": "MayhemMeta"
+    },
+    "yunara": {
+      "winRate": 52.24,
+      "pickRate": 7.8,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 38,
+      "statsSource": "MayhemMeta"
+    },
+    "aphelios": {
+      "winRate": 52.15,
+      "pickRate": 4.38,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 39,
+      "statsSource": "MayhemMeta"
+    },
+    "tahmkench": {
+      "winRate": 52.07,
+      "pickRate": 9.22,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 40,
+      "statsSource": "MayhemMeta"
+    },
+    "volibear": {
+      "winRate": 52,
+      "pickRate": 6.85,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 41,
+      "statsSource": "MayhemMeta"
+    },
+    "annie": {
+      "winRate": 51.92,
+      "pickRate": 4.46,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 42,
+      "statsSource": "MayhemMeta"
+    },
+    "renata": {
+      "winRate": 51.81,
+      "pickRate": 4.09,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 43,
+      "statsSource": "MayhemMeta"
+    },
+    "vayne": {
+      "winRate": 51.79,
+      "pickRate": 8.67,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 44,
+      "statsSource": "MayhemMeta"
+    },
+    "aurora": {
+      "winRate": 51.48,
+      "pickRate": 5.22,
+      "tier": "T1",
+      "rawTier": "A",
+      "rank": 45,
+      "statsSource": "MayhemMeta"
+    },
+    "graves": {
+      "winRate": 51.37,
+      "pickRate": 6.66,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 46,
+      "statsSource": "MayhemMeta"
+    },
+    "teemo": {
+      "winRate": 51.26,
+      "pickRate": 10.11,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 47,
+      "statsSource": "MayhemMeta"
+    },
+    "morgana": {
+      "winRate": 51.19,
+      "pickRate": 10.71,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 48,
+      "statsSource": "MayhemMeta"
+    },
+    "shen": {
+      "winRate": 51.19,
+      "pickRate": 4.8,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 49,
+      "statsSource": "MayhemMeta"
+    },
+    "milio": {
+      "winRate": 51.13,
+      "pickRate": 5.42,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 50,
+      "statsSource": "MayhemMeta"
+    },
+    "leona": {
+      "winRate": 51.11,
+      "pickRate": 6.84,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 51,
+      "statsSource": "MayhemMeta"
+    },
+    "corki": {
+      "winRate": 51.09,
+      "pickRate": 6.08,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 52,
+      "statsSource": "MayhemMeta"
+    },
+    "nocturne": {
+      "winRate": 51.09,
+      "pickRate": 2.56,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 53,
+      "statsSource": "MayhemMeta"
+    },
+    "smolder": {
+      "winRate": 51.01,
+      "pickRate": 10.99,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 54,
+      "statsSource": "MayhemMeta"
+    },
+    "syndra": {
+      "winRate": 51,
+      "pickRate": 6.66,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 55,
+      "statsSource": "MayhemMeta"
+    },
+    "kalista": {
+      "winRate": 50.97,
+      "pickRate": 3.76,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 56,
+      "statsSource": "MayhemMeta"
+    },
+    "talon": {
+      "winRate": 50.93,
+      "pickRate": 4.54,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 57,
+      "statsSource": "MayhemMeta"
+    },
+    "jax": {
+      "winRate": 50.84,
+      "pickRate": 4.37,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 58,
+      "statsSource": "MayhemMeta"
+    },
+    "nasus": {
+      "winRate": 50.8,
+      "pickRate": 4.73,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 59,
+      "statsSource": "MayhemMeta"
+    },
+    "gangplank": {
+      "winRate": 50.75,
+      "pickRate": 8.53,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 60,
+      "statsSource": "MayhemMeta"
+    },
+    "nami": {
+      "winRate": 50.72,
+      "pickRate": 6.17,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 61,
+      "statsSource": "MayhemMeta"
+    },
+    "jinx": {
+      "winRate": 50.71,
+      "pickRate": 10.64,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 62,
+      "statsSource": "MayhemMeta"
+    },
+    "vex": {
+      "winRate": 50.69,
+      "pickRate": 3.5,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 63,
+      "statsSource": "MayhemMeta"
+    },
+    "kayn": {
+      "winRate": 50.66,
+      "pickRate": 4.37,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 64,
+      "statsSource": "MayhemMeta"
+    },
+    "velkoz": {
+      "winRate": 50.59,
+      "pickRate": 7.78,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 65,
+      "statsSource": "MayhemMeta"
+    },
+    "fizz": {
+      "winRate": 50.59,
+      "pickRate": 6.25,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 66,
+      "statsSource": "MayhemMeta"
+    },
+    "sivir": {
+      "winRate": 50.59,
+      "pickRate": 6.72,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 67,
+      "statsSource": "MayhemMeta"
+    },
+    "zed": {
+      "winRate": 50.5,
+      "pickRate": 7.19,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 68,
+      "statsSource": "MayhemMeta"
+    },
+    "seraphine": {
+      "winRate": 50.5,
+      "pickRate": 8.39,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 69,
+      "statsSource": "MayhemMeta"
+    },
+    "evelynn": {
+      "winRate": 50.48,
+      "pickRate": 2.11,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 70,
+      "statsSource": "MayhemMeta"
+    },
+    "bard": {
+      "winRate": 50.47,
+      "pickRate": 5.37,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 71,
+      "statsSource": "MayhemMeta"
+    },
+    "olaf": {
+      "winRate": 50.39,
+      "pickRate": 2.51,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 72,
+      "statsSource": "MayhemMeta"
+    },
+    "reksai": {
+      "winRate": 50.33,
+      "pickRate": 1.23,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 73,
+      "statsSource": "MayhemMeta"
+    },
+    "vladimir": {
+      "winRate": 50.3,
+      "pickRate": 5.42,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 74,
+      "statsSource": "MayhemMeta"
+    },
+    "zilean": {
+      "winRate": 50.29,
+      "pickRate": 6.27,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 75,
+      "statsSource": "MayhemMeta"
+    },
+    "yone": {
+      "winRate": 50.26,
+      "pickRate": 6.08,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 76,
+      "statsSource": "MayhemMeta"
+    },
+    "sion": {
+      "winRate": 50.22,
+      "pickRate": 6.25,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 77,
+      "statsSource": "MayhemMeta"
+    },
+    "taliyah": {
+      "winRate": 50.12,
+      "pickRate": 3.3,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 78,
+      "statsSource": "MayhemMeta"
+    },
+    "singed": {
+      "winRate": 50.07,
+      "pickRate": 6.39,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 79,
+      "statsSource": "MayhemMeta"
+    },
+    "rumble": {
+      "winRate": 50.07,
+      "pickRate": 4.44,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 80,
+      "statsSource": "MayhemMeta"
+    },
+    "zyra": {
+      "winRate": 50.07,
+      "pickRate": 6.64,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 81,
+      "statsSource": "MayhemMeta"
+    },
+    "thresh": {
+      "winRate": 50.03,
+      "pickRate": 9.12,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 82,
+      "statsSource": "MayhemMeta"
+    },
+    "malzahar": {
+      "winRate": 50.02,
+      "pickRate": 7.88,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 83,
+      "statsSource": "MayhemMeta"
+    },
+    "warwick": {
+      "winRate": 49.98,
+      "pickRate": 3.59,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 84,
+      "statsSource": "MayhemMeta"
+    },
+    "briar": {
+      "winRate": 49.95,
+      "pickRate": 3.28,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 85,
+      "statsSource": "MayhemMeta"
+    },
+    "maokai": {
+      "winRate": 49.95,
+      "pickRate": 7.14,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 86,
+      "statsSource": "MayhemMeta"
+    },
+    "hwei": {
+      "winRate": 49.93,
+      "pickRate": 6,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 87,
+      "statsSource": "MayhemMeta"
+    },
+    "heimerdinger": {
+      "winRate": 49.88,
+      "pickRate": 5.66,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 88,
+      "statsSource": "MayhemMeta"
+    },
+    "xayah": {
+      "winRate": 49.88,
+      "pickRate": 6.2,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 89,
+      "statsSource": "MayhemMeta"
+    },
+    "soraka": {
+      "winRate": 49.88,
+      "pickRate": 5.86,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 90,
+      "statsSource": "MayhemMeta"
+    },
+    "twitch": {
+      "winRate": 49.84,
+      "pickRate": 9.77,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 91,
+      "statsSource": "MayhemMeta"
+    },
+    "nautilus": {
+      "winRate": 49.78,
+      "pickRate": 7.96,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 92,
+      "statsSource": "MayhemMeta"
+    },
+    "mel": {
+      "winRate": 49.78,
+      "pickRate": 8.18,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 93,
+      "statsSource": "MayhemMeta"
+    },
+    "caitlyn": {
+      "winRate": 49.75,
+      "pickRate": 12.01,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 94,
+      "statsSource": "MayhemMeta"
+    },
+    "elise": {
+      "winRate": 49.73,
+      "pickRate": 2.06,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 95,
+      "statsSource": "MayhemMeta"
+    },
+    "sylas": {
+      "winRate": 49.63,
+      "pickRate": 6.4,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 96,
+      "statsSource": "MayhemMeta"
+    },
+    "darius": {
+      "winRate": 49.61,
+      "pickRate": 5.14,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 97,
+      "statsSource": "MayhemMeta"
+    },
+    "ziggs": {
+      "winRate": 49.57,
+      "pickRate": 7.02,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 98,
+      "statsSource": "MayhemMeta"
+    },
+    "azir": {
+      "winRate": 49.57,
+      "pickRate": 2.77,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 99,
+      "statsSource": "MayhemMeta"
+    },
+    "amumu": {
+      "winRate": 49.54,
+      "pickRate": 5.45,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 100,
+      "statsSource": "MayhemMeta"
+    },
+    "xerath": {
+      "winRate": 49.51,
+      "pickRate": 8.01,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 101,
+      "statsSource": "MayhemMeta"
+    },
+    "missfortune": {
+      "winRate": 49.45,
+      "pickRate": 11.95,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 102,
+      "statsSource": "MayhemMeta"
+    },
+    "vi": {
+      "winRate": 49.35,
+      "pickRate": 4.25,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 103,
+      "statsSource": "MayhemMeta"
+    },
+    "veigar": {
+      "winRate": 49.32,
+      "pickRate": 8.73,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 104,
+      "statsSource": "MayhemMeta"
+    },
+    "kogmaw": {
+      "winRate": 49.31,
+      "pickRate": 7.45,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 105,
+      "statsSource": "MayhemMeta"
+    },
+    "ornn": {
+      "winRate": 49.27,
+      "pickRate": 4.52,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 106,
+      "statsSource": "MayhemMeta"
+    },
+    "orianna": {
+      "winRate": 49.25,
+      "pickRate": 5.57,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 107,
+      "statsSource": "MayhemMeta"
+    },
+    "jhin": {
+      "winRate": 49.24,
+      "pickRate": 11.73,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 108,
+      "statsSource": "MayhemMeta"
+    },
+    "swain": {
+      "winRate": 49.23,
+      "pickRate": 9.01,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 109,
+      "statsSource": "MayhemMeta"
+    },
+    "illaoi": {
+      "winRate": 49.18,
+      "pickRate": 4.02,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 110,
+      "statsSource": "MayhemMeta"
+    },
+    "tristana": {
+      "winRate": 49.1,
+      "pickRate": 8.19,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 111,
+      "statsSource": "MayhemMeta"
+    },
+    "wukong": {
+      "winRate": 49.04,
+      "pickRate": 3.58,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 112,
+      "statsSource": "MayhemMeta"
+    },
+    "katarina": {
+      "winRate": 48.88,
+      "pickRate": 6.94,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 113,
+      "statsSource": "MayhemMeta"
+    },
+    "camille": {
+      "winRate": 48.86,
+      "pickRate": 1.54,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 114,
+      "statsSource": "MayhemMeta"
+    },
+    "gragas": {
+      "winRate": 48.84,
+      "pickRate": 4.9,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 115,
+      "statsSource": "MayhemMeta"
+    },
+    "udyr": {
+      "winRate": 48.82,
+      "pickRate": 4.08,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 116,
+      "statsSource": "MayhemMeta"
+    },
+    "brand": {
+      "winRate": 48.81,
+      "pickRate": 11.5,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 117,
+      "statsSource": "MayhemMeta"
+    },
+    "lissandra": {
+      "winRate": 48.81,
+      "pickRate": 4.48,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 118,
+      "statsSource": "MayhemMeta"
+    },
+    "zeri": {
+      "winRate": 48.78,
+      "pickRate": 3.82,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 119,
+      "statsSource": "MayhemMeta"
+    },
+    "varus": {
+      "winRate": 48.72,
+      "pickRate": 9.39,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 120,
+      "statsSource": "MayhemMeta"
+    },
+    "quinn": {
+      "winRate": 48.66,
+      "pickRate": 2.93,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 121,
+      "statsSource": "MayhemMeta"
+    },
+    "kindred": {
+      "winRate": 48.62,
+      "pickRate": 4.37,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 122,
+      "statsSource": "MayhemMeta"
+    },
+    "lucian": {
+      "winRate": 48.62,
+      "pickRate": 9.34,
+      "tier": "T2",
+      "rawTier": "B",
+      "rank": 123,
+      "statsSource": "MayhemMeta"
+    },
+    "irelia": {
+      "winRate": 48.55,
+      "pickRate": 2.7,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 124,
+      "statsSource": "MayhemMeta"
+    },
+    "karma": {
+      "winRate": 48.36,
+      "pickRate": 6.43,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 125,
+      "statsSource": "MayhemMeta"
+    },
+    "lux": {
+      "winRate": 48.29,
+      "pickRate": 9.74,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 126,
+      "statsSource": "MayhemMeta"
+    },
+    "samira": {
+      "winRate": 48.29,
+      "pickRate": 6.09,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 127,
+      "statsSource": "MayhemMeta"
+    },
+    "mordekaiser": {
+      "winRate": 48.2,
+      "pickRate": 5.6,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 128,
+      "statsSource": "MayhemMeta"
+    },
+    "khazix": {
+      "winRate": 48.15,
+      "pickRate": 4.77,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 129,
+      "statsSource": "MayhemMeta"
+    },
+    "sejuani": {
+      "winRate": 48.11,
+      "pickRate": 3,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 130,
+      "statsSource": "MayhemMeta"
+    },
+    "senna": {
+      "winRate": 48.03,
+      "pickRate": 10.42,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 131,
+      "statsSource": "MayhemMeta"
+    },
+    "riven": {
+      "winRate": 47.98,
+      "pickRate": 2.26,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 132,
+      "statsSource": "MayhemMeta"
+    },
+    "karthus": {
+      "winRate": 47.97,
+      "pickRate": 9.29,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 133,
+      "statsSource": "MayhemMeta"
+    },
+    "hecarim": {
+      "winRate": 47.87,
+      "pickRate": 4.11,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 134,
+      "statsSource": "MayhemMeta"
+    },
+    "lulu": {
+      "winRate": 47.74,
+      "pickRate": 4.49,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 135,
+      "statsSource": "MayhemMeta"
+    },
+    "rammus": {
+      "winRate": 47.74,
+      "pickRate": 3.31,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 136,
+      "statsSource": "MayhemMeta"
+    },
+    "skarner": {
+      "winRate": 47.68,
+      "pickRate": 2.42,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 137,
+      "statsSource": "MayhemMeta"
+    },
+    "rakan": {
+      "winRate": 47.62,
+      "pickRate": 2.71,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 138,
+      "statsSource": "MayhemMeta"
+    },
+    "diana": {
+      "winRate": 47.54,
+      "pickRate": 3.56,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 139,
+      "statsSource": "MayhemMeta"
+    },
+    "braum": {
+      "winRate": 47.47,
+      "pickRate": 3.35,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 140,
+      "statsSource": "MayhemMeta"
+    },
+    "shaco": {
+      "winRate": 47.38,
+      "pickRate": 11.09,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 141,
+      "statsSource": "MayhemMeta"
+    },
+    "zoe": {
+      "winRate": 47.34,
+      "pickRate": 5.07,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 142,
+      "statsSource": "MayhemMeta"
+    },
+    "pyke": {
+      "winRate": 47.32,
+      "pickRate": 7.22,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 143,
+      "statsSource": "MayhemMeta"
+    },
+    "cassiopeia": {
+      "winRate": 47.23,
+      "pickRate": 2.4,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 144,
+      "statsSource": "MayhemMeta"
+    },
+    "chogath": {
+      "winRate": 47.18,
+      "pickRate": 8.46,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 145,
+      "statsSource": "MayhemMeta"
+    },
+    "zac": {
+      "winRate": 47.12,
+      "pickRate": 3.96,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 146,
+      "statsSource": "MayhemMeta"
+    },
+    "malphite": {
+      "winRate": 47.11,
+      "pickRate": 9.42,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 147,
+      "statsSource": "MayhemMeta"
+    },
+    "qiyana": {
+      "winRate": 46.85,
+      "pickRate": 3.13,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 148,
+      "statsSource": "MayhemMeta"
+    },
+    "locke": {
+      "winRate": 46.82,
+      "pickRate": 5.14,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 149,
+      "statsSource": "MayhemMeta"
+    },
+    "renekton": {
+      "winRate": 46.81,
+      "pickRate": 2.53,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 150,
+      "statsSource": "MayhemMeta"
+    },
+    "urgot": {
+      "winRate": 46.77,
+      "pickRate": 2.8,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 151,
+      "statsSource": "MayhemMeta"
+    },
+    "jayce": {
+      "winRate": 46.76,
+      "pickRate": 6.18,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 152,
+      "statsSource": "MayhemMeta"
+    },
+    "akshan": {
+      "winRate": 46.76,
+      "pickRate": 5.76,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 153,
+      "statsSource": "MayhemMeta"
+    },
+    "nidalee": {
+      "winRate": 46.62,
+      "pickRate": 7.53,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 154,
+      "statsSource": "MayhemMeta"
+    },
+    "kaisa": {
+      "winRate": 46.58,
+      "pickRate": 11.05,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 155,
+      "statsSource": "MayhemMeta"
+    },
+    "aatrox": {
+      "winRate": 46.51,
+      "pickRate": 2.62,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 156,
+      "statsSource": "MayhemMeta"
+    },
+    "fiddlesticks": {
+      "winRate": 46.5,
+      "pickRate": 5.38,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 157,
+      "statsSource": "MayhemMeta"
+    },
+    "yorick": {
+      "winRate": 46.4,
+      "pickRate": 1.82,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 158,
+      "statsSource": "MayhemMeta"
+    },
+    "jarvaniv": {
+      "winRate": 46.09,
+      "pickRate": 4.45,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 159,
+      "statsSource": "MayhemMeta"
+    },
+    "gnar": {
+      "winRate": 46.08,
+      "pickRate": 3.39,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 160,
+      "statsSource": "MayhemMeta"
+    },
+    "nunu": {
+      "winRate": 46,
+      "pickRate": 5.03,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 161,
+      "statsSource": "MayhemMeta"
+    },
+    "ezreal": {
+      "winRate": 45.96,
+      "pickRate": 12.07,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 162,
+      "statsSource": "MayhemMeta"
+    },
+    "akali": {
+      "winRate": 45.92,
+      "pickRate": 4.32,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 163,
+      "statsSource": "MayhemMeta"
+    },
+    "blitzcrank": {
+      "winRate": 45.83,
+      "pickRate": 9.63,
+      "tier": "T2",
+      "rawTier": "C",
+      "rank": 164,
+      "statsSource": "MayhemMeta"
+    },
+    "neeko": {
+      "winRate": 45.69,
+      "pickRate": 5.28,
+      "tier": "T3",
+      "rawTier": "D",
+      "rank": 165,
+      "statsSource": "MayhemMeta"
+    },
+    "anivia": {
+      "winRate": 45.64,
+      "pickRate": 4.53,
+      "tier": "T3",
+      "rawTier": "D",
+      "rank": 166,
+      "statsSource": "MayhemMeta"
+    },
+    "naafiri": {
+      "winRate": 45.51,
+      "pickRate": 3.02,
+      "tier": "T3",
+      "rawTier": "D",
+      "rank": 167,
+      "statsSource": "MayhemMeta"
+    },
+    "ashe": {
+      "winRate": 45.5,
+      "pickRate": 12.75,
+      "tier": "T3",
+      "rawTier": "D",
+      "rank": 168,
+      "statsSource": "MayhemMeta"
+    },
+    "kennen": {
+      "winRate": 44.62,
+      "pickRate": 3.2,
+      "tier": "T3",
+      "rawTier": "D",
+      "rank": 169,
+      "statsSource": "MayhemMeta"
+    },
+    "leesin": {
+      "winRate": 44.5,
+      "pickRate": 5.82,
+      "tier": "T3",
+      "rawTier": "D",
+      "rank": 170,
+      "statsSource": "MayhemMeta"
+    },
+    "garen": {
+      "winRate": 44.32,
+      "pickRate": 4.99,
+      "tier": "T3",
+      "rawTier": "D",
+      "rank": 171,
+      "statsSource": "MayhemMeta"
+    },
+    "leblanc": {
+      "winRate": 44.01,
+      "pickRate": 4.23,
+      "tier": "T3",
+      "rawTier": "D",
+      "rank": 172,
+      "statsSource": "MayhemMeta"
+    },
+    "ksante": {
+      "winRate": 43.56,
+      "pickRate": 1.62,
+      "tier": "T3",
+      "rawTier": "D",
+      "rank": 173,
+      "statsSource": "MayhemMeta"
+    }
+  },
+  "balanceById": {
+    "aatrox": {
+      "damageDealt": "+5%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "ahri": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "治疗 -10% · 技能急速 +1"
+    },
+    "akali": {
+      "damageDealt": "0%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1 · 韧性 +20%"
+    },
+    "akshan": {
+      "damageDealt": "+5%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1"
+    },
+    "alistar": {
+      "damageDealt": "-5%",
+      "damageTaken": "+5%",
+      "extra": "治疗 -20% · 技能急速 +1"
+    },
+    "ambessa": {
+      "damageDealt": "0%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "amumu": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "anivia": {
+      "damageDealt": "+5%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "annie": {
+      "damageDealt": "-5%",
+      "damageTaken": "+5%",
+      "extra": "护盾 -10% · 技能急速 +1"
+    },
+    "aphelios": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "ashe": {
+      "damageDealt": "+5%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "aurelionsol": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "aurora": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +10"
+    },
+    "azir": {
+      "damageDealt": "0%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +20"
+    },
+    "bard": {
+      "damageDealt": "+15%",
+      "damageTaken": "-15%",
+      "extra": "治疗 +20% · 技能急速 +1"
+    },
+    "belveth": {
+      "damageDealt": "+5%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1 · 韧性 +20%"
+    },
+    "blitzcrank": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "brand": {
+      "damageDealt": "-5%",
+      "damageTaken": "+10%",
+      "extra": "技能急速 -10"
+    },
+    "braum": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "briar": {
+      "damageDealt": "+5%",
+      "damageTaken": "-5%",
+      "extra": "治疗 +15% · 技能急速 +1"
+    },
+    "caitlyn": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "camille": {
+      "damageDealt": "+5%",
+      "damageTaken": "-5%",
+      "extra": "治疗 +20% · 护盾 +10% · 技能急速 +10"
+    },
+    "cassiopeia": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "chogath": {
+      "damageDealt": "0%",
+      "damageTaken": "+10%",
+      "extra": "技能急速 +1"
+    },
+    "corki": {
+      "damageDealt": "0%",
+      "damageTaken": "-10%",
+      "extra": "技能急速 -20"
+    },
+    "darius": {
+      "damageDealt": "+5%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "diana": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "drmundo": {
+      "damageDealt": "-10%",
+      "damageTaken": "+5%",
+      "extra": "治疗 -10% · 技能急速 +1"
+    },
+    "draven": {
+      "damageDealt": "+5%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1"
+    },
+    "ekko": {
+      "damageDealt": "+10%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1 · 韧性 +20%"
+    },
+    "elise": {
+      "damageDealt": "+5%",
+      "damageTaken": "-10%",
+      "extra": "技能急速 +1 · 韧性 +10%"
+    },
+    "evelynn": {
+      "damageDealt": "+10%",
+      "damageTaken": "-10%",
+      "extra": "技能急速 +1 · 韧性 +20%"
+    },
+    "ezreal": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "fiddlesticks": {
+      "damageDealt": "-5%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "fiora": {
+      "damageDealt": "0%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1"
+    },
+    "fizz": {
+      "damageDealt": "+5%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1 · 韧性 +10%"
+    },
+    "galio": {
+      "damageDealt": "-10%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "gangplank": {
+      "damageDealt": "+5%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "garen": {
+      "damageDealt": "0%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1"
+    },
+    "gnar": {
+      "damageDealt": "+5%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1"
+    },
+    "gragas": {
+      "damageDealt": "0%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1"
+    },
+    "graves": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "gwen": {
+      "damageDealt": "+2%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "hecarim": {
+      "damageDealt": "+5%",
+      "damageTaken": "-10%",
+      "extra": "治疗 +20% · 技能急速 +10"
+    },
+    "heimerdinger": {
+      "damageDealt": "-10%",
+      "damageTaken": "+10%",
+      "extra": "技能急速 +1"
+    },
+    "hwei": {
+      "damageDealt": "-5%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "illaoi": {
+      "damageDealt": "-5%",
+      "damageTaken": "+5%",
+      "extra": "治疗 -20% · 技能急速 +1"
+    },
+    "irelia": {
+      "damageDealt": "+5%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +20"
+    },
+    "ivern": {
+      "damageDealt": "-5%",
+      "damageTaken": "0%",
+      "extra": "护盾 -10% · 技能急速 +1"
+    },
+    "janna": {
+      "damageDealt": "-5%",
+      "damageTaken": "+5%",
+      "extra": "治疗 -10% · 技能急速 +1"
+    },
+    "jarvaniv": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "jax": {
+      "damageDealt": "+5%",
+      "damageTaken": "-3%",
+      "extra": "技能急速 +1"
+    },
+    "jayce": {
+      "damageDealt": "+5%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "jhin": {
+      "damageDealt": "-5%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "jinx": {
+      "damageDealt": "-10%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "ksante": {
+      "damageDealt": "+5%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "kaisa": {
+      "damageDealt": "0%",
+      "damageTaken": "-10%",
+      "extra": "技能急速 +1"
+    },
+    "kalista": {
+      "damageDealt": "+10%",
+      "damageTaken": "-10%",
+      "extra": "技能急速 +1"
+    },
+    "karma": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "karthus": {
+      "damageDealt": "-7%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "kassadin": {
+      "damageDealt": "0%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1"
+    },
+    "katarina": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +10 · 韧性 +20%"
+    },
+    "kayle": {
+      "damageDealt": "-5%",
+      "damageTaken": "+10%",
+      "extra": "技能急速 +1"
+    },
+    "kayn": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "治疗 -20% · 技能急速 +1 · 韧性 +20%"
+    },
+    "kennen": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "khazix": {
+      "damageDealt": "+10%",
+      "damageTaken": "-10%",
+      "extra": "治疗 +20% · 技能急速 +1 · 韧性 +20%"
+    },
+    "kindred": {
+      "damageDealt": "+10%",
+      "damageTaken": "-10%",
+      "extra": "技能急速 +1"
+    },
+    "kled": {
+      "damageDealt": "+5%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "kogmaw": {
+      "damageDealt": "-8%",
+      "damageTaken": "+10%",
+      "extra": "技能急速 +1"
+    },
+    "leblanc": {
+      "damageDealt": "+10%",
+      "damageTaken": "-10%",
+      "extra": "技能急速 +20"
+    },
+    "leesin": {
+      "damageDealt": "+5%",
+      "damageTaken": "-5%",
+      "extra": "治疗 +10% · 护盾 +20% · 技能急速 +1"
+    },
+    "leona": {
+      "damageDealt": "-5%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "lillia": {
+      "damageDealt": "-5%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "lissandra": {
+      "damageDealt": "-5%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "lucian": {
+      "damageDealt": "+5%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +10 · 韧性 +20%"
+    },
+    "lulu": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "lux": {
+      "damageDealt": "-10%",
+      "damageTaken": "+10%",
+      "extra": "护盾 -10% · 技能急速 +1"
+    },
+    "malphite": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "malzahar": {
+      "damageDealt": "-10%",
+      "damageTaken": "+10%",
+      "extra": "技能急速 +1"
+    },
+    "maokai": {
+      "damageDealt": "-15%",
+      "damageTaken": "+10%",
+      "extra": "技能急速 +1"
+    },
+    "masteryi": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "mel": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 -10"
+    },
+    "milio": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "治疗 -5% · 护盾 -10% · 技能急速 -10"
+    },
+    "missfortune": {
+      "damageDealt": "-5%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "mordekaiser": {
+      "damageDealt": "-5%",
+      "damageTaken": "+2%",
+      "extra": "技能急速 +1"
+    },
+    "morgana": {
+      "damageDealt": "-5%",
+      "damageTaken": "+10%",
+      "extra": "技能急速 +1"
+    },
+    "naafiri": {
+      "damageDealt": "+10%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +10"
+    },
+    "nami": {
+      "damageDealt": "-5%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "nasus": {
+      "damageDealt": "-10%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "nautilus": {
+      "damageDealt": "-5%",
+      "damageTaken": "+10%",
+      "extra": "技能急速 +1"
+    },
+    "neeko": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "nidalee": {
+      "damageDealt": "+10%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "nilah": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "nocturne": {
+      "damageDealt": "+10%",
+      "damageTaken": "-10%",
+      "extra": "治疗 +20% · 技能急速 +1"
+    },
+    "nunu": {
+      "damageDealt": "+10%",
+      "damageTaken": "-10%",
+      "extra": "治疗 +10% · 护盾 +20% · 技能急速 +1 · 韧性 +20%"
+    },
+    "olaf": {
+      "damageDealt": "+5%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "orianna": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "ornn": {
+      "damageDealt": "-10%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "pantheon": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "poppy": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "pyke": {
+      "damageDealt": "+10%",
+      "damageTaken": "-10%",
+      "extra": "技能急速 +1 · 韧性 +20%"
+    },
+    "qiyana": {
+      "damageDealt": "+15%",
+      "damageTaken": "-10%",
+      "extra": "技能急速 +1 · 韧性 +20%"
+    },
+    "quinn": {
+      "damageDealt": "+10%",
+      "damageTaken": "-10%",
+      "extra": "技能急速 +1 · 韧性 +20%"
+    },
+    "rakan": {
+      "damageDealt": "0%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +10"
+    },
+    "rammus": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "reksai": {
+      "damageDealt": "+5%",
+      "damageTaken": "-10%",
+      "extra": "技能急速 +1"
+    },
+    "rell": {
+      "damageDealt": "-5%",
+      "damageTaken": "0%",
+      "extra": "护盾 -10% · 技能急速 +1"
+    },
+    "renata": {
+      "damageDealt": "-5%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "renekton": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "治疗 +10% · 技能急速 +1"
+    },
+    "rengar": {
+      "damageDealt": "+5%",
+      "damageTaken": "-8%",
+      "extra": "技能急速 +1 · 韧性 +20%"
+    },
+    "riven": {
+      "damageDealt": "+5%",
+      "damageTaken": "-8%",
+      "extra": "技能急速 +1"
+    },
+    "rumble": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "ryze": {
+      "damageDealt": "+5%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1"
+    },
+    "samira": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "sejuani": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "senna": {
+      "damageDealt": "-8%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "seraphine": {
+      "damageDealt": "0%",
+      "damageTaken": "+20%",
+      "extra": "治疗 -20% · 护盾 -20% · 技能急速 -20"
+    },
+    "sett": {
+      "damageDealt": "0%",
+      "damageTaken": "+10%",
+      "extra": "技能急速 +1"
+    },
+    "shaco": {
+      "damageDealt": "+5%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "shen": {
+      "damageDealt": "-5%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "shyvana": {
+      "damageDealt": "0%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1"
+    },
+    "singed": {
+      "damageDealt": "0%",
+      "damageTaken": "+8%",
+      "extra": "技能急速 +1"
+    },
+    "sion": {
+      "damageDealt": "-10%",
+      "damageTaken": "+10%",
+      "extra": "技能急速 -10"
+    },
+    "sivir": {
+      "damageDealt": "-7%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "skarner": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "smolder": {
+      "damageDealt": "0%",
+      "damageTaken": "+2%",
+      "extra": "技能急速 -10"
+    },
+    "sona": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "soraka": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +10"
+    },
+    "swain": {
+      "damageDealt": "-5%",
+      "damageTaken": "+15%",
+      "extra": "治疗 -20% · 技能急速 +1"
+    },
+    "sylas": {
+      "damageDealt": "+5%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "syndra": {
+      "damageDealt": "+5%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +5"
+    },
+    "tahmkench": {
+      "damageDealt": "0%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "taliyah": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "talon": {
+      "damageDealt": "+5%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1 · 韧性 +20%"
+    },
+    "taric": {
+      "damageDealt": "0%",
+      "damageTaken": "+10%",
+      "extra": "技能急速 +1"
+    },
+    "teemo": {
+      "damageDealt": "-5%",
+      "damageTaken": "+10%",
+      "extra": "技能急速 -15"
+    },
+    "thresh": {
+      "damageDealt": "0%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "tristana": {
+      "damageDealt": "+5%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1"
+    },
+    "trundle": {
+      "damageDealt": "0%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "tryndamere": {
+      "damageDealt": "+10%",
+      "damageTaken": "-10%",
+      "extra": "治疗 +20% · 技能急速 +1"
+    },
+    "twistedfate": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "twitch": {
+      "damageDealt": "0%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1"
+    },
+    "udyr": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "urgot": {
+      "damageDealt": "0%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "varus": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "vayne": {
+      "damageDealt": "0%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1"
+    },
+    "veigar": {
+      "damageDealt": "-7%",
+      "damageTaken": "+10%",
+      "extra": "技能急速 +1"
+    },
+    "velkoz": {
+      "damageDealt": "-5%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "vex": {
+      "damageDealt": "-5%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "vi": {
+      "damageDealt": "+5%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1"
+    },
+    "viego": {
+      "damageDealt": "+5%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "viktor": {
+      "damageDealt": "-5%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "vladimir": {
+      "damageDealt": "0%",
+      "damageTaken": "+5%",
+      "extra": "治疗 -10% · 技能急速 +1"
+    },
+    "volibear": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "warwick": {
+      "damageDealt": "+5%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1"
+    },
+    "wukong": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "xayah": {
+      "damageDealt": "+5%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "xerath": {
+      "damageDealt": "-7%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 +1"
+    },
+    "xinzhao": {
+      "damageDealt": "-5%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "yasuo": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "yone": {
+      "damageDealt": "+5%",
+      "damageTaken": "-3%",
+      "extra": "技能急速 +1"
+    },
+    "yorick": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "yunara": {
+      "damageDealt": "-100%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "yuumi": {
+      "damageDealt": "0%",
+      "damageTaken": "0%",
+      "extra": "技能急速 +1"
+    },
+    "zac": {
+      "damageDealt": "0%",
+      "damageTaken": "-4%",
+      "extra": "治疗 +10% · 技能急速 +1"
+    },
+    "zed": {
+      "damageDealt": "+5%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1 · 韧性 +20%"
+    },
+    "zeri": {
+      "damageDealt": "+10%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1"
+    },
+    "ziggs": {
+      "damageDealt": "-13%",
+      "damageTaken": "+20%",
+      "extra": "技能急速 -20"
+    },
+    "zilean": {
+      "damageDealt": "+5%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1"
+    },
+    "zoe": {
+      "damageDealt": "+10%",
+      "damageTaken": "-5%",
+      "extra": "技能急速 +1"
+    },
+    "zyra": {
+      "damageDealt": "-10%",
+      "damageTaken": "+5%",
+      "extra": "技能急速 -10"
+    }
+  }
+}

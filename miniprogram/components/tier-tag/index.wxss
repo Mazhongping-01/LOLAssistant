@@ -1,3 +1,7 @@
+view {
+  box-sizing: border-box;
+}
+
 .tier-tag {
   display: inline-flex;
   align-items: center;

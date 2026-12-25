@@ -113,6 +113,7 @@ Page({
     avatarUrl: '',
     splashUrl: '',
     roleText: '',
+    winRateText: '暂无统计',
     favored: false,
 
     // 双模式：global（全局推荐） | live（实时对局）
@@ -373,6 +374,8 @@ Page({
       avatarUrl: getChampionAvatarUrl(champ.ddragonKey),
       splashUrl: getChampionSplashUrl(champ.ddragonKey),
       roleText: champ.roles.map((r) => safeEnumLabel(ROLE_LABELS, r)).join(' / '),
+      winRateText:
+        typeof champ.winRate === 'number' && champ.winRate > 0 ? `${champ.winRate}%` : '暂无统计',
       favored: isFavorite(champ.id),
       prismaticRecs: mapRecs(champ.recommendedAugments.prismatic),
       goldRecs: mapRecs(champ.recommendedAugments.gold),
