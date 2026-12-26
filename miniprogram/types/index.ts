@@ -20,6 +20,7 @@ export type SourceType =
   | 'youtube'
   | 'reddit'
   | 'bilibili'
+  | 'xiaohongshu'
   | 'nga'
   | 'user_submit'
   | 'curator';

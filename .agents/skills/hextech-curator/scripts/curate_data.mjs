@@ -206,6 +206,11 @@ function hasIdenticalCoreAugments(comboA, comboB) {
   return a.length > 0 && a.length === b.length && a.every((id, idx) => id === b[idx]);
 }
 
+function sharesAnyChampion(comboA, comboB) {
+  const a = new Set(comboA?.championIds || []);
+  return (comboB?.championIds || []).some((id) => a.has(id));
+}
+
 function buildSubmissionId(combo, patch) {
   const rawKey = `${patch}::${combo.id}::${combo.provenance?.sources?.[0]?.refUrl || combo.name}`;
   const hash = crypto.createHash('sha1').update(rawKey).digest('hex').slice(0, 12);
@@ -479,7 +484,11 @@ export function processCurationPayload({
     //    仅与核心海克斯集合完全一致的既有条目做幂等合并，不与不同核心组合触发近似变体拦截。
     const isDistinctCoreVariant = cand.distinctCoreVariant === true;
     const officialMatchPool = isDistinctCoreVariant
-      ? nextCombos.map((c) => (hasIdenticalCoreAugments(c, evalRes.combo) ? c : null))
+      ? nextCombos.map((c) =>
+          hasIdenticalCoreAugments(c, evalRes.combo) && sharesAnyChampion(c, evalRes.combo)
+            ? c
+            : null
+        )
       : nextCombos;
     const bestOfficial = findBestSimilarityMatch(officialMatchPool, evalRes.combo, ctx);
     const hasHardContentRisk =
@@ -550,7 +559,8 @@ export function processCurationPayload({
         if (st && st.status === 'pending_review' && st.extractedCombo) {
           if (
             isDistinctCoreVariant &&
-            !hasIdenticalCoreAugments(st.extractedCombo, evalRes.combo)
+            (!hasIdenticalCoreAugments(st.extractedCombo, evalRes.combo) ||
+              !sharesAnyChampion(st.extractedCombo, evalRes.combo))
           ) {
             continue;
           }

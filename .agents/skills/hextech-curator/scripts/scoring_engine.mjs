@@ -40,12 +40,20 @@ const VALID_SOURCE_TYPES = new Set([
   'youtube',
   'reddit',
   'bilibili',
+  'xiaohongshu',
   'nga',
   'user_submit',
   'curator',
 ]);
 
-const WEB_SOURCE_TYPES = new Set(['youtube', 'reddit', 'bilibili', 'nga', 'data_site']);
+const WEB_SOURCE_TYPES = new Set([
+  'youtube',
+  'reddit',
+  'bilibili',
+  'xiaohongshu',
+  'nga',
+  'data_site',
+]);
 
 const BOOT_ITEM_IDS = new Set([
   '3020',
@@ -818,9 +826,9 @@ export function synthesizeFullChampionCard({
     pinyin: explicitGuide?.pinyin || directoryEntry.pinyin || directoryEntry.id,
     roles,
     tier: explicitGuide?.tier || 'T1',
-    winRate: explicitGuide?.winRate || 52.5,
-    pickRate: explicitGuide?.pickRate || 6.5,
-    funIndex: explicitGuide?.funIndex || 5,
+    winRate: explicitGuide?.winRate !== undefined ? explicitGuide.winRate : null,
+    pickRate: explicitGuide?.pickRate !== undefined ? explicitGuide.pickRate : null,
+    funIndex: explicitGuide?.funIndex !== undefined ? explicitGuide.funIndex : null,
     difficulty: explicitGuide?.difficulty || '中等',
     aramBuff: explicitGuide?.aramBuff || { damageDealt: '0%', damageTaken: '0%' },
     oneLiner:

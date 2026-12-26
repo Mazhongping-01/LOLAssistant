@@ -17,8 +17,8 @@
 - **`anvilPriorities[].statKey` (`AnvilStatKey`)**:
   `'ap'` | `'ad'` | `'haste'` | `'attack_speed'` | `'crit'` | `'penetration'` | `'health'` | `'resist'` | `'movespeed'` | `'omnivamp'` | `'heal_shield'`
 - **`sources[].type` (`SourceType`)**:
-  `'bilibili'` | `'youtube'` | `'reddit'` | `'nga'` | `'data_site'` | `'official_data'` | `'user_submit'` | `'curator'`
-  *(Note: `'bilibili'`, `'youtube'`, `'reddit'`, `'nga'`, and `'data_site'` MUST include a valid `http(s)://` `refUrl` or they will be hard-vetoed.)*
+  `'bilibili'` | `'xiaohongshu'` | `'youtube'` | `'reddit'` | `'nga'` | `'data_site'` | `'official_data'` | `'user_submit'` | `'curator'`
+  *(Note: `'bilibili'`, `'xiaohongshu'`, `'youtube'`, `'reddit'`, `'nga'`, and `'data_site'` MUST include a valid `http(s)://` `refUrl` or they will be hard-vetoed.)*
 
 ---
 

@@ -9,6 +9,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import { pathToFileURL } from 'node:url';
 
 const UA =
@@ -58,14 +60,14 @@ export async function fetchBilibiliVideoToFile({ bvid, outPath, pageIndex = 0 })
       'User-Agent': UA,
       Referer: `https://www.bilibili.com/video/${cleanBvid}/`,
     },
-    signal: AbortSignal.timeout(45000),
+    signal: AbortSignal.timeout(180000),
   });
-  if (!mediaRes.ok) {
+  if (!mediaRes.ok || !mediaRes.body) {
     throw new Error(`下载视频流失败 (${cleanBvid}): HTTP ${mediaRes.status}`);
   }
 
-  const buf = Buffer.from(await mediaRes.arrayBuffer());
-  fs.writeFileSync(absOut, buf);
+  await pipeline(Readable.fromWeb(mediaRes.body), fs.createWriteStream(absOut));
+  const stat = fs.statSync(absOut);
 
   return {
     bvid: cleanBvid,
@@ -75,7 +77,7 @@ export async function fetchBilibiliVideoToFile({ bvid, outPath, pageIndex = 0 })
     pubDate: v.pubdate ? new Date(v.pubdate * 1000).toISOString().slice(0, 10) : '',
     durationSec: chosenPage?.duration || v.duration || 0,
     desc: String(v.desc || '').slice(0, 400),
-    bytes: buf.length,
+    bytes: stat.size,
     outPath: absOut,
   };
 }

@@ -1064,13 +1064,13 @@ async function run() {
   assert.equal(idxPerf.setDataCount, 2, '底层实时会话清空后切回首页必须立即更新');
   assert.equal(idxPerf.data.liveBanner, null);
   const twitchRow = idxPerf.data.champions.find((c) => c.id === 'twitch');
-  const kayleRow = idxPerf.data.champions.find((c) => c.id === 'kayle');
+  const braumRow = idxPerf.data.champions.find((c) => c.id === 'braum');
   assert.equal(
     twitchRow?.comboLineText,
     '万用瞄准镜洲际火炮流 · 双修法转物无限叠攻流',
     '多黑科技英雄卡片中间行应按点号分隔拼接全部流派名'
   );
-  assert.equal(kayleRow?.comboLineText, '', '无黑科技英雄卡片不应生成中间占位文案');
+  assert.equal(braumRow?.comboLineText, '', '无黑科技英雄卡片不应生成中间占位文案');
 
   const augPerf = mountPage('miniprogram/pages/augments/index.ts');
   augPerf.onLoad();
@@ -2053,7 +2053,7 @@ async function run() {
   assert.equal(asheDetail.data.viewMode, 'global', '英雄详情页应支持从「套路黑科技」切换至「常规推荐」');
 
   const noComboDetail = mountPage('miniprogram/pages/champion-detail/index.ts');
-  noComboDetail.onLoad({ id: 'kayle', mode: 'combos' });
+  noComboDetail.onLoad({ id: 'braum', mode: 'combos' });
   assert.equal(noComboDetail.data.heroCombos.length, 0);
   assert.equal(
     noComboDetail.data.viewMode,
@@ -2066,7 +2066,9 @@ async function run() {
   combosCheck.onLoad();
   const wfhCards = combosCheck.data.combos.filter((c) => c.name === '居家办公');
   const uniqueNameCard = combosCheck.data.combos.find((c) => c.name === '万用瞄准镜洲际火炮流');
-  assert.equal(wfhCards.length, 5);
+  assert.equal(wfhCards.length, 13, '严格符合「待在泉水不出门+全图/半全图远程技能攻击」定义的居家办公构筑应为 13 套');
+  const aniviaCombo = SEED_META_BUNDLE.combos.find((c) => c.id === 'combo_anivia_aram_archmage_aram_purist_cas');
+  assert.equal(aniviaCombo?.name, '邪修屯兵一波流', '艾尼维亚二塔卡兵构筑应独立命名为邪修屯兵一波流');
   assert.ok(wfhCards.every((c) => c.coreDistinctionText.length > 0), '同名流派卡片必须在标题旁展示核心海克斯区分标签');
   assert.equal(uniqueNameCard?.coreDistinctionText, '', '唯一名称的流派卡片不应冗余展示区分标签');
 
@@ -2123,6 +2125,14 @@ async function run() {
     'drmundo',
     'soraka',
     'skarner',
+    'senna',
+    'gangplank',
+    'ezreal',
+    'teemo',
+    'jinx',
+    'karthus',
+    'draven',
+    'anivia',
   ]) {
     const heroPage = mountPage('miniprogram/pages/champion-detail/index.ts');
     heroPage.onLoad({ id: hid });
