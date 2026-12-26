@@ -3,7 +3,11 @@ import { getActiveChampions } from '../../services/dataService';
 import { searchChampions } from '../../services/search';
 import type { Champion, RoleType } from '../../types/index';
 
-interface ChampionView extends Champion {
+interface ChampionView {
+  id: string;
+  title: string;
+  tier: Champion['tier'];
+  roles: RoleType[];
   avatarUrl: string;
 }
 
@@ -63,7 +67,10 @@ Component({
         return (b.winRate ?? -1) - (a.winRate ?? -1);
       });
       const views: ChampionView[] = matched.map((c) => ({
-        ...c,
+        id: c.id,
+        title: c.title,
+        tier: c.tier,
+        roles: c.roles,
         avatarUrl: getChampionAvatarUrl(c.ddragonKey),
       }));
       this.setData({ query, activeRole, list: views });

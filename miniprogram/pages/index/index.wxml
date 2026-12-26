@@ -121,7 +121,7 @@
   </view>
 
   <!-- 强度榜模式 -->
-  <view hidden="{{viewMode !== 'tier'}}">
+  <view wx:if="{{viewMode === 'tier'}}">
     <view
       class="hex-card champ-row {{item.isCompareSelected ? 'champ-selected' : ''}}"
       hover-class="hex-card-hover"
@@ -159,7 +159,7 @@
   </view>
 
   <!-- 极速网格模式 -->
-  <view hidden="{{viewMode !== 'grid'}}">
+  <view wx:elif="{{viewMode === 'grid'}}">
     <view class="champ-grid">
       <view
         class="grid-card {{item.isCompareSelected ? 'champ-selected' : ''}}"

@@ -631,12 +631,17 @@ export function computeLiveCompanion(
   };
 }
 
+export type RollComparisonHero = Pick<
+  Champion,
+  'id' | 'title' | 'tier' | 'roles' | 'winRate' | 'funIndex'
+>;
+
 /**
  * 3. 摇骰子英雄对比 + 阵容体检引擎
  */
 export function analyzeRollComparison(
-  candidates: Champion[],
-  allies: Champion[]
+  candidates: RollComparisonHero[],
+  allies: RollComparisonHero[]
 ): {
   bestPickId: string;
   bestPickReason: string;

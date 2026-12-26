@@ -332,11 +332,14 @@
 
 .role-scroll {
   flex: 1;
+  min-width: 0;
+  width: 0;
   margin: 0;
 }
 
 .view-toggle {
   display: flex;
+  flex-shrink: 0;
   background: #0F1D35;
   border-radius: 12rpx;
   padding: 4rpx;

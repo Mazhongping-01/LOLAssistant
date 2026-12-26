@@ -925,8 +925,10 @@ async function run() {
       ...def,
       data: structuredClone(def.data || {}),
       setDataCount: 0,
+      lastPatch: null,
       setData(patch, cb) {
         this.setDataCount += 1;
+        this.lastPatch = patch;
         Object.assign(this.data, patch);
         if (typeof cb === 'function') cb();
       },
@@ -1058,11 +1060,46 @@ async function run() {
   idxPerf.onShow();
   idxPerf.onShow();
   assert.equal(idxPerf.setDataCount, 1, '首页无数据变化反复切 Tab 应保持 0 冗余 setData');
+  const firstIndexBytes = Buffer.byteLength(JSON.stringify(idxPerf.lastPatch), 'utf8');
+  assert.ok(
+    firstIndexBytes < 120 * 1024,
+    `首页首屏 setData 负载应精简在 120KB 以内（实测 ${(firstIndexBytes / 1024).toFixed(1)}KB）`
+  );
+  assert.equal(
+    'recommendedAugments' in idxPerf.data.champions[0],
+    false,
+    '首页列表项不应携带详情页专属大字段 recommendedAugments'
+  );
   assert.equal(idxPerf.data.liveBanner?.championId, 'brand');
   clearLiveSession();
   idxPerf.onShow();
   assert.equal(idxPerf.setDataCount, 2, '底层实时会话清空后切回首页必须立即更新');
+  assert.equal(
+    'champions' in idxPerf.lastPatch,
+    false,
+    '仅实时对局横幅变化时不应重传 173 名英雄主列表'
+  );
   assert.equal(idxPerf.data.liveBanner, null);
+
+  // 连续进入多名英雄详情页更新最近浏览再返回首页：增量更新 quickChampions，零重传主列表且英雄列表不丢失
+  for (const hid of ['vex', 'ryze', 'ahri', 'kassadin', 'xinzhao', 'belveth']) {
+    const navDetail = mountPage('miniprogram/pages/champion-detail/index.ts');
+    navDetail.onLoad({ id: hid });
+    idxPerf.onShow();
+    assert.equal(
+      'champions' in idxPerf.lastPatch,
+      false,
+      `从英雄详情(${hid})返回首页更新最近浏览时不应重传 champions 主列表`
+    );
+    assert.ok(idxPerf.data.champions.length >= 170, '返回首页后英雄主列表必须完整保留');
+  }
+  assert.equal(idxPerf.data.quickChampions.find((q) => !q.isFavorite)?.id, 'belveth');
+
+  // 防异常空表锁死自愈：无搜索/筛选时若视图列表意外为空，下次 onShow 必须自动恢复全量英雄
+  idxPerf.data.champions = [];
+  idxPerf.onShow();
+  assert.equal('champions' in idxPerf.lastPatch, true, '异常空列表状态下切回首页应自动重刷主列表');
+  assert.ok(idxPerf.data.champions.length >= 170, '自愈刷新后应完整恢复 173 名英雄');
   const twitchRow = idxPerf.data.champions.find((c) => c.id === 'twitch');
   const braumRow = idxPerf.data.champions.find((c) => c.id === 'braum');
   assert.equal(
@@ -1149,12 +1186,19 @@ async function run() {
   const pickerInst = {
     ...pickerDef.methods,
     data: structuredClone(pickerDef.data || {}),
+    lastPatch: null,
     setData(patch) {
+      this.lastPatch = patch;
       Object.assign(this.data, patch);
     },
     triggerEvent() {},
   };
   pickerDef.observers.visible.call(pickerInst, true);
+  const pickerBytes = Buffer.byteLength(JSON.stringify(pickerInst.lastPatch), 'utf8');
+  assert.ok(
+    pickerBytes < 60 * 1024,
+    `champion-picker 单次 setData 负载应精简在 60KB 以内（实测 ${(pickerBytes / 1024).toFixed(1)}KB）`
+  );
   assert.ok(pickerInst.data.list.length >= 170, '打开选英雄弹窗应加载全量 173 位英雄');
   assert.equal(pickerInst.data.list[0].tier, 'T0', '选英雄弹窗首屏应优先置顶 T0 强势英雄');
   pickerInst.onSelectRole({ currentTarget: { dataset: { role: 'mage' } } });

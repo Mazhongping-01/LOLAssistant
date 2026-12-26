@@ -21,7 +21,19 @@ import type { Champion, RoleType } from '../../types/index';
 import { triggerTapHaptic } from '../../utils/haptics';
 import { syncCustomTabBar } from '../../utils/tabBar';
 
-interface ChampionItemView extends Champion {
+interface ChampionItemView {
+  id: string;
+  title: string;
+  name: string;
+  tier: Champion['tier'];
+  roles: RoleType[];
+  winRate: number | null;
+  funIndex: number | null;
+  difficulty: Champion['difficulty'];
+  aramBuff: {
+    damageDealt: string;
+    damageTaken: string;
+  };
   avatarUrl: string;
   roleText: string;
   comboLineText: string;
@@ -118,7 +130,7 @@ Page({
     const activeComboSig = activeCombos.map((c) => `${c.id}:${c.name}`).join('|');
     const { query, activeRole, compareMode, compareIds, allyIds } = this.data;
 
-    const nextSig = JSON.stringify([
+    const nextListSig = JSON.stringify([
       bundle.patchVersion,
       bundle.updatedAt,
       bundle.champions.length,
@@ -128,42 +140,48 @@ Page({
       activeRole,
       compareMode,
       compareIds,
+    ]);
+
+    const nextAuxSig = JSON.stringify([
+      bundle.patchVersion,
+      bundle.updatedAt,
+      bundle.champions.length,
+      activeComboSig,
+      removedSig,
+      compareMode,
+      compareIds,
       allyIds,
       quickRaw.map((q) => `${q.championId}:${q.isFavorite ? 1 : 0}`),
       session,
     ]);
 
-    if (!force && (this as any)._lastRenderSig === nextSig) {
+    const hasUnexpectedEmptyList =
+      !query &&
+      activeRole === 'all' &&
+      bundle.champions.length > 0 &&
+      (!Array.isArray(this.data.champions) || this.data.champions.length === 0);
+
+    const needListUpdate =
+      force || hasUnexpectedEmptyList || (this as any)._lastListSig !== nextListSig;
+    const needAuxUpdate = force || (this as any)._lastAuxSig !== nextAuxSig;
+
+    if (!needListUpdate && !needAuxUpdate) {
       return;
     }
-    (this as any)._lastRenderSig = nextSig;
 
     const all = getActiveChampions();
     const champMap = new Map(all.map((c) => [c.id, c]));
-    const allAugs = getAllAugments();
-    const augMap = new Map(allAugs.map((a) => [a.id, a]));
-
-    let filtered = searchChampions(all, query);
-    if (activeRole !== 'all') {
-      filtered = filtered.filter((c) => c.roles.includes(activeRole));
-    }
-
-    const tierOrder: Record<string, number> = { T0: 0, T1: 1, T2: 2, T3: 3 };
-    filtered.sort((a, b) => {
-      if (tierOrder[a.tier] !== tierOrder[b.tier]) {
-        return tierOrder[a.tier] - tierOrder[b.tier];
-      }
-      return (b.winRate ?? -1) - (a.winRate ?? -1);
-    });
 
     const comboNamesByChampId = new Map<string, string[]>();
-    for (const combo of activeCombos) {
-      for (const cid of combo.championIds || []) {
-        const list = comboNamesByChampId.get(cid);
-        if (list) {
-          if (!list.includes(combo.name)) list.push(combo.name);
-        } else {
-          comboNamesByChampId.set(cid, [combo.name]);
+    if (needListUpdate || compareIds.length > 0 || allyIds.length > 0) {
+      for (const combo of activeCombos) {
+        for (const cid of combo.championIds || []) {
+          const list = comboNamesByChampId.get(cid);
+          if (list) {
+            if (!list.includes(combo.name)) list.push(combo.name);
+          } else {
+            comboNamesByChampId.set(cid, [combo.name]);
+          }
         }
       }
     }
@@ -179,7 +197,18 @@ Page({
         : 'low';
       const comboNames = comboNamesByChampId.get(c.id) || [];
       return {
-        ...c,
+        id: c.id,
+        title: c.title,
+        name: c.name,
+        tier: c.tier,
+        roles: c.roles,
+        winRate: c.winRate,
+        funIndex: c.funIndex,
+        difficulty: c.difficulty,
+        aramBuff: {
+          damageDealt: c.aramBuff.damageDealt,
+          damageTaken: c.aramBuff.damageTaken,
+        },
         avatarUrl: getChampionAvatarUrl(c.ddragonKey),
         roleText: c.roles.map((r) => safeEnumLabel(ROLE_LABELS, r)).join(' / '),
         comboLineText: comboNames.join(' · '),
@@ -190,76 +219,106 @@ Page({
       };
     };
 
-    const champions: ChampionItemView[] = filtered.map((c) => toView(c, compareIds.includes(c.id)));
+    const patch: Record<string, any> = {};
 
-    const quickChampions: QuickChampionView[] = quickRaw
-      .map((q) => {
-        const ch = champMap.get(q.championId);
-        if (!ch) return null;
-        return {
-          id: ch.id,
-          title: ch.title,
-          avatarUrl: getChampionAvatarUrl(ch.ddragonKey),
-          isFavorite: q.isFavorite,
-          isCompareSelected: compareIds.includes(ch.id),
-        };
-      })
-      .filter((x): x is QuickChampionView => Boolean(x));
-
-    let liveBanner: LiveBannerView | null = null;
-    if (session && session.championId) {
-      const liveChamp = champMap.get(session.championId);
-      const activeAugIds = (session.ownedAugmentIds || []).filter(Boolean);
-      const augNames = activeAugIds.map((id) => augMap.get(id)?.name).filter(Boolean);
-      if (liveChamp && (activeAugIds.length > 0 || (session.enemyComps && session.enemyComps.length > 0))) {
-        const liveComp = computeLiveCompanion(
-          liveChamp,
-          activeAugIds,
-          session.enemyComps || [],
-          allAugs,
-          getItemMap(),
-          activeCombos
-        );
-        liveBanner = {
-          championId: liveChamp.id,
-          title: liveChamp.title,
-          avatarUrl: getChampionAvatarUrl(liveChamp.ddragonKey),
-          augmentIdsParam: activeAugIds.join(','),
-          itemIdsParam: liveComp.morphedBuild.coreItemIds.join(','),
-          summaryText:
-            augNames.length > 0
-              ? `已选 ${augNames.length} 张：${augNames.join(' · ')}`
-              : `已针对 ${session.enemyComps.length} 类敌方体系实时变阵`,
-        };
+    if (needListUpdate) {
+      let filtered = searchChampions(all, query);
+      if (activeRole !== 'all') {
+        filtered = filtered.filter((c) => c.roles.includes(activeRole));
       }
+
+      const tierOrder: Record<string, number> = { T0: 0, T1: 1, T2: 2, T3: 3 };
+      filtered.sort((a, b) => {
+        if (tierOrder[a.tier] !== tierOrder[b.tier]) {
+          return tierOrder[a.tier] - tierOrder[b.tier];
+        }
+        return (b.winRate ?? -1) - (a.winRate ?? -1);
+      });
+
+      patch.patchVersion = bundle.patchVersion;
+      patch.updatedAt = bundle.updatedAt;
+      patch.updatedAtShort = String(bundle.updatedAt || '').replace(/\s*UTC\+8\s*$/i, '');
+      patch.champions = filtered.map((c) => toView(c, compareIds.includes(c.id)));
     }
 
-    const compareList: ChampionItemView[] = compareIds
-      .map((id) => champMap.get(id))
-      .filter((c): c is Champion => Boolean(c))
-      .map((c) => toView(c, true));
+    if (needAuxUpdate) {
+      const quickChampions: QuickChampionView[] = quickRaw
+        .map((q) => {
+          const ch = champMap.get(q.championId);
+          if (!ch) return null;
+          return {
+            id: ch.id,
+            title: ch.title,
+            avatarUrl: getChampionAvatarUrl(ch.ddragonKey),
+            isFavorite: q.isFavorite,
+            isCompareSelected: compareIds.includes(ch.id),
+          };
+        })
+        .filter((x): x is QuickChampionView => Boolean(x));
 
-    const allyList: ChampionItemView[] = allyIds
-      .map((id) => champMap.get(id))
-      .filter((c): c is Champion => Boolean(c))
-      .map((c) => toView(c, false));
+      let liveBanner: LiveBannerView | null = null;
+      if (session && session.championId) {
+        const allAugs = getAllAugments();
+        const augMap = new Map(allAugs.map((a) => [a.id, a]));
+        const liveChamp = champMap.get(session.championId);
+        const activeAugIds = (session.ownedAugmentIds || []).filter(Boolean);
+        const augNames = activeAugIds.map((id) => augMap.get(id)?.name).filter(Boolean);
+        if (
+          liveChamp &&
+          (activeAugIds.length > 0 || (session.enemyComps && session.enemyComps.length > 0))
+        ) {
+          const liveComp = computeLiveCompanion(
+            liveChamp,
+            activeAugIds,
+            session.enemyComps || [],
+            allAugs,
+            getItemMap(),
+            activeCombos
+          );
+          liveBanner = {
+            championId: liveChamp.id,
+            title: liveChamp.title,
+            avatarUrl: getChampionAvatarUrl(liveChamp.ddragonKey),
+            augmentIdsParam: activeAugIds.join(','),
+            itemIdsParam: liveComp.morphedBuild.coreItemIds.join(','),
+            summaryText:
+              augNames.length > 0
+                ? `已选 ${augNames.length} 张：${augNames.join(' · ')}`
+                : `已针对 ${session.enemyComps.length} 类敌方体系实时变阵`,
+          };
+        }
+      }
 
-    const compareResult =
-      compareList.length >= 2
-        ? analyzeRollComparison(compareList, allyList)
-        : this.data.compareResult;
+      const compareList: ChampionItemView[] = compareIds
+        .map((id) => champMap.get(id))
+        .filter((c): c is Champion => Boolean(c))
+        .map((c) => toView(c, true));
 
-    this.setData({
-      patchVersion: bundle.patchVersion,
-      updatedAt: bundle.updatedAt,
-      updatedAtShort: String(bundle.updatedAt || '').replace(/\s*UTC\+8\s*$/i, ''),
-      champions,
-      quickChampions,
-      liveBanner,
-      compareList,
-      allyList,
-      compareResult,
-    });
+      const allyList: ChampionItemView[] = allyIds
+        .map((id) => champMap.get(id))
+        .filter((c): c is Champion => Boolean(c))
+        .map((c) => toView(c, false));
+
+      const compareResult =
+        compareList.length >= 2
+          ? analyzeRollComparison(compareList, allyList)
+          : this.data.compareResult;
+
+      patch.quickChampions = quickChampions;
+      patch.liveBanner = liveBanner;
+      patch.compareList = compareList;
+      patch.allyList = allyList;
+      patch.compareResult = compareResult;
+    }
+
+    if (needListUpdate) {
+      (this as any)._lastListSig = nextListSig;
+    }
+    if (needAuxUpdate) {
+      (this as any)._lastAuxSig = nextAuxSig;
+    }
+
+    this.setData(patch);
   },
 
   onResumeLiveMatch(e?: WechatMiniprogram.TouchEvent<{ id?: string }>) {
