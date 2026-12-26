@@ -122,6 +122,10 @@ async function run() {
     assert.ok(!/wx:key="[^"]+\.[^"]+"/.test(content), `${rel} 存在嵌套路径 wx:key`);
     assert.ok(!/(?:catchtap|bindtap)=""/.test(content), `${rel} 存在空字符串事件绑定`);
     assert.ok(!/<block\b[^>]*\bhidden=/.test(content), `${rel} 禁止在虚拟标签 <block> 上使用 hidden 属性`);
+    assert.ok(
+      !/<text\b[^>]*>\s*\n/.test(content),
+      `${rel} 的 <text> 标签内部禁止紧跟换行缩进（微信小程序 <text> 会将首行换行渲染为空行导致顶部大片留白）`
+    );
 
     const localWxssPath = wf.replace(/\.wxml$/, '.wxss');
     const localTsPath = wf.replace(/\.wxml$/, '.ts');

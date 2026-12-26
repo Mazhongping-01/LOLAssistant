@@ -52,18 +52,14 @@
       <view class="sub-top">
         <text class="sub-champ">{{item.championHint || '未指定英雄'}}</text>
         <view class="sub-badges">
-          <text class="sub-conf" wx:if="{{item.confidenceScore !== undefined}}">
-            🎯 置信度 {{item.confidenceScore}} 分
-          </text>
+          <text class="sub-conf" wx:if="{{item.confidenceScore !== undefined}}">🎯 置信度 {{item.confidenceScore}} 分</text>
           <text class="sub-status status-{{item.status}}">{{item.status}}</text>
         </view>
       </view>
       <text class="sub-time">{{item.createdAt}}</text>
 
       <view class="sub-risk-box" wx:if="{{item.scoreBreakdownText || item.similarTargetId || (item.riskFlags && item.riskFlags.length > 0)}}">
-        <text class="sub-similar-line" wx:if="{{item.similarTargetId}}">
-          🔗 检测到与现有【{{item.similarTargetName || item.similarTargetId}}】近似（相似度 {{item.similarityScore || 60}}%），可并入原卡吸收备选装或独立建卡
-        </text>
+        <text class="sub-similar-line" wx:if="{{item.similarTargetId}}">🔗 检测到与现有【{{item.similarTargetName || item.similarTargetId}}】近似（相似度 {{item.similarityScore || 60}}%），可并入原卡吸收备选装或独立建卡</text>
         <text class="sub-breakdown" wx:if="{{item.scoreBreakdownText}}">{{item.scoreBreakdownText}}</text>
         <view class="sub-risk-tags" wx:if="{{item.riskFlags && item.riskFlags.length > 0}}">
           <text class="sub-risk-tag" wx:for="{{item.riskFlags}}" wx:for-item="rf" wx:key="*this">⚠️ {{rf}}</text>

@@ -71,9 +71,7 @@
         wx:for="{{item.coreAugments}}"
         wx:for-item="aug"
         wx:key="id"
-      >
-        {{tierLabels[aug.tier]}} · {{aug.name}}
-      </text>
+      >{{tierLabels[aug.tier]}} · {{aug.name}}</text>
     </view>
 
     <!-- 次选补强海克斯 -->

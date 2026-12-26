@@ -17,9 +17,7 @@
     </view>
 
     <view class="sync-row">
-      <text class="sync-info">
-        {{cloudEnabled ? '☁️ 云开发已连接' : '📦 本地内置模式'}} · v{{patchVersion}} · 下架阈值 踩-赞>{{netDislikesThreshold}}
-      </text>
+      <text class="sync-info">{{cloudEnabled ? '☁️ 云开发已连接' : '📦 本地内置模式'}} · v{{patchVersion}} · 下架阈值 踩-赞>{{netDislikesThreshold}}</text>
       <text class="sync-btn" bindtap="onForceSync">刷新数据</text>
     </view>
   </view>
@@ -85,9 +83,7 @@
           <view>
             <view class="m-title-row">
               <text class="m-champ">{{item.champTitle}}</text>
-              <text class="m-res {{item.result === 'win' ? 'res-win' : 'res-loss'}}">
-                {{item.result === 'win' ? '胜利' : '惜败'}}
-              </text>
+              <text class="m-res {{item.result === 'win' ? 'res-win' : 'res-loss'}}">{{item.result === 'win' ? '胜利' : '惜败'}}</text>
               <text class="m-fun-badge">{{item.funTitle}}</text>
             </view>
             <text class="m-kda">KDA {{item.kills}} / {{item.deaths}} / {{item.assists}} · {{item.timeText}}</text>

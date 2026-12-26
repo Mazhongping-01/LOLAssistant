@@ -515,9 +515,13 @@
 }
 
 .hc-aug-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 21rpx;
+  line-height: 1.3;
   font-weight: 700;
-  padding: 6rpx 14rpx;
+  padding: 8rpx 16rpx;
   border-radius: 10rpx;
   border: 1rpx solid;
 }
