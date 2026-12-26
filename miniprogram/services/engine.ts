@@ -22,7 +22,7 @@ const ENEMY_COUNTER_AUGMENTS: Record<EnemyCompTag, { ids: string[]; bonus: numbe
     reason: '🎯 针对本局敌方【多坦克前排】提供强力融肉/削抗',
   },
   assassins: {
-    ids: ['cant_touch_this', 'flashy', 'celestial_body', 'goliath', 'blade_waltz', 'adamant'],
+    ids: ['cant_touch_this', 'flashy', 'celestial_body', 'goliath', 'blade_waltz', 'courageofthe_colossus'],
     bonus: 11,
     reason: '🛡️ 针对本局敌方【多刺客爆发】提供关键容错与反制',
   },
@@ -32,7 +32,7 @@ const ENEMY_COUNTER_AUGMENTS: Record<EnemyCompTag, { ids: string[]; bonus: numbe
     reason: '💥 针对本局敌方【多脆皮/长手】大幅强化秒杀爆发',
   },
   healing: {
-    ids: ['infernal_conduit', 'erosion', 'culling', 'its_killing_time'],
+    ids: ['infernal_conduit', 'erosion', 'giant_slayer', 'its_killing_time'],
     bonus: 9,
     reason: '🩸 针对本局敌方【强回复奶妈】高频压血线并保持重伤覆盖',
   },
@@ -56,7 +56,8 @@ export function evaluateAugmentDecision(
   candidateIds: string[],
   ownedAugmentIds: string[],
   allAugments: Augment[],
-  enemyComps: EnemyCompTag[] = []
+  enemyComps: EnemyCompTag[] = [],
+  activeCombos: ComboBuild[] = []
 ): DecisionEvaluation {
   const augMap = new Map(allAugments.map((a) => [a.id, a]));
   const ownedAugments = ownedAugmentIds
@@ -66,11 +67,26 @@ export function evaluateAugmentDecision(
   const candidates = candidateIds
     .map((id) => augMap.get(id))
     .filter((a): a is Augment => Boolean(a));
+  const heroCombos = champion
+    ? activeCombos.filter((cb) => (cb.championIds || []).includes(champion.id))
+    : [];
 
   const scored: DecisionOptionScore[] = candidates.map((aug) => {
     let score = Math.round(aug.baseScore * 0.65);
     const reasons: string[] = [];
     const synergyMatches: string[] = [];
+    const completingCombo = heroCombos.find(
+      (cb) =>
+        (cb.coreAugmentIds || []).includes(aug.id) &&
+        (cb.coreAugmentIds || []).some((cid) => cid !== aug.id && ownedAugmentIds.includes(cid))
+    );
+    const starterCoreCombo = heroCombos.find((cb) => (cb.coreAugmentIds || []).includes(aug.id));
+    const readyBonusCombo = heroCombos.find(
+      (cb) =>
+        (cb.bonusAugmentIds || []).includes(aug.id) &&
+        (cb.coreAugmentIds || []).length > 0 &&
+        (cb.coreAugmentIds || []).every((cid) => ownedAugmentIds.includes(cid))
+    );
 
     // 1) 英雄专属推荐加分
     if (champion) {
@@ -81,12 +97,18 @@ export function evaluateAugmentDecision(
           exactRec.priority === 'S+' ? 34 : exactRec.priority === 'S' ? 26 : exactRec.priority === 'A' ? 18 : 10;
         score += bonus;
         reasons.push(`${champion.title}专属 ${exactRec.priority} 级：${exactRec.reason}`);
+      } else if (starterCoreCombo) {
+        score += 22;
+        reasons.push(`★ ${champion.title}【${starterCoreCombo.name}】核心质变海克斯`);
       } else if (aug.bestChampionIds.includes(champion.id)) {
         score += 22;
         reasons.push(`高度契合 ${champion.title} 核心机制`);
       } else if (champion.roles.some((r) => aug.bestRoles.includes(r))) {
         score += 12;
         reasons.push(`符合 ${champion.title} 职业定位`);
+      } else if (readyBonusCombo) {
+        score += 14;
+        reasons.push(`契合已激活【${readyBonusCombo.name}】体系补强`);
       } else {
         score -= 8;
         reasons.push(`与 ${champion.title} 常规机制契合度一般`);
@@ -97,6 +119,13 @@ export function evaluateAugmentDecision(
     }
 
     // 2) 与已拿海克斯的化学反应联动加分
+    if (completingCombo) {
+      score += 22;
+      reasons.push(`⚡ 凑齐【${completingCombo.name}】核心海克斯组合`);
+    } else if (readyBonusCombo) {
+      score += 12;
+      reasons.push(`⚡ 放大已成型【${readyBonusCombo.name}】体系上限`);
+    }
     for (const owned of ownedAugments) {
       if (aug.synergyAugmentIds.includes(owned.id) || owned.synergyAugmentIds.includes(aug.id)) {
         score += 14;
@@ -214,12 +243,14 @@ export function computeLiveCompanion(
   ownedAugmentIds: string[],
   enemyComps: EnemyCompTag[],
   allAugments: Augment[],
-  _allItems: Record<string, ItemInfo>
+  _allItems: Record<string, ItemInfo>,
+  activeCombos: ComboBuild[] = []
 ): LiveCompanionResult {
   const augMap = new Map(allAugments.map((a) => [a.id, a]));
   const ownedAugments = ownedAugmentIds
     .map((id) => augMap.get(id))
     .filter((a): a is Augment => Boolean(a));
+  const heroCombos = activeCombos.filter((cb) => (cb.championIds || []).includes(champion.id));
 
   // ① 重算下一轮推荐海克斯
   const candidateNext: LiveCompanionResult['nextRecommendedAugments'] = [];
@@ -243,6 +274,31 @@ export function computeLiveCompanion(
       score += 68;
     } else if (champion.roles.some((r) => aug.bestRoles.includes(r))) {
       score += 52;
+    }
+
+    // 黑科技流派核心待追与成型补强加分
+    const chaseCoreCombo = heroCombos.find(
+      (cb) =>
+        (cb.coreAugmentIds || []).includes(aug.id) &&
+        (cb.coreAugmentIds || []).some((cid) => cid !== aug.id && ownedAugmentIds.includes(cid))
+    );
+    const readyBonusCombo = heroCombos.find(
+      (cb) =>
+        (cb.bonusAugmentIds || []).includes(aug.id) &&
+        (cb.coreAugmentIds || []).length > 0 &&
+        (cb.coreAugmentIds || []).every((cid) => ownedAugmentIds.includes(cid))
+    );
+    const starterCoreCombo = heroCombos.find((cb) => (cb.coreAugmentIds || []).includes(aug.id));
+    if (chaseCoreCombo) {
+      score = Math.max(score, 68) + 26;
+      synergyTags.push(`⚡ 【${chaseCoreCombo.name}】核心待追`);
+      reason = chaseCoreCombo.subtitle;
+    } else if (readyBonusCombo) {
+      score = Math.max(score, 62) + 18;
+      synergyTags.push(`⚡ 【${readyBonusCombo.name}】补强`);
+    } else if (starterCoreCombo && score < 70) {
+      score = 72;
+      reason = `【${starterCoreCombo.name}】核心：${starterCoreCombo.subtitle}`;
     }
 
     // 已拿海克斯联动加分
@@ -297,52 +353,245 @@ export function computeLiveCompanion(
   const patchNotes: string[] = [];
   const counterNotes: string[] = [];
 
+  // 识别当前出装路线的真实属性底色（优先依据当前激活的黑科技体系或基准出装的实际装备属性，避免双定位英雄混出四不像）
+  const ownedIdSet = new Set(ownedAugmentIds);
+  const fullReadyCombos = heroCombos
+    .filter(
+      (cb) =>
+        (cb.coreAugmentIds || []).length > 0 &&
+        (cb.coreAugmentIds || []).every((cid) => ownedIdSet.has(cid))
+    )
+    .sort((a, b) => {
+      if (b.coreAugmentIds.length !== a.coreAugmentIds.length) {
+        return b.coreAugmentIds.length - a.coreAugmentIds.length;
+      }
+      const bonusA = (a.bonusAugmentIds || []).filter((id) => ownedIdSet.has(id)).length;
+      const bonusB = (b.bonusAugmentIds || []).filter((id) => ownedIdSet.has(id)).length;
+      return bonusB - bonusA;
+    });
+  const matchedFullCombo = fullReadyCombos[0] || null;
+  const activeSkeletonItemIds = matchedFullCombo
+    ? (matchedFullCombo.coreItemIds || []).filter((iid) => Boolean(_allItems[iid]))
+    : baseBuild
+    ? baseBuild.coreItemIds
+    : [];
+
+  const hasAdToAp = ownedIdSet.has('adapt');
+  const hasApToAd = ownedIdSet.has('esc_apade');
+  const hasDrawSword =
+    ownedIdSet.has('draw_your_sword') || ownedIdSet.has('aram_draw_your_sword');
+  const baseCoreItems = activeSkeletonItemIds
+    .map((iid) => _allItems[iid])
+    .filter(Boolean);
+  const baseItemTexts = baseCoreItems
+    .map((it) => `${it.name} ${it.category || ''} ${it.desc || ''}`)
+    .join(' ');
+  const hasBaseItems = baseCoreItems.length > 0;
+  const primaryRole = champion.roles[0];
+
+  const profileAp =
+    hasAdToAp ||
+    (!hasApToAd &&
+      (hasBaseItems ? /法术强度|法术穿透/.test(baseItemTexts) : primaryRole === 'mage'));
+  const profileAd =
+    hasApToAd ||
+    (hasBaseItems
+      ? /攻击力|穿甲|护甲穿透|暴击几率/.test(baseItemTexts)
+      : primaryRole === 'marksman' || primaryRole === 'assassin' || primaryRole === 'fighter');
+  const profileTank = hasBaseItems
+    ? /心之钢|无终恨意|日炎|璀璨回响|狂徒|兰顿|自然之力|败魔|贾修|冰心|反甲|绿甲/.test(baseItemTexts) ||
+      (!profileAp && !profileAd && primaryRole === 'tank')
+    : primaryRole === 'tank';
+  const profileHealShield =
+    ownedIdSet.has('sonata') ||
+    ownedIdSet.has('upgrade_sword_of_blossom') ||
+    (hasBaseItems ? /治疗和护盾强度|软辅|群体回血/.test(baseItemTexts) : primaryRole === 'support');
+
+  const isItemCompatibleWithChampion = (itemId: string, force?: boolean): boolean => {
+    // 官方机制硬互斥：【亮出你的剑】变为近战后不可搭配远程专属【卢安娜的飓风 (3085)】
+    if (hasDrawSword && itemId === '3085') return false;
+    if (force) return true;
+    const it = _allItems[itemId];
+    if (!it) return false;
+    // 无尽之刃对拥有【珠光护手 / 珠光手镯 / 易损】的法系暴击流同样合法生效
+    if (
+      itemId === '3031' &&
+      (ownedIdSet.has('jeweled_gauntlet') ||
+        ownedIdSet.has('jeweled_bracelet') ||
+        ownedIdSet.has('vulnerability'))
+    ) {
+      return true;
+    }
+    const text = `${it.name} ${it.category || ''} ${it.desc || ''}`;
+    const isHealShieldGear = /^(6617|3504|6616|6621|3222|3107|124011)$/.test(itemId);
+    if (isHealShieldGear) return profileHealShield;
+    const isHeavyTankGear = /^(3084|2502|3068|6664|3143|4401|6665|3119|3075)$/.test(itemId);
+    if (isHeavyTankGear) return profileTank;
+    const hasApStat = /法术强度|法术穿透/.test(text) && !/攻击力/.test(text);
+    const hasAdStat = /攻击力|穿甲|护甲穿透/.test(text) && !/法术强度/.test(text);
+    if (hasApStat && !profileAp) return false;
+    if (hasAdStat && !profileAd) return false;
+    return true;
+  };
+
+  if (matchedFullCombo) {
+    const coreLabel = matchedFullCombo.coreAugmentIds
+      .map((id) => augMap.get(id)?.name || id)
+      .join(' + ');
+    patchNotes.push(`⚡ 已凑齐【${matchedFullCombo.name}（${coreLabel}）】核心，切换专属构筑`);
+  }
+
   for (const owned of ownedAugments) {
     if (owned.buildPatch) {
-      patchNotes.push(owned.buildPatch.note);
-      for (const itemId of owned.buildPatch.addItemIds) {
+      const matchedAddIds = owned.buildPatch.addItemIds.filter((iid) =>
+        isItemCompatibleWithChampion(iid, owned.buildPatch?.forceItems)
+      );
+      const effectiveAddIds = owned.buildPatch.forceItems
+        ? matchedAddIds
+        : matchedAddIds.slice(0, 2);
+      if (effectiveAddIds.length > 0 || owned.buildPatch.addItemIds.length === 0) {
+        patchNotes.push(owned.buildPatch.note);
+      }
+      for (const itemId of effectiveAddIds) {
         priorityItemIds.push(itemId);
       }
     }
   }
 
   // 针对敌方体系追加针对装提醒（优先级高于常规基准装，防止被截断）
-  const isAp = champion.roles.includes('mage') || champion.roles.includes('support');
-  const isAd = champion.roles.includes('marksman') || champion.roles.includes('assassin') || champion.roles.includes('fighter');
+  const counterItemIds: string[] = [];
+  const isAp = matchedFullCombo
+    ? profileAp
+    : champion.roles.includes('mage') || champion.roles.includes('support');
+  const isAd = matchedFullCombo
+    ? profileAd
+    : champion.roles.includes('marksman') ||
+      champion.roles.includes('assassin') ||
+      champion.roles.includes('fighter');
   if (enemyComps.includes('healing')) {
     const antiHealId = isAp ? '3165' : isAd ? '3033' : '3075';
-    priorityItemIds.push(antiHealId);
+    counterItemIds.push(antiHealId);
     counterNotes.push('针对敌方强回复体系：建议尽早补重伤装备（鬼书 / 凡性的提醒 / 反甲）');
   }
   if (enemyComps.includes('tanks')) {
     const antiTankId = isAp ? '6653' : '3036';
-    priorityItemIds.push(antiTankId);
+    counterItemIds.push(antiTankId);
     counterNotes.push('针对敌方多坦克前排：优先补百分比灼烧或高额穿透装');
   }
   if (enemyComps.includes('assassins') && isAp) {
-    priorityItemIds.push('3157');
+    counterItemIds.push('3157');
     counterNotes.push('针对敌方多刺客突进：建议二/三件提前补【中娅沙漏】保命');
   }
 
-  const mergedCoreItems = Array.from(
-    new Set<string>([...priorityItemIds, ...(baseBuild ? baseBuild.coreItemIds : [])])
-  ).slice(0, 5);
+  const mergedCoreItems = matchedFullCombo
+    ? Array.from(
+        new Set<string>([
+          ...counterItemIds,
+          ...activeSkeletonItemIds.filter((iid) => !hasDrawSword || iid !== '3085'),
+          ...priorityItemIds,
+        ])
+      ).slice(0, 5)
+    : Array.from(
+        new Set<string>([
+          ...priorityItemIds,
+          ...counterItemIds,
+          ...(baseBuild ? baseBuild.coreItemIds : []),
+        ])
+      ).slice(0, 5);
 
-  // ③ 动态重排锻体（Anvil）属性优先级
+  // ③ 动态重排锻体（Anvil）属性优先级（基于英雄出装推导基线 + 全部已选海克斯联动标注/新增）
   const anvilMap = new Map<string, AnvilStatRec>();
   for (const baseAnvil of champion.anvilPriorities) {
     anvilMap.set(baseAnvil.statKey, { ...baseAnvil, isDynamicBoost: false });
   }
 
+  const inferAnvilBoostsFromAugment = (
+    aug: Augment
+  ): Array<{ statKey: AnvilStatRec['statKey']; reason: string }> => {
+    if (aug.buildPatch?.anvilBoosts && aug.buildPatch.anvilBoosts.length > 0) {
+      return aug.buildPatch.anvilBoosts;
+    }
+    const txt = `${aug.name} ${aug.shortDesc || ''} ${aug.description || ''}`;
+    const inferred: Array<{ statKey: AnvilStatRec['statKey']; reason: string }> = [];
+    const pushUnique = (statKey: AnvilStatRec['statKey'], reason: string) => {
+      if (!inferred.some((x) => x.statKey === statKey)) {
+        inferred.push({ statKey, reason });
+      }
+    };
+    if (/暴击几率|暴击伤害|技能可以暴击|暴击/.test(txt)) {
+      pushUnique('crit', '触发暴击机制联动，锻体补暴击率/爆伤可放大收益');
+    }
+    if (/攻击速度|攻速|攻击特效|普攻触发/.test(txt)) {
+      pushUnique('attack_speed', '依赖高攻速/特效触发频率，锻体抢攻速收益倍增');
+    }
+    if (/法术强度|法强/.test(txt)) {
+      pushUnique('ap', '存在法强数值缩放或转化，锻体堆法强联动收益更高');
+    }
+    if (/攻击力/.test(txt)) {
+      pushUnique('ad', '存在攻击力缩放或转化，锻体补攻击力放大输出');
+    }
+    if (/技能急速|冷却缩减|减少.*冷却/.test(txt)) {
+      pushUnique('haste', '强化技能循环频率，锻体补急速进一步压缩真空期');
+    }
+    if (/最大生命值|生命值|体型/.test(txt)) {
+      pushUnique('health', '具备最大生命值加成或缩放机制，锻体补生命值收益更高');
+    }
+    if (/护甲(?!穿透)|魔法抗性|魔抗|双抗/.test(txt)) {
+      pushUnique('resist', '具备护甲/魔抗联动收益，锻体补双抗性价比极高');
+    }
+    if (/治疗和护盾|治疗量|护盾值|提供护盾|回复生命/.test(txt)) {
+      pushUnique('heal_shield', '强化治疗与护盾循环，锻体补治疗护盾强度放大团队续航');
+    }
+    if (/法术穿透|护甲穿透|穿甲|削减.*抗性/.test(txt)) {
+      pushUnique('penetration', '配合穿透/减抗机制，锻体补双穿直接打穿前排');
+    }
+    if (/全能吸血|生命偷取/.test(txt)) {
+      pushUnique('omnivamp', '配合吸血续航机制，锻体补全能吸血增强持续站撸能力');
+    }
+    if (/移动速度|移速/.test(txt) && inferred.length === 0) {
+      pushUnique('movespeed', '存在移速加成联动，锻体补移速放大机动与转化收益');
+    }
+    return inferred.slice(0, 2);
+  };
+
+  const boostSourcesByKey = new Map<string, { names: string[]; reason: string }>();
   for (const owned of ownedAugments) {
-    if (owned.buildPatch?.anvilBoosts) {
-      for (const boost of owned.buildPatch.anvilBoosts) {
-        anvilMap.set(boost.statKey, {
-          statKey: boost.statKey,
-          label: safeEnumLabel(ANVIL_STAT_LABELS, boost.statKey),
+    const boosts = inferAnvilBoostsFromAugment(owned);
+    for (const boost of boosts) {
+      const prev = boostSourcesByKey.get(boost.statKey);
+      if (prev) {
+        if (!prev.names.includes(owned.name)) prev.names.push(owned.name);
+      } else {
+        boostSourcesByKey.set(boost.statKey, { names: [owned.name], reason: boost.reason });
+      }
+    }
+  }
+
+  for (const [statKey, info] of boostSourcesByKey.entries()) {
+    const key = statKey as AnvilStatRec['statKey'];
+    const tag = `【${info.names.join(' / ')}联动】`;
+    anvilMap.set(key, {
+      statKey: key,
+      label: safeEnumLabel(ANVIL_STAT_LABELS, key),
+      tier: 'T1',
+      reason: `${tag}${info.reason}`,
+      isDynamicBoost: true,
+      boostType: 'augment',
+      boostLabel: '⚡ 海克斯联动',
+    });
+  }
+
+  if (matchedFullCombo) {
+    for (const comboAnv of matchedFullCombo.anvilPriorities || []) {
+      if (comboAnv.tier === 'T1') {
+        anvilMap.set(comboAnv.statKey, {
+          statKey: comboAnv.statKey,
+          label: safeEnumLabel(ANVIL_STAT_LABELS, comboAnv.statKey),
           tier: 'T1',
-          reason: `【${owned.name}联动】${boost.reason}`,
+          reason: `【${matchedFullCombo.name}】${comboAnv.reason}`,
           isDynamicBoost: true,
+          boostType: 'augment',
+          boostLabel: '⚡ 体系联动',
         });
       }
     }
@@ -350,6 +599,7 @@ export function computeLiveCompanion(
 
   if (enemyComps.includes('tanks')) {
     const existingPen = anvilMap.get('penetration');
+    const isBoth = existingPen?.boostType === 'augment';
     anvilMap.set('penetration', {
       statKey: 'penetration',
       label: ANVIL_STAT_LABELS.penetration,
@@ -358,6 +608,8 @@ export function computeLiveCompanion(
         ? `${existingPen.reason}（敌方多坦克，穿透升至最高优先级）`
         : '敌方多坦克前排，锻体优先抢双穿打肉',
       isDynamicBoost: true,
+      boostType: isBoth ? 'both' : 'counter',
+      boostLabel: isBoth ? '⚡ 联动 + 针对' : '🎯 阵容针对',
     });
   }
 
@@ -416,7 +668,8 @@ export function analyzeRollComparison(
 
   for (const c of candidates) {
     const wr = typeof c.winRate === 'number' && c.winRate > 0 ? c.winRate : 50;
-    let score = (tierScore[c.tier] || 10) + wr + c.funIndex * 2;
+    const funBonus = typeof c.funIndex === 'number' && c.funIndex > 0 ? c.funIndex * 2 : 0;
+    let score = (tierScore[c.tier] || 10) + wr + funBonus;
     if (allies.length >= 2 && !hasTank && c.roles.includes('tank')) score += 8;
     if (allies.length >= 2 && hasAp && !hasAd && c.roles.includes('marksman')) score += 6;
     if (score > bestScore) {
@@ -429,7 +682,11 @@ export function analyzeRollComparison(
     typeof bestChamp.winRate === 'number' && bestChamp.winRate > 0
       ? `胜率 ${bestChamp.winRate}%`
       : '胜率 暂无统计';
-  const bestPickReason = `${bestChamp.title} 当前版本 ${bestChamp.tier}（${wrText} · 爽感 ${bestChamp.funIndex}/5），综合赢面与黑科技上限最高。`;
+  const funText =
+    typeof bestChamp.funIndex === 'number' && bestChamp.funIndex > 0
+      ? ` · 爽感 ${bestChamp.funIndex}/5`
+      : '';
+  const bestPickReason = `${bestChamp.title} 当前版本 ${bestChamp.tier}（${wrText}${funText}），综合赢面更高。`;
   return {
     bestPickId: bestChamp.id,
     bestPickReason,

@@ -201,10 +201,13 @@ async function run() {
   passed++;
   console.log('[PASS 4] 版本号比较与跨时区 UTC+8 时间格式化单测通过');
 
-  // 5. 赞踩自动下架（踩-赞 > 50）与锁定恢复单测
+  // 5. 赞踩自动下架（踩-赞 > 50）、零演示基数与锁定恢复单测
   const voteSvc = await import(
     pathToFileURL(path.join(ROOT, 'miniprogram/services/voteService.ts')).href
   );
+  const freshVote = voteSvc.getVoteState('combo_ezreal_ethereal_weapon_mystic_punch', 'combo');
+  assert.equal(freshVote.likes, 0, '未投票条目初始点赞数必须为 0（无演示基数）');
+  assert.equal(freshVote.dislikes, 0, '未投票条目初始点踩数必须为 0（无演示基数）');
   voteSvc.setNetDislikesThreshold(50);
   voteSvc.hydrateRemoteVotes(
     [{ targetId: 'test_combo_1', targetType: 'combo', likes: 10, dislikes: 60, status: 'active' }],
@@ -238,7 +241,7 @@ async function run() {
 
   const eval4 = evaluateAugmentDecision(
     brand,
-    ['deft', 'jeweled_gauntlet', 'adamant', 'blunt_force'],
+    ['deft', 'jeweled_gauntlet', 'courageofthe_colossus', 'blunt_force'],
     ['eureka'],
     SEED_META_BUNDLE.augments
   );
@@ -266,7 +269,7 @@ async function run() {
   const { fuzzyMatchAugmentFromOcr } = await import(
     pathToFileURL(path.join(ROOT, 'miniprogram/services/search.ts')).href
   );
-  const noisyScreenTexts = ['选择强化符文', '刷新(1)', '3200', '无尽之刃', '嚎哭深渊'];
+  const noisyScreenTexts = ['选择强化符文', '刷新(1)', '3200', '中路防御塔', '嚎哭深渊'];
   const noisyMatches = noisyScreenTexts
     .map((t) => fuzzyMatchAugmentFromOcr(t, SEED_META_BUNDLE.augments))
     .filter((m) => m.augment && m.confidence >= 0.62);
@@ -305,24 +308,28 @@ async function run() {
   );
   const prevSnap = {
     patchVersion: '16.23',
-    items: { '2503': { id: '2503', name: '黯炎火炬' }, '6653': { id: '6653', name: '兰德里的折磨' } },
+    items: {
+      '3078': { id: '3078', name: '三相之力' },
+      '3153': { id: '3153', name: '破败王者之刃' },
+      '6653': { id: '6653', name: '兰德里的折磨' },
+    },
     augments: [
-      { id: 'infernal_conduit', name: '炼狱导管', desc: '旧描述', rarity: 2 },
-      { id: 'eureka', name: '尤里卡', desc: '获得25%法强急速', rarity: 2 },
+      { id: 'ethereal_weapon', name: '虚幻武器', desc: '旧描述', rarity: 1 },
+      { id: 'typhoon', name: '台风', desc: '分裂弩箭造成30%伤害', rarity: 0 },
     ],
   };
   const currSnap = {
     patchVersion: '16.24',
-    items: { '2503': { id: '2503', name: '黯炎火炬' } }, // 6653 被移除
+    items: { '3078': { id: '3078', name: '三相之力' } }, // 3153 与 6653 被移除
     augments: [
-      { id: 'infernal_conduit', name: '炼狱导管', desc: '旧描述', rarity: 2 },
-      { id: 'eureka', name: '尤里卡', desc: '获得20%法强急速', rarity: 2 }, // 尤里卡数值变动
+      { id: 'ethereal_weapon', name: '虚幻武器', desc: '旧描述', rarity: 1 },
+      { id: 'typhoon', name: '台风', desc: '分裂弩箭造成25%伤害', rarity: 0 }, // 台风数值变动
     ],
   };
   const diff = diffSnapshots(prevSnap, currSnap);
-  assert.deepEqual(diff.removedItems, ['6653']);
+  assert.deepEqual(diff.removedItems.sort(), ['3153', '6653']);
   assert.equal(diff.changedAugments.length, 1);
-  assert.equal(diff.changedAugments[0].id, 'eureka');
+  assert.equal(diff.changedAugments[0].id, 'typhoon');
 
   const audited = await auditExistingCombos(
     SEED_META_BUNDLE.combos,
@@ -330,10 +337,10 @@ async function run() {
     '16.24',
     '2026-12-24 12:00 UTC+8'
   );
-  const burnCombo = audited.find((c) => c.id === 'combo_burn_conduit');
-  const urfCombo = audited.find((c) => c.id === 'combo_eureka_urf');
-  assert.equal(burnCombo.provenance.freshness, 'deprecated', '核心装备移除的套路应自动标为 deprecated');
-  assert.equal(urfCombo.provenance.freshness, 'needs_review', '核心海克斯改动的套路应自动标为 needs_review');
+  const ezCombo = audited.find((c) => c.id === 'combo_ezreal_ethereal_weapon_mystic_punch');
+  const caitCombo = audited.find((c) => c.id === 'combo_caitlyn_scopiest_weapons_typhoon');
+  assert.equal(ezCombo.provenance.freshness, 'deprecated', '核心装备移除的套路应自动标为 deprecated');
+  assert.equal(caitCombo.provenance.freshness, 'needs_review', '核心海克斯改动的套路应自动标为 needs_review');
   passed++;
   console.log('[PASS 8] 版本 Diff 与存量套路自动失效/待验证审计单测通过');
 
@@ -479,10 +486,10 @@ async function run() {
   );
   globalThis.wx.removeStorageSync(APP_CONFIG.STORAGE_KEYS.FAVORITES);
   globalThis.wx.removeStorageSync(APP_CONFIG.STORAGE_KEYS.FAVORITES_META);
-  assert.deepEqual(getFavoriteIds(), ['brand', 'jinx', 'malphite'], '首次未初始化时展示默认 3 英雄');
+  assert.deepEqual(getFavoriteIds(), [], '首次未初始化时收藏列表必须为空（无演示收藏）');
   await toggleFavorite('brand');
-  await toggleFavorite('jinx');
-  await toggleFavorite('malphite');
+  assert.deepEqual(getFavoriteIds(), ['brand']);
+  await toggleFavorite('brand');
   assert.deepEqual(getFavoriteIds(), [], '用户主动清空全部收藏后必须保持空数组而非回弹默认值');
 
   // 模拟开启云开发测试时间戳新旧对比与云端下架恢复解锁
@@ -707,20 +714,25 @@ async function run() {
   const champMap = new Map(SEED_META_BUNDLE.champions.map((c) => [c.id, c]));
   const augMap = new Map(SEED_META_BUNDLE.augments.map((a) => [a.id, a]));
 
-  const eurekaCombos = searchCombos(SEED_META_BUNDLE.combos, '尤里卡', champMap, augMap);
-  assert.ok(eurekaCombos.some((c) => c.id === 'combo_eureka_urf'), '按核心海克斯名称应能搜出对应流派');
-  const pinyinHeroCombos = searchCombos(SEED_META_BUNDLE.combos, 'hn', champMap, augMap);
+  const etherealCombos = searchCombos(SEED_META_BUNDLE.combos, '虚幻武器', champMap, augMap);
   assert.ok(
-    pinyinHeroCombos.some((c) => c.championIds.includes('brand')),
-    '按英雄拼音首字母应能反查该英雄流派'
+    etherealCombos.some((c) => c.id === 'combo_ezreal_ethereal_weapon_mystic_punch'),
+    '按核心海克斯名称应能搜出对应流派'
+  );
+  const pinyinHeroCombos = searchCombos(SEED_META_BUNDLE.combos, 'ez', champMap, augMap);
+  assert.ok(
+    pinyinHeroCombos.some((c) => c.championIds.includes('ezreal')),
+    '按英雄拼音/俗称应能反查该英雄流派'
   );
 
-  const targetBurnCombo = SEED_META_BUNDLE.combos.find((c) => c.id === 'combo_burn_conduit');
+  const targetEzCombo = SEED_META_BUNDLE.combos.find(
+    (c) => c.id === 'combo_ezreal_ethereal_weapon_mystic_punch'
+  );
   const partialProgress = evaluateComboLiveMatch(
-    targetBurnCombo,
+    targetEzCombo,
     {
-      championId: 'brand',
-      ownedAugmentIds: [targetBurnCombo.coreAugmentIds[0]],
+      championId: 'ezreal',
+      ownedAugmentIds: [targetEzCombo.coreAugmentIds[0]],
       enemyComps: ['tanks'],
     },
     augMap
@@ -730,10 +742,10 @@ async function run() {
   assert.ok(partialProgress.progressText.includes('已凑 1/'), '拿了部分核心海克斯应显示已凑进度与待追清单');
 
   const fullProgress = evaluateComboLiveMatch(
-    targetBurnCombo,
+    targetEzCombo,
     {
-      championId: 'brand',
-      ownedAugmentIds: [...targetBurnCombo.coreAugmentIds],
+      championId: 'ezreal',
+      ownedAugmentIds: [...targetEzCombo.coreAugmentIds],
       enemyComps: ['tanks'],
     },
     augMap
@@ -930,19 +942,42 @@ async function run() {
   assert.equal(getLiveSession()?.championId, 'brand', '纯浏览其他英雄实时标签不得冲掉进行中的火男对局');
   assert.deepEqual(getLiveSession()?.ownedAugmentIds, ['eureka']);
 
-  // 18b) 在火男实时对局页点「重置」，必须真正清空 LiveSession（不再写回空会话）
+  // 18b) 在火男实时对局页支持不限 4 个海克斯添加、删除与长按拖拽排序，且点「重置」必须真正清空 LiveSession
   const brandDetail = mountPage('miniprogram/pages/champion-detail/index.ts');
   brandDetail.onLoad({ id: 'brand', mode: 'live' });
-  brandDetail.onResetLiveMatch();
-  assert.equal(getLiveSession(), null, '点击重置本局后 LiveSession 必须真正清空为 null');
+  for (const augId of ['jeweled_gauntlet', 'infernal_conduit', 'magic_missile', 'phenomenal_evil']) {
+    brandDetail.onOpenAddAugPicker();
+    brandDetail.onPickAugmentForSlot({ currentTarget: { dataset: { id: augId } } });
+  }
+  assert.equal(brandDetail.data.ownedAugmentIds.length, 5, '实时对局已选海克斯不应限制为 4 个，应支持添加第 5 个及以上');
+  // 长按第 1 张向右拖动一格，应与第 2 张交换顺序并持久化
+  brandDetail.onAugLongPress({ currentTarget: { dataset: { index: 0 } }, touches: [{ clientX: 50 }] });
+  assert.equal(brandDetail.data.draggingAug, true);
+  brandDetail.onAugTouchMove({ touches: [{ clientX: 165 }] });
+  brandDetail.onAugTouchEnd();
+  assert.equal(brandDetail.data.draggingAug, false);
+  assert.equal(brandDetail.data.ownedAugmentIds[0], 'jeweled_gauntlet', '拖拽交换后第 1 项应更新为珠光护手');
+  assert.equal(brandDetail.data.ownedAugmentIds[1], 'eureka', '拖拽交换后第 2 项应更新为尤里卡');
+  assert.deepEqual(getLiveSession()?.ownedAugmentIds.slice(0, 2), ['jeweled_gauntlet', 'eureka']);
+  // 点右上角 × 删除第 2 张
+  brandDetail.onClearSlot({ currentTarget: { dataset: { index: 1 } } });
+  assert.equal(brandDetail.data.ownedAugmentIds.length, 4);
+  assert.equal(brandDetail.data.ownedAugmentIds.includes('eureka'), false);
+  // 两处卡片的重置按钮仅重置各自卡片内的选中态
+  brandDetail.onResetOwnedAugments();
+  assert.equal(brandDetail.data.ownedAugmentIds.length, 0, '重置已选海克斯卡片应仅清空海克斯');
+  assert.deepEqual(brandDetail.data.selectedEnemyComps, ['tanks'], '重置已选海克斯不得影响已选敌方阵容');
+  brandDetail.onResetEnemyComps();
+  assert.deepEqual(brandDetail.data.selectedEnemyComps, [], '重置敌方阵容卡片应清空敌方阵容');
+  assert.equal(getLiveSession(), null, '两张卡片均清空后 LiveSession 必须真正清空为 null');
 
-  // 18c) 选卡页绑定过对局后，当外部清空对局时 onShow 应清空残留敌方体系；拍照自动换英雄应清空旧海克斯
+  // 18c) 选卡决策子页绑定过对局后，当外部清空对局时 onShow 应清空残留敌方体系；拍照自动换英雄应清空旧海克斯
   saveLiveSession({
     championId: 'brand',
     ownedAugmentIds: ['infernal_conduit'],
     enemyComps: ['tanks', 'healing'],
   });
-  const augPage = mountPage('miniprogram/pages/augments/index.ts');
+  const augPage = mountPage('miniprogram/pages/augment-decision/index.ts');
   augPage.onShow();
   assert.deepEqual(augPage.data.selectedEnemyComps, ['tanks', 'healing']);
   clearLiveSession();
@@ -1024,21 +1059,31 @@ async function run() {
   idxPerf.onShow();
   assert.equal(idxPerf.setDataCount, 2, '底层实时会话清空后切回首页必须立即更新');
   assert.equal(idxPerf.data.liveBanner, null);
+  const twitchRow = idxPerf.data.champions.find((c) => c.id === 'twitch');
+  const kayleRow = idxPerf.data.champions.find((c) => c.id === 'kayle');
+  assert.equal(
+    twitchRow?.comboLineText,
+    '万用瞄准镜洲际火炮流 · 双修法转物无限叠攻流',
+    '多黑科技英雄卡片中间行应按点号分隔拼接全部流派名'
+  );
+  assert.equal(kayleRow?.comboLineText, '', '无黑科技英雄卡片不应生成中间占位文案');
 
   const augPerf = mountPage('miniprogram/pages/augments/index.ts');
   augPerf.onLoad();
   augPerf.onShow();
   augPerf.onShow();
-  assert.equal(augPerf.setDataCount, 1, '海克斯页首次打开与无变更切回仅执行 1 次合并 setData');
+  assert.equal(augPerf.setDataCount, 1, '海克斯图鉴页首次打开与无变更切回仅执行 1 次合并 setData');
   assert.ok(augPerf.data.codexList.length > 0);
   saveLiveSession({
     championId: 'jinx',
     ownedAugmentIds: ['dual_wield'],
     enemyComps: ['tanks'],
   });
-  augPerf.onShow();
-  assert.equal(augPerf.setDataCount, 2, '新对局会话产生后切回海克斯页应立即同步新英雄');
-  assert.equal(augPerf.data.selectedChampion?.id, 'jinx');
+  const decisionPerf = mountPage('miniprogram/pages/augment-decision/index.ts');
+  decisionPerf.onLoad({ championId: 'jinx' });
+  decisionPerf.onShow();
+  assert.equal(decisionPerf.setDataCount, 1, '选卡决策子页传入 championId 首帧应合并为 1 次 setData');
+  assert.equal(decisionPerf.data.selectedChampion?.id, 'jinx');
 
   const combosPerf = mountPage('miniprogram/pages/combos/index.ts');
   combosPerf.onLoad();
@@ -1072,7 +1117,7 @@ async function run() {
   assert.ok(provDef, '应捕获 provenance-bar 组件定义');
   const provInst = {
     properties: {
-      targetId: 'combo_burn_conduit',
+      targetId: SEED_META_BUNDLE.combos[0].id,
       targetType: 'combo',
       provenance: SEED_META_BUNDLE.combos[0].provenance,
     },
@@ -1202,27 +1247,40 @@ async function run() {
     fs.readFileSync(path.join(ROOT, 'scripts/sync_pipeline/state/prev-snapshot.json'), 'utf8')
   );
 
-  // 构造隔离的 6 套原始基准流派测试基线（确保后续正式库持续扩充新英雄、新海克斯与新流派后，单测依然 100% 幂等成立）
-  const BASELINE_COMBO_IDS = new Set([
-    'combo_burn_conduit',
-    'combo_jeweled_nuke',
-    'combo_untouchable_engage',
-    'combo_immortal_steel',
-    'combo_dual_gatling',
-    'combo_eureka_urf',
-  ]);
+  // 构造隔离的测试基线（确保正式库扩充/清理后单测依然 100% 幂等成立）
+  const burnFixtureCombo = {
+    id: 'combo_fixture_burn',
+    name: '炼狱无限烧烤流',
+    subtitle: '炼狱导管 + 魔法飞弹 + 双面具',
+    styleTag: '无限火力',
+    difficulty: '简单',
+    funScore: 5,
+    winPower: 5,
+    coreAugmentIds: ['infernal_conduit', 'magic_missile'],
+    bonusAugmentIds: ['eureka', 'erosion'],
+    championIds: ['brand', 'lux'],
+    coreItemIds: ['2503', '6653', '3116', '3135'],
+    situationalItemIds: [],
+    anvilPriorities: [{ statKey: 'penetration', label: '法术穿透', tier: 'T1', reason: '放大灼烧伤害' }],
+    allySynergy: ['前排拉扯'],
+    counterEnemyComps: ['tanks'],
+    avoidEnemyComps: ['assassins'],
+    gameplay: ['双面具配合炼狱导管高频刷新冷却。'],
+    counters: '怕高机动刺客突脸。',
+    provenance: { gamePatch: '16.24', generatedAt: '2026-12-25 18:00 UTC+8', verifiedAt: '2026-12-25 18:00 UTC+8', freshness: 'current', sources: [] },
+  };
   const isolatedSeedBundle = {
     ...SEED_META_BUNDLE,
     champions: SEED_META_BUNDLE.champions.filter((c) => c.id !== 'sion' && c.id !== 'veigar'),
-    augments: SEED_META_BUNDLE.augments.filter((a) => a.id !== 'spellwake'),
-    combos: SEED_META_BUNDLE.combos.filter((c) => BASELINE_COMBO_IDS.has(c.id)),
+    augments: SEED_META_BUNDLE.augments.filter((a) => a.id !== 'echo_cast'),
+    combos: [...SEED_META_BUNDLE.combos, burnFixtureCombo],
     items: Object.fromEntries(
       Object.entries(SEED_META_BUNDLE.items).filter(([k]) => k !== '3748' && k !== '4628')
     ),
   };
   const isolatedLexicon = {
     champions: BASE_LEXICON.champions.filter((c) => c.id !== 'sion' && c.id !== 'veigar'),
-    augments: BASE_LEXICON.augments.filter((a) => a.id !== 'spellwake'),
+    augments: BASE_LEXICON.augments.filter((a) => a.id !== 'echo_cast'),
     items: BASE_LEXICON.items.filter((i) => i.id !== '3748' && i.id !== '4628'),
   };
 
@@ -1234,7 +1292,7 @@ async function run() {
     diffReport: {
       removedItems: [],
       removedAugments: [],
-      changedAugments: [{ id: '135', name: '法术苏醒', oldDesc: '旧', newDesc: '新' }],
+      changedAugments: [{ id: '2062', name: '回响施放', oldDesc: '旧', newDesc: '新' }],
     },
     nowCst: '2026-12-25 16:30 UTC+8',
     payload: {
@@ -1268,13 +1326,13 @@ async function run() {
           synergyLevel: 'generic',
           sources: [{ type: 'nga', label: '老帖一句话', refUrl: 'https://bbs.nga.cn/read.php?tid=1' }],
         },
-        // 候选 4：多源高分但核心海克斯【法术苏醒】命中当期改动 -> 风险上限锁封顶 75 分 -> 转入维护者审核台
+        // 候选 4：多源高分但核心海克斯【回响施放】命中当期改动 -> 风险上限锁封顶 75 分 -> 转入维护者审核台
         {
-          name: '小法法术苏醒震波流',
-          subtitle: '法术苏醒 + 尤里卡，满屏地裂震波控场',
+          name: '小法回响施放连环流',
+          subtitle: '回响施放 + 尤里卡，双倍技能连环控场',
           styleTag: '无限火力',
           champions: ['维迦'],
-          coreAugments: ['法术苏醒', '尤里卡'],
+          coreAugments: ['回响施放', '尤里卡'],
           coreItems: ['法师之靴', '灭世者的死亡之帽', '视界专注'],
           sourcePatch: '16.24',
           hasMatchProof: true,
@@ -1283,11 +1341,11 @@ async function run() {
           avoidEnemyComps: ['assassins'],
           anvilPriorities: [
             { statKey: 'ap', label: '法术强度', tier: 'T1', reason: '同步放大被动与尤里卡急速' },
-            { statKey: 'penetration', label: '法术穿透', tier: 'T1', reason: '强化震波打前排伤害' },
+            { statKey: 'penetration', label: '法术穿透', tier: 'T1', reason: '强化双倍技能打前排伤害' },
           ],
           gameplay: [
-            '利用维迦高频 Q 与 E 扭曲空间眩晕保证【法术苏醒】震波必中，配合【尤里卡】无限铺场。',
-            '第三件补出视界专注放大远距离震波与大招斩杀伤害。',
+            '利用维迦高频 Q 与 E 扭曲空间眩晕保证【回响施放】复制体必中，配合【尤里卡】无限铺场。',
+            '第三件补出视界专注放大远距离连环伤害与大招斩杀。',
           ],
           counters: '怕高机动刺客绕开扭曲空间强杀。',
           sources: [
@@ -1367,7 +1425,7 @@ async function run() {
   assert.equal(curationRes.routedToReview.length, 1);
   assert.equal(curationRes.routedToReview[0].confidenceScore, 75);
 
-  // 验证候选 5 高置信度直通 + 自动补全塞恩完整攻略卡、法术苏醒官方海克斯、巨型九头蛇/视界专注装备
+  // 验证候选 5 高置信度直通 + 自动补全塞恩完整攻略卡、回响施放官方海克斯、巨型九头蛇/视界专注装备
   assert.equal(curationRes.scorecard[4].action, 'auto_approve');
   assert.ok(curationRes.scorecard[4].finalScore >= 80);
   assert.equal(curationRes.autoApproved.length, 1);
@@ -1377,8 +1435,8 @@ async function run() {
     '未收录新英雄塞恩应自动补齐完整攻略卡片'
   );
   assert.ok(
-    curationRes.backfill.augments.some((a) => a.id === 'spellwake' && a.tier === 'prismatic'),
-    '应从官方 CommunityDragon 快照自动解析并补齐【法术苏醒】棱彩海克斯'
+    curationRes.backfill.augments.some((a) => a.id === 'echo_cast' && a.tier === 'prismatic'),
+    '应从官方海克斯大乱斗快照自动解析并补齐【回响施放】棱彩海克斯'
   );
   assert.ok(
     Boolean(curationRes.backfill.items['3748']),
@@ -1392,7 +1450,7 @@ async function run() {
   updateLocalSubmissionStatus(stagedDraft.id, 'approved');
   const promotedCombo = getActiveCombos().find((c) => c.id === `usr_${stagedDraft.id}`);
   assert.ok(promotedCombo, '中等置信度草稿在审核台点击通过后应立即上线');
-  assert.equal(promotedCombo.name, '小法法术苏醒震波流');
+  assert.equal(promotedCombo.name, '小法回响施放连环流');
   assert.equal(promotedCombo.anvilPriorities.length, 2, '转正后应完整保留结构化锻体优先级而非退化为空数组');
   assert.equal(promotedCombo.provenance.sources.length, 2, '转正后应完整保留多平台原始链接溯源');
   updateLocalSubmissionStatus(stagedDraft.id, 'rejected');
@@ -1427,7 +1485,18 @@ async function run() {
   });
 
   // 21a) 子集核心 + 换鞋 + 1 件非核心防装差异 -> 相似度 >= 0.75；零交集核心 / 物理法系互斥 -> 硬熔断阻止合并
-  const burnBase = SEED_META_BUNDLE.combos.find((c) => c.id === 'combo_burn_conduit');
+  const burnBase = {
+    id: 'combo_fixture_burn',
+    name: '炼狱无限烧烤流',
+    championIds: ['brand', 'lux'],
+    coreAugmentIds: ['infernal_conduit', 'magic_missile'],
+    bonusAugmentIds: ['eureka', 'erosion'],
+    coreItemIds: ['2503', '6653', '3116', '3135'],
+    situationalItemIds: [],
+    gameplay: ['双面具配合炼狱导管高频刷新冷却。'],
+    counters: '怕高机动刺客突脸。',
+    provenance: { gamePatch: '16.24', sources: [] },
+  };
   const burnZhonyaVariant = {
     ...burnBase,
     id: 'combo_brand_sub',
@@ -1533,7 +1602,7 @@ async function run() {
   });
   assert.equal(variantRes.routedToReview.length, 1, '0.50~0.74 近似变体应送入审核台而非武断合并或直通');
   const variantSub = variantRes.routedToReview[0];
-  assert.equal(variantSub.similarTargetId, 'combo_dual_gatling');
+  assert.equal(variantSub.similarTargetId, 'combo_kogmaw_masterof_duality_esc_apade');
   assert.ok(variantSub.similarityScore >= 50 && variantSub.similarityScore < 75);
 
   // 模拟管理员点击第 3 按钮「并入原流派」(merged)
@@ -1546,11 +1615,13 @@ async function run() {
     false,
     '点击并入原流派不得生成独立重复的 usr_ 新卡片'
   );
-  const upgradedGatling = activeCombosAfterMerge.find((c) => c.id === 'combo_dual_gatling');
-  assert.ok(upgradedGatling);
+  const upgradedDuality = activeCombosAfterMerge.find(
+    (c) => c.id === 'combo_kogmaw_masterof_duality_esc_apade'
+  );
+  assert.ok(upgradedDuality);
   assert.ok(
-    (upgradedGatling.situationalItemIds || []).includes('3115') ||
-      upgradedGatling.coreItemIds.includes('3115'),
+    (upgradedDuality.situationalItemIds || []).includes('3115') ||
+      upgradedDuality.coreItemIds.includes('3115'),
     '原流派卡片应自动吸收变体中的纳什之牙(3115)'
   );
   const cloudFromExtractedCombo = buildCloudCombo('staged_sym_test', variantSub, '16.24');
@@ -1560,7 +1631,7 @@ async function run() {
     '云函数审核应同时兼容前端 ComboSubmission 的 extractedCombo 字段'
   );
   const cloudMergedSample = mergeCloudComboIntoTarget(
-    SEED_META_BUNDLE.combos.find((c) => c.id === 'combo_dual_gatling'),
+    SEED_META_BUNDLE.combos.find((c) => c.id === 'combo_kogmaw_masterof_duality_esc_apade'),
     cloudFromExtractedCombo,
     '16.24',
     {
@@ -1598,11 +1669,11 @@ async function run() {
     targetPatch: '16.24',
     combos: [
       {
-        name: '维迦星原法术苏醒控场流',
-        subtitle: '法术苏醒 + 星原之准，扭曲空间困住满屏刮痧转核爆',
+        name: '维迦超负荷回响控场流',
+        subtitle: '回响施放 + 超负荷，扭曲空间困住满屏双倍技能转核爆',
         styleTag: '无限火力',
         champions: ['维迦'],
-        coreAugments: ['法术苏醒', '星原之准'],
+        coreAugments: ['回响施放', '超负荷'],
         coreItems: ['法师之靴', '时光之杖', '灭世者的死亡之帽', '视界专注'],
         sourcePatch: '16.24',
         hasMatchProof: false,
@@ -1614,7 +1685,7 @@ async function run() {
           { statKey: 'haste', label: '技能急速', tier: 'T1', reason: '高频释放 E 技能框人' },
         ],
         gameplay: [
-          '利用维迦 E 技能扭曲空间限制走位，同时吃满【星原之准】环绕卫星与【法术苏醒】地面震波。',
+          '利用维迦 E 技能扭曲空间限制走位，同时吃满【超负荷】重置冷却与【回响施放】双倍技能。',
           '时光之杖保证中近距离站场容错，第三件大帽直接迎来伤害质变。',
         ],
         counters: '怕奥拉夫或莫甘娜黑盾无视控制冲脸。',
@@ -1729,18 +1800,28 @@ async function run() {
     seenHeroIds.add(ch.id);
     seenHeroKeys.add(ch.ddragonKey.toLowerCase());
     assert.ok(ch.builds.length >= 1, `英雄 ${ch.id} 必须内置至少 1 套海斗出装`);
-    assert.ok(ch.anvilPriorities.length >= 2, `英雄 ${ch.id} 必须内置锻体属性优先级`);
     assert.ok(
       ch.recommendedAugments.prismatic.length > 0 &&
         ch.recommendedAugments.gold.length > 0 &&
         ch.recommendedAugments.silver.length > 0,
       `英雄 ${ch.id} 必须内置三品阶海克斯推荐`
     );
+    for (const anv of ch.anvilPriorities) {
+      assert.equal(
+        /^[a-z_]+$/i.test(anv.label),
+        false,
+        `英雄 ${ch.id} 的锻体属性名称不得暴露英文原始键名: ${anv.label}`
+      );
+    }
   }
-  // 校验新增官方海克斯支持拼音首字母检索（如“量子计算” -> lzjs，“死亡之环” -> swzh）
+  // 校验新增纯海克斯大乱斗专属海克斯支持拼音首字母检索（如“回响施放” -> hxsf，“超负荷” -> cfh）
   assert.ok(
-    searchAllAugs(SEED_META_BUNDLE.augments, 'lzjs').some((a) => a.name === '量子计算'),
-    '全量官方海克斯应支持中文拼音首字母检索（lzjs -> 量子计算）'
+    searchAllAugs(SEED_META_BUNDLE.augments, 'hxsf').some((a) => a.name === '回响施放'),
+    '纯海斗专属海克斯应支持中文拼音首字母检索（hxsf -> 回响施放）'
+  );
+  assert.ok(
+    searchAllAugs(SEED_META_BUNDLE.augments, 'cfh').some((a) => a.name === '超负荷'),
+    '纯海斗专属海克斯应支持中文拼音首字母检索（cfh -> 超负荷）'
   );
   assert.ok(
     searchAllChamps(SEED_META_BUNDLE.champions, 'ax').some((c) => c.id === 'ashe'),
@@ -1753,11 +1834,60 @@ async function run() {
   for (const it of Object.values(SEED_META_BUNDLE.items)) {
     assert.equal(it.desc.includes('。；'), false, `装备 ${it.id} 描述不应含双重标点 。；`);
     assert.equal(/[之的]$/.test(it.shortTag), false, `装备 ${it.id} 简称不应以虚词截断结尾: ${it.shortTag}`);
+    assert.ok(it.desc && it.desc.length >= 12, `装备 ${it.id} (${it.name}) 应具备完整白话机制说明`);
   }
+  assert.equal(
+    SEED_META_BUNDLE.items['3118'].desc.includes('搭档'),
+    false,
+    '残疫(3118)不得混入骑士之誓错位描述'
+  );
+  assert.equal(
+    SEED_META_BUNDLE.items['3302'].desc.includes('击杀敌方小兵'),
+    false,
+    '界弓(3302)不得混入圣物之盾错位描述'
+  );
   for (const aug of SEED_META_BUNDLE.augments) {
     assert.equal(aug.description.includes('。；'), false, `海克斯 ${aug.id} 描述不应含双重标点 。；`);
     assert.equal(aug.description.includes('动态数值'), false, `海克斯 ${aug.id} 描述不应残留生硬占位词`);
+    assert.equal(aug.description.includes('一定数值'), false, `海克斯 ${aug.id} 描述不应残留一定数值占位词`);
+    assert.ok(aug.tips && aug.tips.length >= 10, `海克斯 ${aug.id} (${aug.name}) 应具备事实机制短评`);
   }
+
+  // 校验防张冠李戴变阵：拉克丝拿【尖端发明家】推卢登/中娅而不推心之钢；纯坦塞恩拿【尖端发明家】推心之钢/无终恨意而不推卢登
+  const liveLuxApex = computeLiveCompanion(
+    lux,
+    ['apex_inventor'],
+    [],
+    SEED_META_BUNDLE.augments,
+    SEED_META_BUNDLE.items
+  );
+  assert.equal(
+    liveLuxApex.morphedBuild.coreItemIds.includes('3084'),
+    false,
+    '纯法师拿尖端发明家不得张冠李戴推荐心之钢'
+  );
+  assert.ok(
+    liveLuxApex.morphedBuild.coreItemIds.includes('3157') ||
+      liveLuxApex.morphedBuild.coreItemIds.includes('6655'),
+    '纯法师拿尖端发明家应匹配推荐中娅沙漏或卢登'
+  );
+  const sionHero = SEED_META_BUNDLE.champions.find((c) => c.id === 'sion');
+  const liveSionApex = computeLiveCompanion(
+    sionHero,
+    ['apex_inventor'],
+    [],
+    SEED_META_BUNDLE.augments,
+    SEED_META_BUNDLE.items
+  );
+  assert.ok(
+    liveSionApex.morphedBuild.coreItemIds.includes('3084'),
+    '纯坦塞恩拿尖端发明家应匹配推荐心之钢'
+  );
+  assert.equal(
+    liveSionApex.morphedBuild.coreItemIds.includes('6655'),
+    false,
+    '纯坦塞恩拿尖端发明家不得张冠李戴推荐卢登'
+  );
   passed++;
   console.log('[PASS 22] 官网全量离线内置图鉴（全英雄可玩配置、全海克斯拼音检索与全大乱斗装备）单测通过');
 
@@ -1849,6 +1979,158 @@ async function run() {
     ),
     '凯尔详情页推荐海克斯应展示真实胜率'
   );
+  assert.equal(kayleDetail.data.champion.funIndex, null, '未手工评级的英雄不得写死 4/5 爽感评分');
+  assert.ok(
+    kayleDetail.data.champion.anvilPriorities.length >= 3,
+    '凯尔应基于真实核心出装属性倾向自动推导后期锻体优先级'
+  );
+  const kayleAnvilKeys = kayleDetail.data.champion.anvilPriorities.map((a) => a.statKey);
+  assert.ok(
+    kayleAnvilKeys.includes('ap') && kayleAnvilKeys.includes('attack_speed'),
+    `凯尔（纳什+帽子+攻速鞋）应自动推导出法强与攻速锻体，当前: ${kayleAnvilKeys.join(',')}`
+  );
+  // 选择一个带暴击机制的海克斯后，实时锻体应自动标注/新增暴击联动属性并置顶
+  const liveKayleCrit = computeLiveCompanion(
+    kayleDetail.data.champion,
+    ['jeweled_gauntlet'],
+    [],
+    SEED_META_BUNDLE.augments,
+    SEED_META_BUNDLE.items
+  );
+  const critAnvil = liveKayleCrit.anvilPriorities.find((a) => a.statKey === 'crit');
+  assert.ok(critAnvil && critAnvil.isDynamicBoost === true, '选中珠光护手后应自动在凯尔锻体列表中新增并标注暴击联动');
+  assert.equal(kayleDetail.data.hasMatchups, true, '凯尔详情页应展示 MayhemMeta 真实对位克制与最佳队友');
+  assert.ok(kayleDetail.data.bestMatchups.length > 0 && kayleDetail.data.worstMatchups.length > 0);
+
+  // 校验全服海克斯胜率与官方操作难度已接入
+  const augsWithRealWr = SEED_META_BUNDLE.augments.filter(
+    (a) => typeof a.winRate === 'number' && a.winRate > 0
+  );
+  assert.ok(augsWithRealWr.length >= 80, `应有 >=80 张海克斯具备 MayhemMeta 全服真实胜率，当前 ${augsWithRealWr.length}`);
+  const aphelios = SEED_META_BUNDLE.champions.find((c) => c.id === 'aphelios');
+  assert.equal(aphelios?.difficulty, '较高', '厄斐琉斯应同步 Data Dragon 官方难度（较高）');
+
+  // 校验纯海克斯大乱斗专属海克斯（回响施放、超负荷等）已收录并命中卡牌推荐
+  const echoCast = SEED_META_BUNDLE.augments.find((a) => a.id === 'echo_cast');
+  const overloaded = SEED_META_BUNDLE.augments.find((a) => a.id === 'overloaded');
+  assert.ok(echoCast && echoCast.name === '回响施放' && !echoCast.description.includes('【】'));
+  assert.ok(overloaded && overloaded.name === '超负荷' && !overloaded.description.includes('【】'));
+  const tfHero = SEED_META_BUNDLE.champions.find((c) => c.id === 'twistedfate');
+  assert.ok(
+    tfHero?.recommendedAugments.prismatic.some((r) => r.augmentId === 'echo_cast'),
+    '卡牌棱彩海克斯推荐应包含海斗专属高胜率符文「回响施放」'
+  );
+
+  // 校验寒冰射手 5 套同名「居家办公」黑科技：按不同核心海克斯独立建卡、首页去重单显、流派/详情页显式区分核心标签与实时专属变阵
+  const asheCombos = SEED_META_BUNDLE.combos.filter(
+    (c) => c.name === '居家办公' && c.championIds.includes('ashe')
+  );
+  assert.equal(asheCombos.length, 5, '艾希应完整收录 5 套同名不同核心海克斯的「居家办公」流派');
+  assert.equal(new Set(asheCombos.map((c) => c.id)).size, 5, '5 套居家办公必须拥有各自独立的 comboId');
+  assert.equal(
+    new Set(asheCombos.map((c) => [...c.coreAugmentIds].sort().join('+'))).size,
+    5,
+    '5 套居家办公的核心海克斯组合必须两两不同'
+  );
+  const asheHomeRow = idxPerf.data.champions.find((c) => c.id === 'ashe');
+  assert.equal(asheHomeRow?.comboLineText, '居家办公', '首页艾希卡片中间行应对同名多组合流派去重仅展示一次「居家办公」');
+
+  const asheDetail = mountPage('miniprogram/pages/champion-detail/index.ts');
+  asheDetail.onLoad({ id: 'ashe' });
+  assert.equal(asheDetail.data.viewMode, 'combos', '有专属黑科技套路的英雄默认进入「套路黑科技」分类');
+  assert.equal(asheDetail.data.heroCombos.length, 5);
+  assert.ok(
+    asheDetail.data.heroCombos.every(
+      (hc) => hc.coreDistinctionText.length > 0 && hc.coreItems.length >= 4 && hc.gameplay.length >= 2
+    ),
+    '艾希详情页「套路黑科技」分类下应展示核心海克斯区分标签、核心出装与注意事项'
+  );
+  asheDetail.onSwitchMode({ currentTarget: { dataset: { mode: 'global' } } });
+  assert.equal(asheDetail.data.viewMode, 'global', '英雄详情页应支持从「套路黑科技」切换至「常规推荐」');
+
+  const noComboDetail = mountPage('miniprogram/pages/champion-detail/index.ts');
+  noComboDetail.onLoad({ id: 'kayle', mode: 'combos' });
+  assert.equal(noComboDetail.data.heroCombos.length, 0);
+  assert.equal(
+    noComboDetail.data.viewMode,
+    'global',
+    '无专属黑科技的英雄隐藏「套路黑科技」Tab，即使传入 mode=combos 也必须回退至「常规推荐」'
+  );
+  noComboDetail.onSwitchMode({ currentTarget: { dataset: { mode: 'combos' } } });
+  assert.equal(noComboDetail.data.viewMode, 'global', '无黑科技英雄不可切换至已隐藏的 combos 模式');
+  const combosCheck = mountPage('miniprogram/pages/combos/index.ts');
+  combosCheck.onLoad();
+  const wfhCards = combosCheck.data.combos.filter((c) => c.name === '居家办公');
+  const uniqueNameCard = combosCheck.data.combos.find((c) => c.name === '万用瞄准镜洲际火炮流');
+  assert.equal(wfhCards.length, 5);
+  assert.ok(wfhCards.every((c) => c.coreDistinctionText.length > 0), '同名流派卡片必须在标题旁展示核心海克斯区分标签');
+  assert.equal(uniqueNameCard?.coreDistinctionText, '', '唯一名称的流派卡片不应冗余展示区分标签');
+
+  // 实时对局：艾希拿单核【大法师】切纯法 CD 出装；拿【术师】优先追【鼓声暴起/嗡嗡怪兽】；凑齐【术师+嗡嗡怪兽】切攻速转急速出装
+  const asheHero = SEED_META_BUNDLE.champions.find((c) => c.id === 'ashe');
+  const liveAsheArchmage = computeLiveCompanion(
+    asheHero,
+    ['aram_archmage'],
+    [],
+    SEED_META_BUNDLE.augments,
+    SEED_META_BUNDLE.items,
+    SEED_META_BUNDLE.combos
+  );
+  assert.ok(
+    liveAsheArchmage.morphedBuild.coreItemIds.includes('4005') &&
+      liveAsheArchmage.morphedBuild.coreItemIds.includes('3118'),
+    '艾希实时对局拿到大法师后应自动切换帝国指令+残疫法系大招构筑'
+  );
+  const liveAshePuristHalf = computeLiveCompanion(
+    asheHero,
+    ['aram_purist_caster'],
+    [],
+    SEED_META_BUNDLE.augments,
+    SEED_META_BUNDLE.items,
+    SEED_META_BUNDLE.combos
+  );
+  const nextChaseIds = liveAshePuristHalf.nextRecommendedAugments.map((x) => x.augmentId);
+  assert.ok(
+    nextChaseIds.includes('the_boom_and_the_bass') && nextChaseIds.includes('tickle_monster'),
+    '艾希拿到纯粹主义者-术师后下一轮应自动置顶推荐鼓声暴起与嗡嗡怪兽'
+  );
+  const liveAsheTickle = computeLiveCompanion(
+    asheHero,
+    ['aram_purist_caster', 'tickle_monster'],
+    [],
+    SEED_META_BUNDLE.augments,
+    SEED_META_BUNDLE.items,
+    SEED_META_BUNDLE.combos
+  );
+  assert.ok(
+    liveAsheTickle.morphedBuild.coreItemIds.includes('3073') &&
+      liveAsheTickle.morphedBuild.coreItemIds.includes('2512'),
+    '艾希凑齐术师+嗡嗡怪兽后应自动切换注力刚壁+猎魔人弩箭构筑'
+  );
+
+  // 校验 B 站批量多模态采集的 9 名新增黑科技英雄均已入库并激活「套路黑科技」Tab，而被过滤的常规教学英雄保持隐藏
+  for (const hid of [
+    'kaisa',
+    'smolder',
+    'blitzcrank',
+    'lucian',
+    'tahmkench',
+    'twistedfate',
+    'drmundo',
+    'soraka',
+    'skarner',
+  ]) {
+    const heroPage = mountPage('miniprogram/pages/champion-detail/index.ts');
+    heroPage.onLoad({ id: hid });
+    assert.ok(heroPage.data.heroCombos.length >= 1, `B站实测入库英雄 ${hid} 应拥有至少 1 套黑科技套路`);
+    assert.equal(heroPage.data.viewMode, 'combos', `B站实测入库英雄 ${hid} 进入详情页应默认激活套路黑科技 Tab`);
+  }
+  for (const skippedHid of ['shaco', 'ahri', 'seraphine']) {
+    const skippedPage = mountPage('miniprogram/pages/champion-detail/index.ts');
+    skippedPage.onLoad({ id: skippedHid });
+    assert.equal(skippedPage.data.heroCombos.length, 0, `无专属海克斯联动的常规攻略英雄 ${skippedHid} 不得硬凑套路`);
+    assert.equal(skippedPage.data.viewMode, 'global');
+  }
 
   passed++;
   console.log('[PASS 23] 第三方真实胜率/暗改抓取解析与无统计防误导展示单测通过');

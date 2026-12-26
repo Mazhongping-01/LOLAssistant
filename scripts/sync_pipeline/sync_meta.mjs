@@ -21,6 +21,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   fetchAllMayhemMetaChampionDetails,
   fetchExternalChampionStats,
+  fetchPureAramMayhemAugments,
   normalizeExternalChampionId,
 } from './fetch_external_stats.mjs';
 
@@ -674,19 +675,10 @@ async function main() {
 
   let cdragonAugments = [];
   try {
-    const arenaData = await fetchJson('https://raw.communitydragon.org/latest/cdragon/arena/zh_cn.json');
-    cdragonAugments = (arenaData.augments || []).map((a) => ({
-      id: String(a.id || a.apiName),
-      apiName: a.apiName || '',
-      name: a.name || '',
-      desc: a.desc || '',
-      cleanDesc: interpolateCdragonDesc(a.desc, a.dataValues || {}, a.rarity),
-      dataValues: a.dataValues || {},
-      rarity: a.rarity,
-      iconSmall: a.iconSmall || '',
-    }));
+    cdragonAugments = await fetchPureAramMayhemAugments(interpolateCdragonDesc);
+    console.log(`[sync] Fetched ${cdragonAugments.length} pure ARAM Mayhem augments`);
   } catch (err) {
-    console.warn('[sync] CommunityDragon fetch warning:', err.message);
+    console.warn('[sync] ARAM Mayhem augment fetch warning:', err.message);
   }
 
   const currentSnapshot = {

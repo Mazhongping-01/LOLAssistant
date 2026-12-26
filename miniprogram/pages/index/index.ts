@@ -1,6 +1,7 @@
 import { getChampionAvatarUrl } from '../../config/env';
 import {
   getActiveChampions,
+  getActiveCombos,
   getAllAugments,
   getItemMap,
   getMetaBundleSync,
@@ -23,6 +24,7 @@ import { syncCustomTabBar } from '../../utils/tabBar';
 interface ChampionItemView extends Champion {
   avatarUrl: string;
   roleText: string;
+  comboLineText: string;
   winRateText: string;
   winRateLabel: string;
   winRateTone: 'high' | 'mid' | 'low' | 'none';
@@ -60,6 +62,7 @@ Page({
   data: {
     patchVersion: '',
     updatedAt: '',
+    updatedAtShort: '',
     query: '',
     activeRole: 'all' as 'all' | RoleType,
     viewMode: 'tier' as 'tier' | 'grid',
@@ -111,12 +114,15 @@ Page({
       .map((r) => r.targetId)
       .sort()
       .join(',');
+    const activeCombos = getActiveCombos();
+    const activeComboSig = activeCombos.map((c) => `${c.id}:${c.name}`).join('|');
     const { query, activeRole, compareMode, compareIds, allyIds } = this.data;
 
     const nextSig = JSON.stringify([
       bundle.patchVersion,
       bundle.updatedAt,
       bundle.champions.length,
+      activeComboSig,
       removedSig,
       query,
       activeRole,
@@ -150,6 +156,18 @@ Page({
       return (b.winRate ?? -1) - (a.winRate ?? -1);
     });
 
+    const comboNamesByChampId = new Map<string, string[]>();
+    for (const combo of activeCombos) {
+      for (const cid of combo.championIds || []) {
+        const list = comboNamesByChampId.get(cid);
+        if (list) {
+          if (!list.includes(combo.name)) list.push(combo.name);
+        } else {
+          comboNamesByChampId.set(cid, [combo.name]);
+        }
+      }
+    }
+
     const toView = (c: Champion, selected: boolean): ChampionItemView => {
       const hasWr = typeof c.winRate === 'number' && c.winRate > 0;
       const winRateTone: ChampionItemView['winRateTone'] = !hasWr
@@ -159,10 +177,12 @@ Page({
         : c.winRate! >= 48
         ? 'mid'
         : 'low';
+      const comboNames = comboNamesByChampId.get(c.id) || [];
       return {
         ...c,
         avatarUrl: getChampionAvatarUrl(c.ddragonKey),
         roleText: c.roles.map((r) => safeEnumLabel(ROLE_LABELS, r)).join(' / '),
+        comboLineText: comboNames.join(' · '),
         winRateText: hasWr ? `${c.winRate}%` : '--',
         winRateLabel: hasWr ? '胜率' : '暂无统计',
         winRateTone,
@@ -197,7 +217,8 @@ Page({
           activeAugIds,
           session.enemyComps || [],
           allAugs,
-          getItemMap()
+          getItemMap(),
+          activeCombos
         );
         liveBanner = {
           championId: liveChamp.id,
@@ -231,6 +252,7 @@ Page({
     this.setData({
       patchVersion: bundle.patchVersion,
       updatedAt: bundle.updatedAt,
+      updatedAtShort: String(bundle.updatedAt || '').replace(/\s*UTC\+8\s*$/i, ''),
       champions,
       quickChampions,
       liveBanner,
@@ -240,11 +262,20 @@ Page({
     });
   },
 
-  onResumeLiveMatch() {
-    if (!this.data.liveBanner) return;
+  onResumeLiveMatch(e?: WechatMiniprogram.TouchEvent<{ id?: string }>) {
+    const champId =
+      e?.currentTarget?.dataset?.id ||
+      this.data.liveBanner?.championId ||
+      getLiveSession()?.championId ||
+      '';
+    if (!champId) return;
     triggerTapHaptic('light');
+    const url = `/pages/champion-detail/index?id=${champId}&mode=live`;
     wx.navigateTo({
-      url: `/pages/champion-detail/index?id=${this.data.liveBanner.championId}&mode=live`,
+      url,
+      fail: () => {
+        wx.redirectTo({ url });
+      },
     });
   },
 
@@ -252,8 +283,12 @@ Page({
     const banner = this.data.liveBanner;
     if (!banner) return;
     triggerTapHaptic('light');
+    const url = `/pages/match-add/index?championId=${banner.championId}&augmentIds=${banner.augmentIdsParam}&itemIds=${banner.itemIdsParam}`;
     wx.navigateTo({
-      url: `/pages/match-add/index?championId=${banner.championId}&augmentIds=${banner.augmentIdsParam}&itemIds=${banner.itemIdsParam}`,
+      url,
+      fail: () => {
+        wx.redirectTo({ url });
+      },
     });
   },
 

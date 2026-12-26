@@ -88,7 +88,15 @@ Component({
           deprecated: { label: `v${provenance.gamePatch} 已失效`, cls: 'deprecated' },
         };
         const info = map[provenance.freshness] || map.current;
-        const sourceText = (provenance.sources || []).map((s) => s.label).join(' · ');
+        const sourceText = (provenance.sources || [])
+          .filter(
+            (s) =>
+              !/mayhemmeta/i.test(String(s?.label || '')) &&
+              !/mayhemmeta/i.test(String(s?.refUrl || ''))
+          )
+          .map((s) => s.label)
+          .filter(Boolean)
+          .join(' · ');
         if (
           this.data.freshnessLabel !== info.label ||
           this.data.freshnessClass !== info.cls ||

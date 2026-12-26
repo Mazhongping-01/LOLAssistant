@@ -278,6 +278,7 @@ export function interpolateCdragonDesc(rawDesc, dataValues = {}, rarity = 1) {
     }
   }
   return String(rawDesc || '')
+    .replace(/\{\{\s*SpellName\s*\}\}/gi, '指定')
     .replace(/\{\{\s*Item_Keyword_OnHit\s*\}\}/gi, '攻击特效')
     .replace(/@([^@]+)@(%?)/g, (_m, expr, pctSign) => {
       const trimmedExpr = String(expr || '').trim();
@@ -333,7 +334,7 @@ export function cleanRiotItemHtml(rawHtml, plaintext = '') {
     .trim();
 
   const plain = String(plaintext || '').trim().replace(/[。；;]+$/g, '');
-  const merged = plain && stripped && !stripped.includes(plain) ? `${plain}。${stripped}` : stripped || plain;
+  const merged = stripped || plain;
   if (!merged) return '';
   return merged.length > 140 ? `${merged.slice(0, 139)}…` : merged;
 }
@@ -448,6 +449,8 @@ export async function buildOfflineCatalog(options = {}) {
   const externalDetails = options.externalDetails || loadCachedExternalDetails();
   const statsById = externalStats.statsById || {};
   const balanceById = externalStats.balanceById || {};
+  const augmentsByEn = externalStats.augmentsByEn || {};
+  const difficultyById = externalStats.difficultyById || {};
   const detailsById = externalDetails.detailsById || {};
 
   const { SEED_CHAMPIONS } = await import(
@@ -531,6 +534,7 @@ export async function buildOfflineCatalog(options = {}) {
     const extKey = normalizeExternalChampionId(id);
     const liveStat = statsById[extKey] || statsById[normalizeExternalChampionId(dKey)] || null;
     const liveBal = balanceById[extKey] || balanceById[normalizeExternalChampionId(dKey)] || null;
+    const liveDiff = difficultyById[extKey] || difficultyById[normalizeExternalChampionId(dKey)] || '中等';
     const buffTuple = liveBal
       ? liveBal.extra
         ? [liveBal.damageDealt, liveBal.damageTaken, liveBal.extra]
@@ -550,6 +554,7 @@ export async function buildOfflineCatalog(options = {}) {
       wr: typeof liveStat?.winRate === 'number' ? liveStat.winRate : null,
       pr: typeof liveStat?.pickRate === 'number' ? liveStat.pickRate : null,
       ...(liveStat?.statsSource ? { src: liveStat.statsSource } : {}),
+      diff: liveDiff,
       buff: buffTuple,
     });
   }
@@ -558,7 +563,15 @@ export async function buildOfflineCatalog(options = {}) {
   // 2. 组装全量官方海克斯强化符文（保留 rarity 0/1/2 全部正式可选符文，剔除 rarity 4 系统事件与 404 占位符）
   const seedAugEnSet = new Set(SEED_AUGMENTS.map((a) => cleanKey(a.enName)));
   const seedAugIdSet = new Set(SEED_AUGMENTS.map((a) => a.id));
+  const seedAugById = new Map(SEED_AUGMENTS.map((a) => [a.id, a]));
   const seedAugNameMap = new Map(SEED_AUGMENTS.map((a) => [cleanKey(a.enName), a.id]));
+  const seedAugZhNameMap = new Map();
+  for (const sa of SEED_AUGMENTS) {
+    for (const part of sa.name.split('/')) {
+      const t = part.trim();
+      if (t) seedAugZhNameMap.set(t, sa.id);
+    }
+  }
 
   const compactAugments = [];
   const seenAugIds = new Set();
@@ -569,23 +582,54 @@ export async function buildOfflineCatalog(options = {}) {
     if (EXCLUDED_AUGMENT_APIS.has(ca.apiName)) continue;
 
     const apiClean = cleanKey(ca.apiName);
-    const id = seedAugNameMap.get(apiClean) || toSnakeCase(ca.apiName || `aug_${ca.id}`);
+    const apiNoAram = cleanKey(String(ca.apiName || '').replace(/^ARAM_/i, ''));
+    const id =
+      seedAugNameMap.get(apiClean) ||
+      seedAugNameMap.get(apiNoAram) ||
+      seedAugZhNameMap.get(String(ca.name || '').trim()) ||
+      toSnakeCase(ca.apiName || `aug_${ca.id}`);
     if (!id || seenAugIds.has(id)) continue;
     seenAugIds.add(id);
 
     const tier = tierMap[ca.rarity] || 'gold';
-    const desc =
-      interpolateCdragonDesc(ca.desc, ca.dataValues, ca.rarity) ||
+    const curatedAug = seedAugById.get(id);
+    const rawAugDesc =
+      curatedAug?.description ||
       ca.cleanDesc ||
+      interpolateCdragonDesc(ca.desc, ca.dataValues, ca.rarity) ||
       `${ca.name}官方强化符文`;
-    const shortDesc = desc.length > 34 ? `${desc.slice(0, 33)}…` : desc;
-    const { category, bestRoles } = inferAugmentMeta(ca.name, desc);
+    const desc = rawAugDesc
+      .replace(/在每个回合开始时[，,]?/g, '每次重生时，')
+      .replace(/每回合一次[，,]?/g, '每次重生后首次触发，')
+      .replace(/每回合[，,]?/g, '每次重生时，')
+      .replace(/持续到回合结束的/g, '持续至阵亡的')
+      .replace(/你的队伍在每回合的第一次阵亡/g, '你阵亡时')
+      .replace(/如果在\d+回合之后拿取[，,]?则获得/g, '中后期拿取时额外获得');
+    const shortDesc =
+      curatedAug?.shortDesc || (desc.length > 34 ? `${desc.slice(0, 33)}…` : desc);
+    const inferredMeta = inferAugmentMeta(ca.name, desc);
+    const category = curatedAug?.category || inferredMeta.category;
+    const bestRoles =
+      curatedAug?.bestRoles && curatedAug.bestRoles.length > 0
+        ? curatedAug.bestRoles
+        : inferredMeta.bestRoles;
     const iconPath = ca.iconSmall
       ? ca.iconSmall.toLowerCase().replace(/^\/lol-game-data\/assets\//, 'assets/')
       : '';
     const pinyin = Array.from(
       new Set([toPinyinInitials(ca.name), id.replace(/_/g, ' ')].filter(Boolean))
     ).join(' ');
+
+    const extAug = augmentsByEn[cleanKey(ca.apiName)] || augmentsByEn[cleanKey(id)] || null;
+    const augWr = typeof extAug?.winRate === 'number' ? extAug.winRate : null;
+    const derivedScore =
+      augWr !== null
+        ? Math.round(Math.max(60, Math.min(98, 78 + (augWr - 50) * 2.2)))
+        : tier === 'prismatic'
+        ? 85
+        : tier === 'gold'
+        ? 80
+        : 75;
 
     compactAugments.push({
       id,
@@ -595,7 +639,10 @@ export async function buildOfflineCatalog(options = {}) {
       cat: category,
       short: shortDesc,
       desc,
-      score: tier === 'prismatic' ? 85 : tier === 'gold' ? 80 : 75,
+      score: derivedScore,
+      wr: augWr,
+      pr: typeof extAug?.pickRate === 'number' ? extAug.pickRate : null,
+      g: typeof extAug?.games === 'number' ? extAug.games : null,
       pinyin,
       roles: bestRoles,
       icon: iconPath,
@@ -646,10 +693,94 @@ export async function buildOfflineCatalog(options = {}) {
     rows.length === 0 ? '[]' : `[\n${rows.map((r) => `  ${JSON.stringify(r)},`).join('\n')}\n]`;
 
   // 3b. 将 MayhemMeta 单英雄真实分品阶高胜率海克斯与核心出装映射并校验到全量 173 英雄
-  const validItemIdSet = new Set([
-    ...Object.keys(SEED_ITEMS),
-    ...compactItems.map((it) => it.id),
+  const validItemById = new Map([
+    ...Object.entries(SEED_ITEMS),
+    ...compactItems.map((it) => [it.id, it]),
   ]);
+  const validItemIdSet = new Set(validItemById.keys());
+
+  const deriveAnvilKeysFromBuild = (buildTuple, roles) => {
+    const scores = {
+      ap: 0,
+      ad: 0,
+      crit: 0,
+      attack_speed: 0,
+      penetration: 0,
+      haste: 0,
+      health: 0,
+      resist: 0,
+      omnivamp: 0,
+      heal_shield: 0,
+      movespeed: 0,
+    };
+    const scoreItem = (iid, w) => {
+      const it = validItemById.get(iid);
+      const rawSnapItem = chosenItemsById.get(iid) || snapshot.items?.[iid];
+      if (!it && !rawSnapItem) return;
+      const tags = new Set(rawSnapItem?.tags || []);
+      const txt = `${it?.name || ''} ${it?.desc || ''}`;
+
+      if (tags.has('SpellDamage') || /提供[^。；]*法术强度/.test(txt)) scores.ap += w * 1.4;
+      if (tags.has('Damage') || /提供[^。；]*攻击力/.test(txt)) scores.ad += w * 1.3;
+      if (tags.has('CriticalStrike') || /提供[^。；]*暴击几率/.test(txt)) scores.crit += w * 1.6;
+      if (tags.has('AttackSpeed') || /提供[^。；]*攻击速度/.test(txt)) scores.attack_speed += w * 1.4;
+      if (
+        tags.has('ArmorPenetration') ||
+        tags.has('MagicPenetration') ||
+        /穿甲|护甲穿透|法术穿透/.test(txt)
+      ) {
+        scores.penetration += w * 1.5;
+      }
+      if (tags.has('AbilityHaste') || tags.has('CooldownReduction') || /技能急速/.test(txt)) {
+        scores.haste += w * 1.0;
+      }
+      if (tags.has('Health') || /提供[^。；]*\d+\s*(?:巨额)?生命值/.test(txt)) {
+        scores.health += w * 1.05;
+      }
+      if (
+        tags.has('Armor') ||
+        tags.has('SpellBlock') ||
+        tags.has('MagicResist') ||
+        /提供[^。；]*(?:护甲|魔抗|魔法抗性|双抗)/.test(txt)
+      ) {
+        scores.resist += w * 1.15;
+      }
+      if (tags.has('LifeSteal') || tags.has('SpellVamp') || /生命偷取|全能吸血/.test(txt)) {
+        scores.omnivamp += w * 1.1;
+      }
+      if (/治疗[和与]?护盾强度/.test(txt)) scores.heal_shield += w * 1.9;
+      if (tags.has('NonbootsMovement')) scores.movespeed += w * 0.5;
+    };
+
+    if (buildTuple) {
+      const [bootsId, coreIds, sitIds] = buildTuple;
+      if (bootsId) scoreItem(bootsId, 0.8);
+      for (const cid of coreIds || []) scoreItem(cid, 2.2);
+      for (const sid of sitIds || []) scoreItem(sid, 0.6);
+    }
+
+    // 若出装偏法强或偏物理，补充对应的穿透倾向（后期满装打肉收益高）
+    if (scores.ap >= 3.5 && scores.penetration < 2.2) scores.penetration += 2.0;
+    if (scores.ad >= 3.5 && scores.penetration < 2.2) scores.penetration += 1.8;
+
+    const ranked = Object.entries(scores)
+      .filter(([, v]) => v >= 1.4)
+      .sort((a, b) => b[1] - a[1])
+      .map(([k]) => k)
+      .slice(0, 4);
+
+    if (ranked.length >= 2) return ranked;
+    const primary = (roles && roles[0]) || 'fighter';
+    const fallbackByRole = {
+      mage: ['ap', 'penetration', 'haste'],
+      marksman: ['crit', 'attack_speed', 'ad', 'penetration'],
+      tank: ['health', 'resist', 'haste'],
+      fighter: ['ad', 'health', 'haste', 'resist'],
+      assassin: ['penetration', 'ad', 'haste'],
+      support: ['heal_shield', 'haste', 'ap'],
+    };
+    return fallbackByRole[primary] || fallbackByRole.fighter;
+  };
   const augIdByCleanEn = new Map();
   const augMetaById = new Map();
   for (const sa of SEED_AUGMENTS) {
@@ -733,6 +864,20 @@ export async function buildOfflineCatalog(options = {}) {
     if (buildTuples.length > 0) {
       row.blds = buildTuples;
     }
+    row.anv = deriveAnvilKeysFromBuild(buildTuples[0], row.roles);
+
+    // 真实对位克制与最佳队友（MayhemMeta 50+ 局对位胜率）
+    const toMuTuples = (arr) =>
+      (arr || [])
+        .filter((x) => x && x.id && typeof x.winRate === 'number')
+        .slice(0, 3)
+        .map((x) => [x.id, x.winRate]);
+    const muB = toMuTuples(det.matchups?.bestMatchups);
+    const muW = toMuTuples(det.matchups?.worstMatchups);
+    const muT = toMuTuples(det.matchups?.bestTeammates);
+    if (muB.length || muW.length || muT.length) {
+      row.mu = { b: muB, w: muW, t: muT };
+    }
   }
 
   // 4. 写出 miniprogram/data/officialCatalog.ts（紧凑表 + 运行时按定位与法力条智能组装完整可玩攻略）
@@ -748,6 +893,7 @@ import type {
   RoleType,
   TierRank,
 } from '../types/index';
+import { ANVIL_STAT_LABELS } from '../types/index';
 
 /**
  * 由 scripts/sync_pipeline/build_offline_catalog.mjs 基于 Riot Data Dragon (${ddragonVersion})、
@@ -758,6 +904,7 @@ import type {
 
 type CompactAugTuple = [string, number, number]; // [augmentId, winRate, games]
 type CompactBuildTuple = [string, string[], string[], number, number]; // [bootsId, coreItemIds, situationalItemIds, winRate, games]
+type CompactMatchupTuple = [string, number]; // [championId, winRate]
 
 interface CompactOfficialChampion {
   id: string;
@@ -772,6 +919,7 @@ interface CompactOfficialChampion {
   wr: number | null;
   pr: number | null;
   src?: string;
+  diff?: '简单' | '中等' | '较高';
   buff: [string, string] | [string, string, string];
   augs?: {
     p: CompactAugTuple[];
@@ -779,6 +927,12 @@ interface CompactOfficialChampion {
     s: CompactAugTuple[];
   };
   blds?: CompactBuildTuple[];
+  anv?: Array<AnvilStatRec['statKey']>;
+  mu?: {
+    b: CompactMatchupTuple[];
+    w: CompactMatchupTuple[];
+    t: CompactMatchupTuple[];
+  };
 }
 
 interface CompactOfficialAugment {
@@ -790,6 +944,9 @@ interface CompactOfficialAugment {
   short: string;
   desc: string;
   score: number;
+  wr: number | null;
+  pr: number | null;
+  g: number | null;
   pinyin: string;
   roles: RoleType[];
   icon: string;
@@ -801,14 +958,16 @@ const OFFICIAL_CHAMPION_ROWS: CompactOfficialChampion[] = ${formatCompactRows(co
 
 const OFFICIAL_AUGMENT_ROWS: CompactOfficialAugment[] = ${formatCompactRows(compactAugments)};
 
-const OFFICIAL_ITEM_ROWS: ItemInfo[] = ${formatCompactRows(compactItems)};
+const OFFICIAL_ITEM_ROWS: ItemInfo[] = ${formatCompactRows(
+    compactItems.filter((it) => !SEED_ITEMS[it.id])
+  )};
 
 const ROLE_DEFAULT_AUGMENTS: Record<RoleType, Champion['recommendedAugments']> = {
   mage: {
     prismatic: [
       { augmentId: 'jeweled_gauntlet', priority: 'S+', reason: '技能暴击大幅拔高团战爆发上限' },
       { augmentId: 'eureka', priority: 'S+', reason: '法强转化为巨额技能急速实现高频丢技能' },
-      { augmentId: 'spellwake', priority: 'S', reason: '远程技能命中附加贯穿桥面的地面爆炸震波' },
+      { augmentId: 'infernal_conduit', priority: 'S', reason: '技能附加无限叠加灼烧并高频返还基础技能冷却' },
     ],
     gold: [
       { augmentId: 'magic_missile', priority: 'S+', reason: '远程技能附带最大生命值百分比真伤飞弹' },
@@ -826,7 +985,7 @@ const ROLE_DEFAULT_AUGMENTS: Record<RoleType, Champion['recommendedAugments']> =
     ],
     gold: [
       { augmentId: 'its_critical', priority: 'S', reason: '快速补齐暴击率阈值提前迎来三件套强势期' },
-      { augmentId: 'vampirism', priority: 'S', reason: '提供高额全能吸血强化持续走A站撸续航' },
+      { augmentId: 'ethereal_weapon', priority: 'S', reason: '技能命中同步触发攻击特效放大混合输出' },
     ],
     silver: [
       { augmentId: 'typhoon', priority: 'S+', reason: '普攻额外分裂弩箭并施加攻击特效' },
@@ -837,14 +996,14 @@ const ROLE_DEFAULT_AUGMENTS: Record<RoleType, Champion['recommendedAugments']> =
     prismatic: [
       { augmentId: 'courageofthe_colossus', priority: 'S+', reason: '定身硬控敌军即刷巨额最大生命护盾' },
       { augmentId: 'goliath', priority: 'S+', reason: '巨幅提升最大生命值与体型，前排顶线神牌' },
-      { augmentId: 'slow_cooker', priority: 'S', reason: '贴身按自身最大生命值无限叠加范围灼烧' },
+      { augmentId: 'celestial_body', priority: 'S', reason: '巨幅提升基础生命值强化前排顶线承伤' },
     ],
     gold: [
       { augmentId: 'apex_inventor', priority: 'S+', reason: '大幅缩短心之钢与无终恨意装备触发冷却' },
       { augmentId: 'impassable', priority: 'S', reason: '同时获得余震双抗与冰川增幅减速领域' },
     ],
     silver: [
-      { augmentId: 'adamant', priority: 'S', reason: '控制命中持续叠加护甲与魔抗' },
+      { augmentId: 'dive_bomber', priority: 'S', reason: '阵亡引爆范围真实伤害强化开团换血收益' },
     ],
   },
   fighter: {
@@ -867,7 +1026,7 @@ const ROLE_DEFAULT_AUGMENTS: Record<RoleType, Champion['recommendedAugments']> =
     ],
     gold: [
       { augmentId: 'its_killing_time', priority: 'S+', reason: '大招挂全体印记结算二段高额真实伤害' },
-      { augmentId: 'vampirism', priority: 'S', reason: '高爆发伤害直接转化为高额回血锁血收割' },
+      { augmentId: 'flashy', priority: 'S', reason: '提供多层闪现充能大幅强化突进与收割拉扯' },
     ],
     silver: [
       { augmentId: 'blunt_force', priority: 'S', reason: '直接放大物理与双修刺客斩杀线' },
@@ -884,7 +1043,7 @@ const ROLE_DEFAULT_AUGMENTS: Record<RoleType, Champion['recommendedAugments']> =
     ],
     silver: [
       { augmentId: 'first_aid_kit', priority: 'S+', reason: '直接获得 25% 治疗与护盾强度加成' },
-      { augmentId: 'buff_buddies', priority: 'S', reason: '常驻红蓝双 Buff 支撑全程消耗与回蓝续航' },
+      { augmentId: 'erosion', priority: 'S', reason: '技能命中持续削减敌方双抗放大全队集火伤害' },
     ],
   },
 };
@@ -1067,10 +1226,7 @@ function hydrateMayhemAugmentRecs(
     priority: idx === 0 && winRate >= 52 ? 'S+' : idx <= 1 ? 'S' : 'A',
     winRate,
     games,
-    reason:
-      AUG_SHORT_DESC_MAP[augmentId]
-        ? \`\${AUG_SHORT_DESC_MAP[augmentId]}（MayhemMeta \${games} 局实战统计）\`
-        : \`MayhemMeta \${games} 局实战高胜率精选符文\`,
+    reason: AUG_SHORT_DESC_MAP[augmentId] || '当前英雄高胜率精选符文',
   }));
 }
 
@@ -1082,13 +1238,7 @@ function hydrateMayhemBuilds(
   if (!row.blds || row.blds.length === 0) return [fallbackBuild];
   const mayhemProv: DataProvenance = {
     ...prov,
-    sources: [
-      {
-        type: 'official_data',
-        label: \`MayhemMeta v\${APP_CONFIG.LOCAL_PATCH_VERSION} 实战出装统计\`,
-        refUrl: \`https://mayhemmeta.com/champions/\${row.id}\`,
-      },
-    ],
+    sources: [],
   };
   return row.blds.map(([bootsId, coreItemIds, situationalItemIds, winRate, games], idx) => ({
     id: \`build_\${row.id}_mayhem_\${idx + 1}\`,
@@ -1099,12 +1249,67 @@ function hydrateMayhemBuilds(
     situationalItemIds,
     winRate,
     games,
-    summary: \`基于 MayhemMeta \${games} 局海克斯大乱斗真实对局统计（三件套胜率 \${winRate}%），点击装备图标可查看属性与价格。\`,
-    allySynergy: fallbackBuild.allySynergy,
-    counterEnemyComps: fallbackBuild.counterEnemyComps,
-    avoidEnemyComps: fallbackBuild.avoidEnemyComps,
+    summary: \`基于 \${games} 局海克斯大乱斗真实对局统计（三件套胜率 \${winRate}%），点击装备图标可查看属性与价格。\`,
+    allySynergy: [],
+    counterEnemyComps: [],
+    avoidEnemyComps: [],
     provenance: mayhemProv,
   }));
+}
+
+const ANVIL_DERIVED_REASONS: Record<AnvilStatRec['statKey'], string> = {
+  ap: '核心出装以法术强度为核心，锻体堆法强可线性放大技能伤害',
+  ad: '核心出装偏高攻击力加成，锻体补攻击力直接提升爆发与持续输出',
+  crit: '核心出装围绕暴击体系构建，锻体补暴击率/爆伤收益最高',
+  attack_speed: '核心出装依赖高攻速与攻击特效，锻体补攻速显著拉高每秒输出',
+  penetration: '中后期敌方护甲/魔抗成型后，锻体抢双穿收益远超纯面板',
+  haste: '核心出装需要高频技能循环，锻体补技能急速加快输出与控制节奏',
+  health: '核心出装包含生命值成长或半肉装，锻体补最大生命值提高团战容错',
+  resist: '核心出装侧重前排双抗承伤，锻体补护甲与魔抗大幅提高有效生命质量',
+  omnivamp: '核心出装含吸血续航机制，锻体补全能吸血增强残局持续作战能力',
+  heal_shield: '核心出装以治疗/护盾增益为主，锻体补奶盾强度放大团队续航',
+  movespeed: '核心出装含机动移速属性，锻体补移速强化拉扯风筝与切入找角度能力',
+};
+
+function hydrateDerivedAnvils(keys?: Array<AnvilStatRec['statKey']>): AnvilStatRec[] {
+  if (!keys || keys.length === 0) return [];
+  return keys.map((statKey, idx) => ({
+    statKey,
+    label: ANVIL_STAT_LABELS[statKey] || statKey,
+    tier: idx <= 1 ? 'T1' : idx === 2 ? 'T2' : 'T3',
+    reason: ANVIL_DERIVED_REASONS[statKey] || '基于核心出装属性倾向推导',
+  }));
+}
+
+function hydrateMatchups(mu?: CompactOfficialChampion['mu']): Champion['matchups'] | undefined {
+  if (!mu) return undefined;
+  const mapList = (arr?: CompactMatchupTuple[]) =>
+    (arr || []).map(([championId, winRate]) => ({ championId, winRate }));
+  return {
+    bestMatchups: mapList(mu.b),
+    worstMatchups: mapList(mu.w),
+    bestTeammates: mapList(mu.t),
+  };
+}
+
+export function applyOfficialAugmentStats(curatedAugments: Augment[]): Augment[] {
+  const byId = new Map<string, CompactOfficialAugment>();
+  const byEn = new Map<string, CompactOfficialAugment>();
+  for (const row of OFFICIAL_AUGMENT_ROWS) {
+    byId.set(row.id, row);
+    byEn.set(row.en.toLowerCase().replace(/[^a-z0-9]/g, ''), row);
+  }
+  return curatedAugments.map((aug) => {
+    const row =
+      byId.get(aug.id) || byEn.get((aug.enName || '').toLowerCase().replace(/[^a-z0-9]/g, ''));
+    if (!row || typeof row.wr !== 'number') return aug;
+    return {
+      ...aug,
+      winRate: row.wr,
+      pickRate: row.pr,
+      games: row.g,
+    };
+  });
 }
 
 export function applyOfficialLiveStats(curatedChampions: Champion[]): Champion[] {
@@ -1144,9 +1349,7 @@ export function applyOfficialLiveStats(curatedChampions: Champion[]): Champion[]
             priority: topWr >= 52 ? 'S+' : 'S',
             winRate: topWr,
             games: topGames,
-            reason: AUG_SHORT_DESC_MAP[topId]
-              ? \`\${AUG_SHORT_DESC_MAP[topId]}（MayhemMeta \${topGames} 局高胜率推荐）\`
-              : \`MayhemMeta \${topGames} 局实战高胜率推荐\`,
+            reason: AUG_SHORT_DESC_MAP[topId] || '当前英雄高胜率精选符文',
           });
         }
       }
@@ -1203,6 +1406,8 @@ export function applyOfficialLiveStats(curatedChampions: Champion[]): Champion[]
             ...(row.buff[2] ? { extra: row.buff[2] } : ch.aramBuff?.extra ? { extra: ch.aramBuff.extra } : {}),
           }
         : ch.aramBuff,
+      ...(row.diff ? { difficulty: row.diff } : {}),
+      ...(row.mu ? { matchups: hydrateMatchups(row.mu) } : {}),
       recommendedAugments: {
         prismatic: enrichRecList(ch.recommendedAugments.prismatic, row.augs?.p),
         gold: enrichRecList(ch.recommendedAugments.gold, row.augs?.g),
@@ -1236,13 +1441,14 @@ export function getOfficialExtraChampions(excludeIds: Set<string>, excludeDdrago
       winRate: row.wr,
       pickRate: row.pr,
       ...(row.src ? { statsSource: row.src } : {}),
-      funIndex: 4,
-      difficulty: '中等',
+      funIndex: null,
+      difficulty: row.diff || '中等',
       aramBuff: {
         damageDealt: row.buff[0],
         damageTaken: row.buff[1],
         ...(row.buff[2] ? { extra: row.buff[2] } : {}),
       },
+      ...(row.mu ? { matchups: hydrateMatchups(row.mu) } : {}),
       oneLiner: \`\${row.title}（\${row.name}）v\${APP_CONFIG.LOCAL_PATCH_VERSION} 海斗真实胜率出装与高胜率符文配置\`,
       recommendedAugments: {
         prismatic: hydrateMayhemAugmentRecs(row.augs?.p, roleAugFallback.prismatic),
@@ -1250,14 +1456,10 @@ export function getOfficialExtraChampions(excludeIds: Set<string>, excludeDdrago
         silver: hydrateMayhemAugmentRecs(row.augs?.s, roleAugFallback.silver),
       },
       builds: hydrateMayhemBuilds(row, prov, roleBuildFallback),
-      anvilPriorities: ROLE_DEFAULT_ANVILS[primary] || ROLE_DEFAULT_ANVILS.fighter,
+      anvilPriorities: hydrateDerivedAnvils(row.anv),
       comboIds: [],
-      tips: [
-        \`优先围绕【\${row.title}】的核心定位选择契合强化符文，可在实时对局页录入本局已拿海克斯获取动态变阵建议。\`,
-      ],
-      pitfalls: [
-        '留意敌方阵容控制链与主要伤害类型，顺风补穿透扩大优势，逆风提前补保命防装。',
-      ],
+      tips: [],
+      pitfalls: [],
       provenance: prov,
     });
   }
@@ -1286,10 +1488,13 @@ export function getOfficialExtraAugments(excludeIds: Set<string>, excludeEnNames
       shortDesc: row.short,
       description: row.desc,
       baseScore: row.score,
+      winRate: row.wr,
+      pickRate: row.pr,
+      games: row.g,
       tags: ['官网实装', tierLabelMap[row.tier]],
       aliases: [row.name],
       pinyin: row.pinyin,
-      tips: '结合当前英雄核心输出机制与敌我阵容灵活选用。',
+      tips: '',
       bestRoles: row.roles,
       bestChampionIds: [],
       synergyAugmentIds: [],
@@ -1335,7 +1540,7 @@ export function getOfficialExtraItems(excludeIds?: Set<string>): Record<string, 
     mergedLexChamps.set(rc.id, s);
   }
 
-  const mergedLexAugs = new Map(BASE_LEXICON.augments.map((a) => [a.id, new Set(a.keys)]));
+  const mergedLexAugs = new Map();
   for (const sa of SEED_AUGMENTS) {
     const s = mergedLexAugs.get(sa.id) || new Set();
     for (const k of [sa.name, ...(sa.aliases || [])]) if (k) s.add(k);

@@ -43,7 +43,7 @@
 
     <!-- 本局海克斯 -->
     <view class="sub-head">
-      <text class="sub-lbl">本局海克斯（{{selectedAugments.length}}/4）</text>
+      <text class="sub-lbl">本局海克斯（{{selectedAugments.length}}）</text>
       <text class="sub-add" bindtap="onOpenAugPicker">+ 添加海克斯</text>
     </view>
     <view class="aug-tags">
@@ -121,7 +121,7 @@
       <view class="search-bar" style="margin-bottom: 14rpx;">
         <input
           class="search-input"
-          placeholder="搜海克斯名称 / 首字母"
+          placeholder="搜索(名称/俗称/首字母)"
           placeholder-class="search-placeholder"
           value="{{augQuery}}"
           bindinput="onAugSearchInput"
@@ -152,7 +152,7 @@
       <view class="search-bar" style="margin-bottom: 14rpx;">
         <input
           class="search-input"
-          placeholder="搜装备名 / 简称（如 大面具、心之钢、鬼书）"
+          placeholder="搜索(名称/俗称/首字母)"
           placeholder-class="search-placeholder"
           value="{{itemQuery}}"
           bindinput="onItemSearchInput"

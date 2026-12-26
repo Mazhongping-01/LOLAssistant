@@ -49,7 +49,7 @@
 
   <!-- 常用英雄网格 -->
   <view hidden="{{activeTab !== 'favorites'}}">
-    <view class="fav-grid">
+    <view class="fav-grid" wx:if="{{favorites.length > 0}}">
       <view
         class="fav-card"
         wx:for="{{favorites}}"
@@ -64,6 +64,12 @@
         <text class="fav-name">{{item.title}}</text>
         <text class="fav-tier">{{item.tier}} · {{item.winRateText}}</text>
       </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{favorites.length === 0}}">
+      <text class="empty-icon">★</text>
+      <text class="empty-title">还没有收藏常用英雄</text>
+      <text class="empty-desc">在英雄详情页点右上角「☆」即可收藏，首页也会自动置顶秒点</text>
     </view>
   </view>
 

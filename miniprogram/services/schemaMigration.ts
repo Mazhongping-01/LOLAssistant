@@ -145,7 +145,10 @@ export function normalizeChampion(raw: any, defaultPatch?: string): Champion {
       typeof obj.pickRate === 'number' && Number.isFinite(obj.pickRate) && obj.pickRate > 0
         ? obj.pickRate
         : null,
-    funIndex: asNumber(obj.funIndex, 4),
+    funIndex:
+      typeof obj.funIndex === 'number' && Number.isFinite(obj.funIndex) && obj.funIndex > 0
+        ? obj.funIndex
+        : null,
     difficulty: ['简单', '中等', '较高'].includes(obj.difficulty) ? obj.difficulty : '中等',
     aramBuff: {
       ...buff,

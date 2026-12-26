@@ -47,7 +47,17 @@ const VALID_SOURCE_TYPES = new Set([
 
 const WEB_SOURCE_TYPES = new Set(['youtube', 'reddit', 'bilibili', 'nga', 'data_site']);
 
-const BOOT_ITEM_IDS = new Set(['3020', '3006', '3158', '3047', '3111', '3009', '3117', '2422']);
+const BOOT_ITEM_IDS = new Set([
+  '3020',
+  '3006',
+  '3008',
+  '3158',
+  '3047',
+  '3111',
+  '3009',
+  '3117',
+  '2422',
+]);
 const TEAR_ITEM_IDS = new Set(['3042', '3004', '3003', '3040', '3119', '3121', '3070']);
 const PURE_AP_SCALING_AUGMENTS = new Set(['eureka', 'phenomenal_evil', 'big_brain']);
 const AP_ITEM_HINTS = new Set([
@@ -1152,9 +1162,13 @@ export function evaluateCandidateCombo(candidate, ctx, thresholds = DEFAULT_THRE
   const comboId =
     candidate.id && String(candidate.id).startsWith('combo_')
       ? String(candidate.id)
-      : `combo_${toSnakeCase(
-          `${resolvedChamps[0].id}_${resolvedCoreAugs.map((a) => a.id).join('_')}`
-        ).slice(0, 36) || crypto.randomBytes(4).toString('hex')}`;
+      : `combo_${
+          toSnakeCase(
+            `${resolvedChamps[0].id}_${resolvedCoreAugs.map((a) => a.id).join('_')}`
+          )
+            .slice(0, 36)
+            .replace(/_+$/, '') || crypto.randomBytes(4).toString('hex')
+        }`;
 
   const normalizedCombo = {
     id: comboId,
@@ -1372,10 +1386,25 @@ export function computeComboSimilarity(comboA, comboB, ctx) {
     !itemsA.bootId || !itemsB.bootId || itemsA.bootId === itemsB.bootId ? 1.0 : 0.0;
   const itemScore = 0.9 * majorRatio + 0.1 * bootMatch;
 
-  // 3. 英雄与职业定位维度 (20%)
+  // 3. 英雄与职业定位维度 (20%) + 跨英雄异构机制熔断
   const champsA = comboA.championIds || [];
   const champsB = comboB.championIds || [];
   const sharedChamps = champsA.filter((id) => champsB.includes(id)).length;
+
+  if (champsA.length > 0 && champsB.length > 0 && sharedChamps === 0) {
+    const isExactMultiCore =
+      coreA.size >= 2 && coreA.size === coreB.size && directCoreHits === coreA.size;
+    if (!isExactMultiCore || majorRatio < 0.75) {
+      return {
+        totalScore: 0,
+        augScore: Number(augScore.toFixed(4)),
+        itemScore: Number(itemScore.toFixed(4)),
+        heroScore: 0,
+        blocked: true,
+        blockReason: '不同英雄专属机制构筑不跨英雄合并',
+      };
+    }
+  }
 
   let heroScore = 0;
   if (sharedChamps > 0) {

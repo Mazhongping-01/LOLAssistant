@@ -19,9 +19,16 @@ export const EXTERNAL_DETAILS_CACHE_PATH = path.join(
 );
 
 const MAYHEM_META_URL = 'https://mayhemmeta.com/';
+const MAYHEM_META_AUGMENTS_URL = 'https://mayhemmeta.com/augments';
 const MAYHEM_META_CHAMP_BASE = 'https://mayhemmeta.com/champions/';
 const MERAKI_CHAMPIONS_URL =
   'https://cdn.merakianalytics.com/riot/lol/resources/latest/en-US/champions.json';
+const DDRAGON_VERSIONS_URL = 'https://ddragon.leagueoflegends.com/api/versions.json';
+const CDRAGON_CHERRY_AUGMENTS_ZH =
+  'https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/cherry-augments.json';
+const CDRAGON_ARENA_ZH = 'https://raw.communitydragon.org/latest/cdragon/arena/zh_cn.json';
+const CDRAGON_ZH_STRINGTABLE =
+  'https://raw.communitydragon.org/latest/game/zh_cn/data/menu/en_us/lol.stringtable.json';
 
 const SLUG_TO_CANONICAL_ID = {
   monkeyking: 'wukong',
@@ -121,6 +128,302 @@ export function parseMayhemMetaHtml(html) {
   }
 
   return byId;
+}
+
+/**
+ * 解析 MayhemMeta 全服海克斯胜率排行榜 (https://mayhemmeta.com/augments)
+ */
+export function parseMayhemMetaAugmentsHtml(html) {
+  const byCleanEn = {};
+  const rows = String(html || '').match(/<tr[\s\S]*?<\/tr>/g) || [];
+  for (const rowHtml of rows) {
+    const hrefMatch = rowHtml.match(/href="\/augments\/(\d+)"/i);
+    if (!hrefMatch) continue;
+    const numericId = hrefMatch[1];
+    const plain = rowHtml
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&#x27;/g, "'")
+      .replace(/&amp;/g, '&')
+      .replace(/\s+/g, ' ')
+      .trim();
+    // 行格式示例：1 Windspeaker's Blessing S 59.33 % 0.38% 13,677 9.83%
+    const m = plain.match(
+      /^\d+\s+(.+?)\s+([SABCD])\s+(\d{2}\.\d{1,2})\s*%\s+(\d{1,2}\.\d{1,2})\s*%\s+([\d,]+)/
+    );
+    if (!m) continue;
+    const enName = m[1].trim();
+    const clean = enName.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const winRate = Number(m[3]);
+    const pickRate = Number(m[4]);
+    const games = Number(m[5].replace(/,/g, ''));
+    if (!clean || !Number.isFinite(winRate) || winRate <= 0 || winRate >= 100) continue;
+    byCleanEn[clean] = {
+      id: numericId,
+      enName,
+      rawTier: m[2],
+      winRate: Number(winRate.toFixed(2)),
+      pickRate: Number.isFinite(pickRate) ? Number(pickRate.toFixed(2)) : null,
+      games: Number.isFinite(games) ? games : 0,
+    };
+  }
+  return byCleanEn;
+}
+
+function cleanStringtableDesc(raw) {
+  return String(raw || '')
+    .replace(/\{\{\s*SpellName\s*\}\}/gi, '指定')
+    .replace(/\{\{\s*Item_Keyword_OnHit\s*\}\}/gi, '攻击特效')
+    .replace(/\{\{[^}]+\}\}/g, '')
+    .replace(/@[^@]+@(%?)/g, (_m, pct) => (pct ? '一定比例' : '一定数值'))
+    .replace(/<br\s*\/?>/gi, '；')
+    .replace(/<[^>]+>/g, '')
+    .replace(/%i:[^%]+%/g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/。；+/g, '。')
+    .replace(/；。+/g, '。')
+    .replace(/；+/g, '；')
+    .replace(/[；;，,\s]+$/g, '')
+    .trim();
+}
+
+/**
+ * 拉取 100% 纯海克斯大乱斗（ARAM Mayhem）实装海克斯符文池：
+ * 1) 以 MayhemMeta 海克斯大乱斗实装 235 张海克斯 ID 为唯一白名单（剔除斗魂竞技场专属符文）
+ * 2) 用 CommunityDragon cherry-augments.json 精确匹配全部 235 张官方中文名、品阶与图标
+ * 3) 用 arena/zh_cn.json + 客户端官方简体中文 stringtable 补齐全部海斗专属海克斯中文效果描述
+ */
+export async function fetchPureAramMayhemAugments(interpolateCdragonDesc) {
+  const [mmHtml, cherryZh, arenaZh, stringtable] = await Promise.all([
+    fetchWithTimeout(MAYHEM_META_AUGMENTS_URL, 15000).then((r) => r.text()),
+    fetchWithTimeout(CDRAGON_CHERRY_AUGMENTS_ZH, 15000).then((r) => r.json()),
+    fetchWithTimeout(CDRAGON_ARENA_ZH, 15000).then((r) => r.json()).catch(() => ({ augments: [] })),
+    fetchWithTimeout(CDRAGON_ZH_STRINGTABLE, 30000).then((r) => r.json()).catch(() => ({ entries: {} })),
+  ]);
+
+  const rows = String(mmHtml || '').match(/<tr[\s\S]*?<\/tr>/g) || [];
+  const mayhemIds = [];
+  const seenIds = new Set();
+  for (const r of rows) {
+    const m = r.match(/href="\/augments\/(\d+)"/i);
+    if (m && !seenIds.has(m[1])) {
+      seenIds.add(m[1]);
+      mayhemIds.push(m[1]);
+    }
+  }
+
+  const clean = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const cherryById = new Map((cherryZh || []).map((a) => [String(a.id), a]));
+  const arenaByApi = new Map((arenaZh.augments || []).map((a) => [clean(a.apiName), a]));
+  const arenaByName = new Map((arenaZh.augments || []).map((a) => [a.name, a]));
+  const entries = stringtable?.entries || {};
+
+  // 建立中文名 -> stringtable key 前缀索引，覆盖拼写差异（如 weeewooweewoo / burnbabyburn）
+  const prefixesByName = new Map();
+  for (const [k, v] of Object.entries(entries)) {
+    if (!k.endsWith('_name')) continue;
+    const val = String(v || '')
+      .replace(/<[^>]+>/g, '')
+      .replace(/^任务[：:]\s*/, '')
+      .trim();
+    if (!val) continue;
+    const prefix = k.slice(0, -5);
+    const barePrefix = prefix.replace(/^(kiwi_aram_|kiwi_augment_|kiwi_|cherry_|augment_)/, '');
+    if (!prefixesByName.has(val)) prefixesByName.set(val, new Set());
+    const set = prefixesByName.get(val);
+    for (const p of [
+      prefix,
+      `kiwi_augment_${barePrefix}`,
+      `kiwi_${barePrefix}`,
+      `cherry_${barePrefix}`,
+      `augment_${barePrefix}`,
+      barePrefix,
+    ]) {
+      set.add(p);
+    }
+  }
+
+  const resolveStringtableRefs = (str, depth = 0) => {
+    if (!str || depth > 3) return str || '';
+    return String(str).replace(/\{\{([^}]+)\}\}/g, (_m, ref) => {
+      const key = ref.trim().toLowerCase();
+      if (key === 'spellname') return '指定';
+      if (entries[key]) return resolveStringtableRefs(entries[key], depth + 1);
+      return '';
+    });
+  };
+
+  const rarityMap = { kSilver: 0, kGold: 1, kPrismatic: 2 };
+  const pureAugments = [];
+
+  for (const id of mayhemIds) {
+    const ch = cherryById.get(id);
+    if (!ch || !ch.nameTRA) continue;
+    const rarity = rarityMap[ch.rarity];
+    if (rarity === undefined) continue;
+
+    const apiName = String(ch.augmentNameId || `Augment${id}`).trim();
+    const apiLow = apiName.toLowerCase();
+    const apiClean = clean(apiName);
+    const apiNoAramLow = apiLow.replace(/^aram_/, '');
+    const apiNoAramClean = clean(apiNoAramLow);
+    const cleanZhName = String(ch.nameTRA).replace(/^任务[：:]\s*/, '').trim();
+    const arenaHit = arenaByApi.get(apiClean) || arenaByApi.get(apiNoAramClean) || arenaByName.get(ch.nameTRA) || null;
+
+    let rawDesc = '';
+    let cleanDesc = '';
+    const dataValues = arenaHit?.dataValues || {};
+
+    // 1) 优先匹配客户端官方海克斯大乱斗 stringtable (kiwi_ / augment_ / cherry_)
+    const candidatePrefixes = new Set([
+      `kiwi_${apiLow}`,
+      `kiwi_${apiClean}`,
+      `kiwi_aram_${apiNoAramLow}`,
+      `kiwi_aram_${apiNoAramClean}`,
+      `kiwi_augment_${apiNoAramLow}`,
+      `kiwi_augment_${apiNoAramClean}`,
+      `augment_${apiNoAramLow}`,
+      `augment_${apiNoAramClean}`,
+      apiNoAramLow,
+      apiNoAramClean,
+      ...(prefixesByName.get(ch.nameTRA) || []),
+      ...(prefixesByName.get(cleanZhName) || []),
+      `cherry_${apiNoAramLow}`,
+      `cherry_${apiNoAramClean}`,
+    ]);
+    const suffixes = [
+      '_summary',
+      '_description',
+      '_desc',
+      '_tooltip',
+      '_quest_desc',
+      '1_quest_desc',
+      '_questmilestone',
+      '_milestone1',
+      '_questcomplete',
+    ];
+    for (const p of candidatePrefixes) {
+      for (const suf of suffixes) {
+        const val = entries[`${p}${suf}`];
+        if (!val) continue;
+        const resolved = resolveStringtableRefs(val);
+        const candidate =
+          typeof interpolateCdragonDesc === 'function' && Object.keys(dataValues).length > 0
+            ? interpolateCdragonDesc(resolved, dataValues, rarity)
+            : cleanStringtableDesc(resolved);
+        if (
+          candidate &&
+          candidate.length >= 6 &&
+          candidate !== ch.nameTRA &&
+          !/回合|竞技场/.test(candidate)
+        ) {
+          rawDesc = resolved;
+          cleanDesc = candidate;
+          break;
+        }
+      }
+      if (cleanDesc) break;
+    }
+
+    // 2) 回退到 CDragon arena/zh_cn（带完整数值 dataValues 插值）
+    if (!cleanDesc && arenaHit && arenaHit.desc) {
+      rawDesc = arenaHit.desc;
+      cleanDesc =
+        typeof interpolateCdragonDesc === 'function'
+          ? interpolateCdragonDesc(arenaHit.desc, dataValues, rarity)
+          : cleanStringtableDesc(arenaHit.desc);
+    }
+
+    // 3) 再次回退到允许含回合字样的 stringtable 条目并做大乱斗语境替换
+    if (!cleanDesc) {
+      for (const p of candidatePrefixes) {
+        for (const suf of suffixes) {
+          const val = entries[`${p}${suf}`];
+          if (!val) continue;
+          const resolved = resolveStringtableRefs(val);
+          const candidate = cleanStringtableDesc(resolved);
+          if (candidate && candidate.length >= 6 && candidate !== ch.nameTRA) {
+            rawDesc = resolved;
+            cleanDesc = candidate;
+            break;
+          }
+        }
+        if (cleanDesc) break;
+      }
+    }
+
+    if (!cleanDesc) {
+      cleanDesc = `${ch.nameTRA}（海克斯大乱斗强化符文）`;
+    }
+
+    // 清洗残留的占位变量与回合制表述，统一为海克斯大乱斗实时对局语境
+    cleanDesc = cleanDesc
+      .replace(/@[A-Za-z0-9_.*+-]+@%?/g, '')
+      .replace(/%i:[^%]+%/g, '')
+      .replace(/在每个回合开始时[，,]?/g, '每次重生时，')
+      .replace(/每回合一次[，,]?/g, '每次重生后首次触发，')
+      .replace(/每回合[，,]?/g, '每次重生时，')
+      .replace(/持续到回合结束的/g, '持续至阵亡的')
+      .replace(/你的队伍在每回合的第一次阵亡/g, '你阵亡时')
+      .replace(/如果在\d+回合之后拿取[，,]?则获得/g, '中后期拿取时额外获得')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+
+    pureAugments.push({
+      id: String(ch.id),
+      apiName,
+      name: String(ch.nameTRA).trim(),
+      desc: rawDesc || cleanDesc,
+      cleanDesc,
+      dataValues,
+      rarity,
+      iconSmall: ch.augmentSmallIconPath || arenaHit?.iconSmall || '',
+    });
+  }
+
+  return pureAugments;
+}
+
+/**
+ * 将 Riot Data Dragon 官方 info.difficulty (1~10) 映射为中文难度档位
+ */
+export function mapOfficialDifficulty(rawDiff) {
+  const n = Number(rawDiff);
+  if (!Number.isFinite(n) || n <= 0) return '中等';
+  if (n <= 3) return '简单';
+  if (n <= 7) return '中等';
+  return '较高';
+}
+
+/**
+ * 解析 MayhemMeta 单英雄详情页中的 Best Teammates / Best Matchups / Worst Matchups 表格
+ */
+function extractMatchupTable(html, headingText) {
+  const idx = html.indexOf(`>${headingText}<`);
+  if (idx < 0) return [];
+  const tblEnd = html.indexOf('</table>', idx);
+  const tbl = html.slice(idx, tblEnd > idx ? tblEnd : idx + 6000);
+  const trs = tbl.match(/<tr[\s\S]*?<\/tr>/g) || [];
+  const items = [];
+  const seen = new Set();
+  for (const tr of trs.slice(1)) {
+    const slugMatch = tr.match(/href="\/champions\/([a-z0-9_-]+)"/i);
+    if (!slugMatch) continue;
+    const id = normalizeExternalChampionId(slugMatch[1]);
+    if (!id || seen.has(id)) continue;
+    const plain = tr
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&#x27;/g, "'")
+      .replace(/\s+/g, ' ')
+      .trim();
+    // 行格式示例：Fiora 1.08 % 60.27 % ( + 7.85 )
+    const pcts = [...plain.matchAll(/(\d{1,2}\.\d{1,2})\s*%/g)].map((x) => Number(x[1]));
+    const winRate = pcts.length >= 2 ? pcts[1] : pcts[0];
+    if (!Number.isFinite(winRate) || winRate <= 0 || winRate >= 100) continue;
+    seen.add(id);
+    items.push({ id, winRate: Number(winRate.toFixed(2)) });
+    if (items.length >= 3) break;
+  }
+  return items;
 }
 
 /**
@@ -291,11 +594,20 @@ export function parseMayhemMetaChampionDetailHtml(html) {
     });
   }
 
+  const bestTeammates = extractMatchupTable(html, 'Best Teammates');
+  const bestMatchups = extractMatchupTable(html, 'Best Matchups');
+  const worstMatchups = extractMatchupTable(html, 'Worst Matchups');
+
   return {
     augments: augmentsByTier,
     builds,
     boots: boots.slice(0, 2),
     popularItems: popularItems.slice(0, 10),
+    matchups: {
+      bestTeammates,
+      bestMatchups,
+      worstMatchups,
+    },
   };
 }
 
@@ -440,19 +752,51 @@ async function fetchWithTimeout(url, timeoutMs = 12000) {
 
 export function loadCachedExternalStats() {
   if (!fs.existsSync(EXTERNAL_STATS_CACHE_PATH)) {
-    return { statsById: {}, balanceById: {}, sources: [], fetchedAt: '' };
+    return {
+      statsById: {},
+      balanceById: {},
+      augmentsByEn: {},
+      difficultyById: {},
+      sources: [],
+      fetchedAt: '',
+    };
   }
   try {
     const raw = JSON.parse(fs.readFileSync(EXTERNAL_STATS_CACHE_PATH, 'utf8'));
     return {
       statsById: raw.statsById || {},
       balanceById: raw.balanceById || {},
+      augmentsByEn: raw.augmentsByEn || {},
+      difficultyById: raw.difficultyById || {},
       sources: Array.isArray(raw.sources) ? raw.sources : [],
       fetchedAt: raw.fetchedAt || '',
     };
   } catch {
-    return { statsById: {}, balanceById: {}, sources: [], fetchedAt: '' };
+    return {
+      statsById: {},
+      balanceById: {},
+      augmentsByEn: {},
+      difficultyById: {},
+      sources: [],
+      fetchedAt: '',
+    };
   }
+}
+
+async function fetchDdragonDifficulties() {
+  const versions = await fetchWithTimeout(DDRAGON_VERSIONS_URL, 10000).then((r) => r.json());
+  const latest = versions[0];
+  const champJson = await fetchWithTimeout(
+    `https://ddragon.leagueoflegends.com/cdn/${latest}/data/zh_CN/champion.json`,
+    12000
+  ).then((r) => r.json());
+  const byId = {};
+  for (const ch of Object.values(champJson.data || {})) {
+    const id = normalizeExternalChampionId(ch.id);
+    if (!id) continue;
+    byId[id] = mapOfficialDifficulty(ch.info?.difficulty);
+  }
+  return byId;
 }
 
 export async function fetchExternalChampionStats({ saveCache = true } = {}) {
@@ -460,11 +804,15 @@ export async function fetchExternalChampionStats({ saveCache = true } = {}) {
   const fetchedAt = formatCstNow();
   let statsById = {};
   let balanceById = {};
+  let augmentsByEn = {};
+  let difficultyById = {};
   const sources = [];
 
-  const [mayhemRes, merakiRes] = await Promise.allSettled([
+  const [mayhemRes, merakiRes, augRes, diffRes] = await Promise.allSettled([
     fetchWithTimeout(MAYHEM_META_URL, 12000).then((r) => r.text()),
     fetchWithTimeout(MERAKI_CHAMPIONS_URL, 12000).then((r) => r.json()),
+    fetchWithTimeout(MAYHEM_META_AUGMENTS_URL, 12000).then((r) => r.text()),
+    fetchDdragonDifficulties(),
   ]);
 
   if (mayhemRes.status === 'fulfilled') {
@@ -502,13 +850,40 @@ export async function fetchExternalChampionStats({ saveCache = true } = {}) {
     balanceById = cached.balanceById;
   }
 
+  if (augRes.status === 'fulfilled') {
+    const parsed = parseMayhemMetaAugmentsHtml(augRes.value);
+    if (Object.keys(parsed).length >= 50) {
+      augmentsByEn = parsed;
+      sources.push({
+        type: 'official',
+        label: 'MayhemMeta 全服海克斯胜率统计',
+        refUrl: MAYHEM_META_AUGMENTS_URL,
+      });
+    } else {
+      augmentsByEn = cached.augmentsByEn;
+    }
+  } else {
+    console.warn('[external-stats] MayhemMeta augments 拉取失败:', augRes.reason?.message || augRes.reason);
+    augmentsByEn = cached.augmentsByEn;
+  }
+
+  if (diffRes.status === 'fulfilled' && Object.keys(diffRes.value).length >= 100) {
+    difficultyById = diffRes.value;
+  } else {
+    difficultyById = cached.difficultyById;
+  }
+
   const result = {
     fetchedAt,
     statsCount: Object.keys(statsById).length,
     balanceCount: Object.keys(balanceById).length,
+    augmentsCount: Object.keys(augmentsByEn).length,
+    difficultyCount: Object.keys(difficultyById).length,
     sources: sources.length > 0 ? sources : cached.sources,
     statsById,
     balanceById,
+    augmentsByEn,
+    difficultyById,
   };
 
   if (saveCache && (result.statsCount > 0 || result.balanceCount > 0)) {

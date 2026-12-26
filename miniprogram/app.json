@@ -5,6 +5,7 @@
     "pages/combos/index",
     "pages/mine/index",
     "pages/champion-detail/index",
+    "pages/augment-decision/index",
     "pages/match-add/index",
     "pages/admin-review/index"
   ],
@@ -14,7 +15,7 @@
     "backgroundColorTop": "#070E1A",
     "backgroundColorBottom": "#070E1A",
     "navigationBarBackgroundColor": "#0A1428",
-    "navigationBarTitleText": "海斗助手",
+    "navigationBarTitleText": "海斗系统",
     "navigationBarTextStyle": "white"
   },
   "tabBar": {

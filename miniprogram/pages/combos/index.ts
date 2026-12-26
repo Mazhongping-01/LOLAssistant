@@ -22,6 +22,8 @@ import { syncCustomTabBar } from '../../utils/tabBar';
 
 interface ResolvedCombo extends ComboBuild {
   coreAugments: Augment[];
+  bonusAugments: Augment[];
+  coreDistinctionText: string;
   resolvedChampions: Array<{ id: string; title: string; avatarUrl: string }>;
   resolvedItems: Array<ItemInfo & { iconUrl: string }>;
   resolvedSituationalItems: Array<ItemInfo & { iconUrl: string }>;
@@ -120,6 +122,10 @@ Page({
 
     const augMap = new Map(allAugs.map((a) => [a.id, a]));
     const itemMap = getItemMap();
+    const nameCounts = new Map<string, number>();
+    for (const c of activeCombos) {
+      nameCounts.set(c.name, (nameCounts.get(c.name) || 0) + 1);
+    }
 
     let list = searchCombos(activeCombos, this.data.comboQuery, champMap, augMap);
     if (this.data.activeEnemyFilter !== 'all') {
@@ -140,12 +146,20 @@ Page({
         session?.championId && c.championIds.includes(session.championId)
           ? session.championId
           : resolvedChampions[0]?.id || c.championIds[0] || '';
+      const coreAugments = c.coreAugmentIds
+        .map((id) => augMap.get(id))
+        .filter((a): a is Augment => Boolean(a));
+      const bonusAugments = (c.bonusAugmentIds || [])
+        .map((id) => augMap.get(id))
+        .filter((a): a is Augment => Boolean(a));
+      const coreDistinctionText =
+        (nameCounts.get(c.name) || 0) > 1 ? coreAugments.map((a) => a.name).join(' + ') : '';
 
       return {
         ...c,
-        coreAugments: c.coreAugmentIds
-          .map((id) => augMap.get(id))
-          .filter((a): a is Augment => Boolean(a)),
+        coreAugments,
+        bonusAugments,
+        coreDistinctionText,
         resolvedChampions,
         resolvedItems: c.coreItemIds
           .map((id) => (itemMap[id] ? { ...itemMap[id], iconUrl: getItemIconUrl(id) } : null))
@@ -202,7 +216,7 @@ Page({
   onTapChampion(e: WechatMiniprogram.TouchEvent<{ id: string }>) {
     triggerTapHaptic('light');
     wx.navigateTo({
-      url: `/pages/champion-detail/index?id=${e.currentTarget.dataset.id}`,
+      url: `/pages/champion-detail/index?id=${e.currentTarget.dataset.id}&mode=combos`,
     });
   },
 

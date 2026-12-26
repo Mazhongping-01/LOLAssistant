@@ -58,6 +58,8 @@ export interface AnvilStatRec {
   tier: 'T1' | 'T2' | 'T3';
   reason: string;
   isDynamicBoost?: boolean;
+  boostType?: 'augment' | 'counter' | 'both';
+  boostLabel?: string;
 }
 
 export interface AugmentSpecialBonus {
@@ -69,6 +71,8 @@ export interface AugmentSpecialBonus {
 export interface AugmentBuildPatch {
   addItemIds: string[];
   note: string;
+  /** 仅限装备任务/装备升级/属性跨界转化符文设为 true；常规机制联动按英雄自身定位/出装倾向安全过滤，防止张冠李戴 */
+  forceItems?: boolean;
   anvilBoosts?: Array<{ statKey: AnvilStatKey; reason: string }>;
 }
 
@@ -81,6 +85,9 @@ export interface Augment {
   shortDesc: string;
   description: string;
   baseScore: number;
+  winRate?: number | null;
+  pickRate?: number | null;
+  games?: number | null;
   tags: string[];
   aliases: string[];
   pinyin: string;
@@ -129,6 +136,11 @@ export interface ChampionBuild {
   provenance: DataProvenance;
 }
 
+export interface ChampionMatchupItem {
+  championId: string;
+  winRate: number;
+}
+
 export interface Champion {
   id: string;
   ddragonKey: string;
@@ -141,12 +153,17 @@ export interface Champion {
   winRate: number | null;
   pickRate: number | null;
   statsSource?: string;
-  funIndex: number; // 1-5 爽感上限
+  funIndex: number | null; // 1-5 爽感上限（无人工评级时为 null，页面不展示）
   difficulty: '简单' | '中等' | '较高';
   aramBuff: {
     damageDealt: string;
     damageTaken: string;
     extra?: string;
+  };
+  matchups?: {
+    bestTeammates: ChampionMatchupItem[];
+    bestMatchups: ChampionMatchupItem[];
+    worstMatchups: ChampionMatchupItem[];
   };
   oneLiner: string;
   recommendedAugments: {

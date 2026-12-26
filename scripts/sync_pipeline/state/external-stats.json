@@ -1,7 +1,9 @@
 {
-  "fetchedAt": "2026-12-26 00:01 UTC+8",
+  "fetchedAt": "2026-12-26 00:45 UTC+8",
   "statsCount": 173,
   "balanceCount": 171,
+  "augmentsCount": 234,
+  "difficultyCount": 173,
   "sources": [
     {
       "type": "official",
@@ -12,6 +14,11 @@
       "type": "official",
       "label": "Meraki Analytics 大乱斗官方平衡暗改",
       "refUrl": "https://cdn.merakianalytics.com/riot/lol/resources/latest/en-US/champions.json"
+    },
+    {
+      "type": "official",
+      "label": "MayhemMeta 全服海克斯胜率统计",
+      "refUrl": "https://mayhemmeta.com/augments"
     }
   ],
   "statsById": {
@@ -2429,5 +2436,1820 @@
       "damageTaken": "+5%",
       "extra": "技能急速 -10"
     }
+  },
+  "augmentsByEn": {
+    "windspeakersblessing": {
+      "enName": "Windspeaker's Blessing",
+      "rawTier": "S",
+      "winRate": 59.33,
+      "pickRate": 0.38,
+      "games": 13677
+    },
+    "drawyoursword": {
+      "enName": "Draw Your Sword",
+      "rawTier": "S",
+      "winRate": 58.61,
+      "pickRate": 0.73,
+      "games": 26435
+    },
+    "spiritbomb": {
+      "enName": "Spirit Bomb",
+      "rawTier": "S",
+      "winRate": 55.62,
+      "pickRate": 0.7,
+      "games": 25423
+    },
+    "icathiasfall": {
+      "enName": "Icathia's Fall",
+      "rawTier": "S",
+      "winRate": 55.42,
+      "pickRate": 1.15,
+      "games": 41754
+    },
+    "stackosaurusrex": {
+      "enName": "Stackosaurus Rex",
+      "rawTier": "S",
+      "winRate": 54.97,
+      "pickRate": 0.48,
+      "games": 17319
+    },
+    "enchantingbutterflies": {
+      "enName": "Enchanting Butterflies",
+      "rawTier": "S",
+      "winRate": 54.9,
+      "pickRate": 1.3,
+      "games": 47344
+    },
+    "weewooweewoo": {
+      "enName": "Wee Woo Wee Woo",
+      "rawTier": "S",
+      "winRate": 54.82,
+      "pickRate": 0.61,
+      "games": 22184
+    },
+    "backtobasics": {
+      "enName": "Back To Basics",
+      "rawTier": "S",
+      "winRate": 54.5,
+      "pickRate": 1.86,
+      "games": 67538
+    },
+    "sonata": {
+      "enName": "Sonata",
+      "rawTier": "S",
+      "winRate": 53.83,
+      "pickRate": 0.82,
+      "games": 29810
+    },
+    "steelyourheart": {
+      "enName": "Steel Your Heart",
+      "rawTier": "S",
+      "winRate": 53.75,
+      "pickRate": 2.63,
+      "games": 95689
+    },
+    "handofbaron": {
+      "enName": "Hand of Baron",
+      "rawTier": "A",
+      "winRate": 53.66,
+      "pickRate": 0.69,
+      "games": 25035
+    },
+    "slimetime": {
+      "enName": "Slime Time",
+      "rawTier": "A",
+      "winRate": 53.56,
+      "pickRate": 1.02,
+      "games": 37202
+    },
+    "proteinshake": {
+      "enName": "Protein Shake",
+      "rawTier": "A",
+      "winRate": 53.29,
+      "pickRate": 0.47,
+      "games": 17248
+    },
+    "bouncingbees": {
+      "enName": "Bouncing Bees",
+      "rawTier": "A",
+      "winRate": 53.26,
+      "pickRate": 1.03,
+      "games": 37389
+    },
+    "circleofdeath": {
+      "enName": "Circle of Death",
+      "rawTier": "A",
+      "winRate": 53.25,
+      "pickRate": 0.89,
+      "games": 32260
+    },
+    "stillhere": {
+      "enName": "Still Here",
+      "rawTier": "S",
+      "winRate": 53.22,
+      "pickRate": 4.65,
+      "games": 168983
+    },
+    "souleater": {
+      "enName": "Soul Eater",
+      "rawTier": "A",
+      "winRate": 53.21,
+      "pickRate": 1.27,
+      "games": 46169
+    },
+    "dualwield": {
+      "enName": "Dual Wield",
+      "rawTier": "A",
+      "winRate": 53.15,
+      "pickRate": 2.77,
+      "games": 100714
+    },
+    "soundbarrier": {
+      "enName": "Sound Barrier",
+      "rawTier": "A",
+      "winRate": 53.15,
+      "pickRate": 0.34,
+      "games": 12234
+    },
+    "ultrahydra": {
+      "enName": "Ultra Hydra",
+      "rawTier": "A",
+      "winRate": 53.04,
+      "pickRate": 1.98,
+      "games": 71909
+    },
+    "theboomandthebass": {
+      "enName": "The Boom and the Bass",
+      "rawTier": "A",
+      "winRate": 53.03,
+      "pickRate": 4.75,
+      "games": 172440
+    },
+    "madscientist": {
+      "enName": "Mad Scientist",
+      "rawTier": "A",
+      "winRate": 52.92,
+      "pickRate": 3.21,
+      "games": 116688
+    },
+    "bluebarrier": {
+      "enName": "Blue Barrier",
+      "rawTier": "A",
+      "winRate": 52.79,
+      "pickRate": 1.76,
+      "games": 64094
+    },
+    "clowncollege": {
+      "enName": "Clown College",
+      "rawTier": "A",
+      "winRate": 52.76,
+      "pickRate": 2.29,
+      "games": 83048
+    },
+    "weaponofdestiny": {
+      "enName": "Weapon of Destiny",
+      "rawTier": "A",
+      "winRate": 52.74,
+      "pickRate": 7.22,
+      "games": 262312
+    },
+    "grouphug": {
+      "enName": "Group Hug",
+      "rawTier": "A",
+      "winRate": 52.72,
+      "pickRate": 0.32,
+      "games": 11649
+    },
+    "upgradeimmolate": {
+      "enName": "Upgrade Immolate",
+      "rawTier": "A",
+      "winRate": 52.63,
+      "pickRate": 0.83,
+      "games": 30116
+    },
+    "tankengine": {
+      "enName": "Tank Engine",
+      "rawTier": "A",
+      "winRate": 52.55,
+      "pickRate": 3.84,
+      "games": 139342
+    },
+    "heavyhitter": {
+      "enName": "Heavy Hitter",
+      "rawTier": "A",
+      "winRate": 52.51,
+      "pickRate": 2.59,
+      "games": 93931
+    },
+    "armoredimpact": {
+      "enName": "Armored Impact",
+      "rawTier": "A",
+      "winRate": 52.49,
+      "pickRate": 1.93,
+      "games": 69950
+    },
+    "flowofspirit": {
+      "enName": "Flow of Spirit",
+      "rawTier": "A",
+      "winRate": 52.48,
+      "pickRate": 1.28,
+      "games": 46650
+    },
+    "escapeplan": {
+      "enName": "Escape Plan",
+      "rawTier": "A",
+      "winRate": 52.39,
+      "pickRate": 2.63,
+      "games": 95686
+    },
+    "salvation": {
+      "enName": "Salvation",
+      "rawTier": "A",
+      "winRate": 52.15,
+      "pickRate": 1.63,
+      "games": 59032
+    },
+    "allforyou": {
+      "enName": "All For You",
+      "rawTier": "A",
+      "winRate": 52.03,
+      "pickRate": 0.76,
+      "games": 27593
+    },
+    "firstaidkit": {
+      "enName": "First-Aid Kit",
+      "rawTier": "A",
+      "winRate": 52.02,
+      "pickRate": 0.83,
+      "games": 30152
+    },
+    "sapmagic": {
+      "enName": "Sap Magic",
+      "rawTier": "A",
+      "winRate": 51.97,
+      "pickRate": 2.44,
+      "games": 88548
+    },
+    "sonicboom": {
+      "enName": "Sonic Boom",
+      "rawTier": "A",
+      "winRate": 51.96,
+      "pickRate": 0.69,
+      "games": 24988
+    },
+    "giantslayer": {
+      "enName": "Giant Slayer",
+      "rawTier": "A",
+      "winRate": 51.89,
+      "pickRate": 2.89,
+      "games": 104883
+    },
+    "bluntforce": {
+      "enName": "Blunt Force",
+      "rawTier": "A",
+      "winRate": 51.88,
+      "pickRate": 4.74,
+      "games": 172042
+    },
+    "stayresolute": {
+      "enName": "Stay Resolute",
+      "rawTier": "A",
+      "winRate": 51.87,
+      "pickRate": 0.68,
+      "games": 24696
+    },
+    "empyreanpromise": {
+      "enName": "Empyrean Promise",
+      "rawTier": "A",
+      "winRate": 51.79,
+      "pickRate": 0.32,
+      "games": 11554
+    },
+    "omnisoul": {
+      "enName": "Omni Soul",
+      "rawTier": "A",
+      "winRate": 51.78,
+      "pickRate": 1.14,
+      "games": 41488
+    },
+    "homeguard": {
+      "enName": "Homeguard",
+      "rawTier": "A",
+      "winRate": 51.76,
+      "pickRate": 2.6,
+      "games": 94443
+    },
+    "goliath": {
+      "enName": "Goliath",
+      "rawTier": "A",
+      "winRate": 51.76,
+      "pickRate": 4.03,
+      "games": 146527
+    },
+    "bonk": {
+      "enName": "BONK!",
+      "rawTier": "A",
+      "winRate": 51.66,
+      "pickRate": 0.72,
+      "games": 25973
+    },
+    "criticalhealing": {
+      "enName": "Critical Healing",
+      "rawTier": "A",
+      "winRate": 51.64,
+      "pickRate": 0.64,
+      "games": 23339
+    },
+    "woogletswitchcap": {
+      "enName": "Wooglet's Witchcap",
+      "rawTier": "A",
+      "winRate": 51.61,
+      "pickRate": 2.7,
+      "games": 98006
+    },
+    "bees": {
+      "enName": "BEES!!!",
+      "rawTier": "A",
+      "winRate": 51.56,
+      "pickRate": 6.23,
+      "games": 226350
+    },
+    "eureka": {
+      "enName": "Eureka",
+      "rawTier": "A",
+      "winRate": 51.53,
+      "pickRate": 4.74,
+      "games": 172172
+    },
+    "escapade": {
+      "enName": "escAPADe",
+      "rawTier": "A",
+      "winRate": 51.53,
+      "pickRate": 1.52,
+      "games": 55134
+    },
+    "infiniterecursion": {
+      "enName": "Infinite Recursion",
+      "rawTier": "A",
+      "winRate": 51.47,
+      "pickRate": 3.3,
+      "games": 119728
+    },
+    "mercysstrike": {
+      "enName": "Mercy's Strike",
+      "rawTier": "A",
+      "winRate": 51.45,
+      "pickRate": 0.39,
+      "games": 14315
+    },
+    "shadowrunner": {
+      "enName": "Shadow Runner",
+      "rawTier": "A",
+      "winRate": 51.45,
+      "pickRate": 1.57,
+      "games": 56988
+    },
+    "warlockjuicebox": {
+      "enName": "Warlock Juicebox",
+      "rawTier": "A",
+      "winRate": 51.44,
+      "pickRate": 5.13,
+      "games": 186177
+    },
+    "tankitorleaveit": {
+      "enName": "Tank It Or Leave It",
+      "rawTier": "A",
+      "winRate": 51.43,
+      "pickRate": 1.35,
+      "games": 49187
+    },
+    "soulsiphon": {
+      "enName": "Soul Siphon",
+      "rawTier": "A",
+      "winRate": 51.42,
+      "pickRate": 4.34,
+      "games": 157659
+    },
+    "mindtomatter": {
+      "enName": "Mind to Matter",
+      "rawTier": "A",
+      "winRate": 51.31,
+      "pickRate": 1.37,
+      "games": 49892
+    },
+    "fruitify": {
+      "enName": "Fruitify",
+      "rawTier": "A",
+      "winRate": 51.29,
+      "pickRate": 0.63,
+      "games": 23008
+    },
+    "takeemdowndowndown": {
+      "enName": "Take'em Down Down Down",
+      "rawTier": "A",
+      "winRate": 51.25,
+      "pickRate": 3.83,
+      "games": 139048
+    },
+    "erosion": {
+      "enName": "Erosion",
+      "rawTier": "A",
+      "winRate": 51.11,
+      "pickRate": 2.22,
+      "games": 80542
+    },
+    "toothfairy": {
+      "enName": "Tooth Fairy",
+      "rawTier": "A",
+      "winRate": 51.06,
+      "pickRate": 3.79,
+      "games": 137737
+    },
+    "deft": {
+      "enName": "Deft",
+      "rawTier": "A",
+      "winRate": 51.06,
+      "pickRate": 2.55,
+      "games": 92749
+    },
+    "swiftandsafe": {
+      "enName": "Swift and Safe",
+      "rawTier": "A",
+      "winRate": 51.04,
+      "pickRate": 1.16,
+      "games": 42120
+    },
+    "infernalconduit": {
+      "enName": "Infernal Conduit",
+      "rawTier": "A",
+      "winRate": 50.97,
+      "pickRate": 2.44,
+      "games": 88702
+    },
+    "outlawsgrit": {
+      "enName": "Outlaw's Grit",
+      "rawTier": "B",
+      "winRate": 50.91,
+      "pickRate": 0.85,
+      "games": 30832
+    },
+    "dawnbringersresolve": {
+      "enName": "Dawnbringer's Resolve",
+      "rawTier": "B",
+      "winRate": 50.91,
+      "pickRate": 1.72,
+      "games": 62344
+    },
+    "bigbrain": {
+      "enName": "Big Brain",
+      "rawTier": "B",
+      "winRate": 50.85,
+      "pickRate": 1.66,
+      "games": 60126
+    },
+    "spintowin": {
+      "enName": "Spin To Win",
+      "rawTier": "B",
+      "winRate": 50.84,
+      "pickRate": 0.87,
+      "games": 31709
+    },
+    "shrinkengine": {
+      "enName": "Shrink Engine",
+      "rawTier": "B",
+      "winRate": 50.71,
+      "pickRate": 4.58,
+      "games": 166515
+    },
+    "phenomenalevil": {
+      "enName": "Phenomenal Evil",
+      "rawTier": "B",
+      "winRate": 50.71,
+      "pickRate": 4.29,
+      "games": 155875
+    },
+    "goredrink": {
+      "enName": "Goredrink",
+      "rawTier": "B",
+      "winRate": 50.65,
+      "pickRate": 2.82,
+      "games": 102433
+    },
+    "scopierweapons": {
+      "enName": "Scopier Weapons",
+      "rawTier": "B",
+      "winRate": 50.63,
+      "pickRate": 4,
+      "games": 145414
+    },
+    "scopiestweapons": {
+      "enName": "Scopiest Weapons",
+      "rawTier": "B",
+      "winRate": 50.6,
+      "pickRate": 2.62,
+      "games": 95166
+    },
+    "etherealweapon": {
+      "enName": "Ethereal Weapon",
+      "rawTier": "B",
+      "winRate": 50.48,
+      "pickRate": 2.78,
+      "games": 100927
+    },
+    "growthspurt": {
+      "enName": "Growth Spurt",
+      "rawTier": "B",
+      "winRate": 50.46,
+      "pickRate": 1.26,
+      "games": 45856
+    },
+    "dontblink": {
+      "enName": "Don't Blink",
+      "rawTier": "B",
+      "winRate": 50.46,
+      "pickRate": 0.61,
+      "games": 22240
+    },
+    "overflow": {
+      "enName": "Overflow",
+      "rawTier": "B",
+      "winRate": 50.46,
+      "pickRate": 1.2,
+      "games": 43654
+    },
+    "heavyisthecrown": {
+      "enName": "Heavy Is The Crown",
+      "rawTier": "B",
+      "winRate": 50.43,
+      "pickRate": 1.23,
+      "games": 44680
+    },
+    "lichbrain": {
+      "enName": "Lich Brain",
+      "rawTier": "B",
+      "winRate": 50.43,
+      "pickRate": 2.25,
+      "games": 81671
+    },
+    "goldrend": {
+      "enName": "Goldrend",
+      "rawTier": "B",
+      "winRate": 50.42,
+      "pickRate": 0.73,
+      "games": 26400
+    },
+    "finalform": {
+      "enName": "Final Form",
+      "rawTier": "B",
+      "winRate": 50.4,
+      "pickRate": 2.14,
+      "games": 77591
+    },
+    "pressurecooker": {
+      "enName": "Pressure Cooker",
+      "rawTier": "B",
+      "winRate": 50.38,
+      "pickRate": 1.34,
+      "games": 48500
+    },
+    "frombeginningtoend": {
+      "enName": "From Beginning To End",
+      "rawTier": "B",
+      "winRate": 50.38,
+      "pickRate": 3.07,
+      "games": 111676
+    },
+    "upgraderavenoushydra": {
+      "enName": "Upgrade Ravenous Hydra",
+      "rawTier": "B",
+      "winRate": 50.31,
+      "pickRate": 0.61,
+      "games": 22078
+    },
+    "vulnerability": {
+      "enName": "Vulnerability",
+      "rawTier": "B",
+      "winRate": 50.3,
+      "pickRate": 2.33,
+      "games": 84809
+    },
+    "celestialbody": {
+      "enName": "Celestial Body",
+      "rawTier": "B",
+      "winRate": 50.29,
+      "pickRate": 1.84,
+      "games": 66756
+    },
+    "tapdancer": {
+      "enName": "Tap Dancer",
+      "rawTier": "B",
+      "winRate": 50.27,
+      "pickRate": 1.76,
+      "games": 63865
+    },
+    "titansresolve": {
+      "enName": "Titan's Resolve",
+      "rawTier": "B",
+      "winRate": 50.25,
+      "pickRate": 1.78,
+      "games": 64747
+    },
+    "dontchangethechannel": {
+      "enName": "Don't Change the Channel",
+      "rawTier": "B",
+      "winRate": 50.25,
+      "pickRate": 0.41,
+      "games": 14871
+    },
+    "legday": {
+      "enName": "Leg Day",
+      "rawTier": "B",
+      "winRate": 50.23,
+      "pickRate": 2.25,
+      "games": 81702
+    },
+    "oceansoul": {
+      "enName": "Ocean Soul",
+      "rawTier": "B",
+      "winRate": 50.21,
+      "pickRate": 1.19,
+      "games": 43189
+    },
+    "lilextrahelp": {
+      "enName": "Lil' Extra Help",
+      "rawTier": "B",
+      "winRate": 50.14,
+      "pickRate": 1.79,
+      "games": 65127
+    },
+    "zealot": {
+      "enName": "Zealot",
+      "rawTier": "B",
+      "winRate": 50.07,
+      "pickRate": 2.65,
+      "games": 96349
+    },
+    "transmutechaos": {
+      "enName": "Transmute: Chaos",
+      "rawTier": "B",
+      "winRate": 50.01,
+      "pickRate": 2.19,
+      "games": 79390
+    },
+    "forgedbythemaster": {
+      "enName": "Forged By The Master",
+      "rawTier": "B",
+      "winRate": 50.01,
+      "pickRate": 3.17,
+      "games": 115295
+    },
+    "empoweredbythefaithful": {
+      "enName": "Empowered By The Faithful",
+      "rawTier": "B",
+      "winRate": 50,
+      "pickRate": 0.54,
+      "games": 19628
+    },
+    "porcupine": {
+      "enName": "Porcupine",
+      "rawTier": "B",
+      "winRate": 50,
+      "pickRate": 1.03,
+      "games": 37553
+    },
+    "upgradeswordofblossomingdawn": {
+      "enName": "Upgrade Sword of Blossoming Dawn",
+      "rawTier": "B",
+      "winRate": 50,
+      "pickRate": 0.24,
+      "games": 8774
+    },
+    "moshmonster": {
+      "enName": "Mosh Monster",
+      "rawTier": "B",
+      "winRate": 49.97,
+      "pickRate": 0.22,
+      "games": 8147
+    },
+    "transmuteprismatic": {
+      "enName": "Transmute: Prismatic",
+      "rawTier": "B",
+      "winRate": 49.94,
+      "pickRate": 6.51,
+      "games": 236333
+    },
+    "lightemup": {
+      "enName": "Light 'Em Up!",
+      "rawTier": "B",
+      "winRate": 49.94,
+      "pickRate": 1.18,
+      "games": 42698
+    },
+    "spellsplit": {
+      "enName": "Spell Split",
+      "rawTier": "B",
+      "winRate": 49.93,
+      "pickRate": 0.99,
+      "games": 35815
+    },
+    "marksmage": {
+      "enName": "Marksmage",
+      "rawTier": "B",
+      "winRate": 49.92,
+      "pickRate": 2.96,
+      "games": 107514
+    },
+    "statsonstats": {
+      "enName": "Stats on Stats!",
+      "rawTier": "B",
+      "winRate": 49.88,
+      "pickRate": 1.38,
+      "games": 50005
+    },
+    "mysticpunch": {
+      "enName": "Mystic Punch",
+      "rawTier": "B",
+      "winRate": 49.85,
+      "pickRate": 2.23,
+      "games": 80828
+    },
+    "hellbent": {
+      "enName": "Hellbent",
+      "rawTier": "B",
+      "winRate": 49.84,
+      "pickRate": 0.72,
+      "games": 26246
+    },
+    "donation": {
+      "enName": "Donation",
+      "rawTier": "B",
+      "winRate": 49.8,
+      "pickRate": 1.78,
+      "games": 64613
+    },
+    "upgradeinfinityedge": {
+      "enName": "Upgrade Infinity Edge",
+      "rawTier": "B",
+      "winRate": 49.79,
+      "pickRate": 3.62,
+      "games": 131451
+    },
+    "nomananoproblem": {
+      "enName": "No Mana, No Problem",
+      "rawTier": "B",
+      "winRate": 49.78,
+      "pickRate": 2.22,
+      "games": 80482
+    },
+    "firefox": {
+      "enName": "FireFox",
+      "rawTier": "B",
+      "winRate": 49.72,
+      "pickRate": 1.11,
+      "games": 40227
+    },
+    "enpassant": {
+      "enName": "En Passant",
+      "rawTier": "B",
+      "winRate": 49.67,
+      "pickRate": 0.58,
+      "games": 21172
+    },
+    "withhaste": {
+      "enName": "With Haste",
+      "rawTier": "B",
+      "winRate": 49.65,
+      "pickRate": 2,
+      "games": 72795
+    },
+    "okboomerang": {
+      "enName": "Ok Boomerang",
+      "rawTier": "B",
+      "winRate": 49.57,
+      "pickRate": 0.36,
+      "games": 12940
+    },
+    "slaparound": {
+      "enName": "Slap Around",
+      "rawTier": "B",
+      "winRate": 49.46,
+      "pickRate": 1.18,
+      "games": 42780
+    },
+    "upgradedeathsdance": {
+      "enName": "Upgrade Death's Dance",
+      "rawTier": "B",
+      "winRate": 49.44,
+      "pickRate": 1.3,
+      "games": 47375
+    },
+    "minionmancer": {
+      "enName": "Minionmancer",
+      "rawTier": "B",
+      "winRate": 49.42,
+      "pickRate": 0.82,
+      "games": 29774
+    },
+    "doubletap": {
+      "enName": "Double Tap",
+      "rawTier": "B",
+      "winRate": 49.4,
+      "pickRate": 1.7,
+      "games": 61799
+    },
+    "symphonyofwar": {
+      "enName": "Symphony of War",
+      "rawTier": "B",
+      "winRate": 49.39,
+      "pickRate": 1.55,
+      "games": 56434
+    },
+    "veilofwarding": {
+      "enName": "Veil of Warding",
+      "rawTier": "B",
+      "winRate": 49.37,
+      "pickRate": 0.54,
+      "games": 19610
+    },
+    "rejuvenation": {
+      "enName": "Rejuvenation",
+      "rawTier": "B",
+      "winRate": 49.37,
+      "pickRate": 0.45,
+      "games": 16426
+    },
+    "urfschampion": {
+      "enName": "Urf's Champion",
+      "rawTier": "B",
+      "winRate": 49.34,
+      "pickRate": 1.83,
+      "games": 66366
+    },
+    "lonelywarrior": {
+      "enName": "Lonely Warrior",
+      "rawTier": "B",
+      "winRate": 49.28,
+      "pickRate": 1.3,
+      "games": 47359
+    },
+    "ravenousbind": {
+      "enName": "Ravenous Bind",
+      "rawTier": "B",
+      "winRate": 49.28,
+      "pickRate": 2.94,
+      "games": 106686
+    },
+    "upgradestormsurge": {
+      "enName": "Upgrade Stormsurge",
+      "rawTier": "B",
+      "winRate": 49.27,
+      "pickRate": 5.06,
+      "games": 183902
+    },
+    "tripleshot": {
+      "enName": "Tripleshot",
+      "rawTier": "B",
+      "winRate": 49.27,
+      "pickRate": 0.86,
+      "games": 31255
+    },
+    "mysticguard": {
+      "enName": "Mystic Guard",
+      "rawTier": "B",
+      "winRate": 49.2,
+      "pickRate": 1.44,
+      "games": 52251
+    },
+    "cruelty": {
+      "enName": "Cruelty",
+      "rawTier": "B",
+      "winRate": 49.15,
+      "pickRate": 1.3,
+      "games": 47257
+    },
+    "criticalrhythm": {
+      "enName": "Critical Rhythm",
+      "rawTier": "B",
+      "winRate": 49.12,
+      "pickRate": 2.9,
+      "games": 105456
+    },
+    "recursion": {
+      "enName": "Recursion",
+      "rawTier": "B",
+      "winRate": 49.09,
+      "pickRate": 6.02,
+      "games": 218757
+    },
+    "adapt": {
+      "enName": "ADAPt",
+      "rawTier": "B",
+      "winRate": 49.08,
+      "pickRate": 3.24,
+      "games": 117707
+    },
+    "courageofthecolossus": {
+      "enName": "Courage of the Colossus",
+      "rawTier": "B",
+      "winRate": 49.07,
+      "pickRate": 1.3,
+      "games": 47205
+    },
+    "ominouspact": {
+      "enName": "Ominous Pact",
+      "rawTier": "B",
+      "winRate": 49.07,
+      "pickRate": 1.01,
+      "games": 36689
+    },
+    "twinfire": {
+      "enName": "Twin Fire",
+      "rawTier": "B",
+      "winRate": 49.06,
+      "pickRate": 3.86,
+      "games": 140252
+    },
+    "bladewaltz": {
+      "enName": "Blade Waltz",
+      "rawTier": "B",
+      "winRate": 49.04,
+      "pickRate": 0.81,
+      "games": 29588
+    },
+    "bolstered": {
+      "enName": "Bolstered",
+      "rawTier": "B",
+      "winRate": 49.04,
+      "pickRate": 0.76,
+      "games": 27560
+    },
+    "transmutegold": {
+      "enName": "Transmute: Gold",
+      "rawTier": "B",
+      "winRate": 49.03,
+      "pickRate": 2.82,
+      "games": 102387
+    },
+    "jeweledbracelet": {
+      "enName": "Jeweled Bracelet",
+      "rawTier": "B",
+      "winRate": 49.02,
+      "pickRate": 2.39,
+      "games": 86895
+    },
+    "bigshot": {
+      "enName": "Big Shot",
+      "rawTier": "B",
+      "winRate": 48.96,
+      "pickRate": 2.33,
+      "games": 84597
+    },
+    "statsonstatsonstats": {
+      "enName": "Stats on Stats on Stats!",
+      "rawTier": "B",
+      "winRate": 48.94,
+      "pickRate": 0.63,
+      "games": 22984
+    },
+    "jeweledgauntlet": {
+      "enName": "Jeweled Gauntlet",
+      "rawTier": "B",
+      "winRate": 48.89,
+      "pickRate": 7.37,
+      "games": 267529
+    },
+    "echocast": {
+      "enName": "Echo Cast",
+      "rawTier": "B",
+      "winRate": 48.87,
+      "pickRate": 0.9,
+      "games": 32794
+    },
+    "siphon": {
+      "enName": "Siphon",
+      "rawTier": "B",
+      "winRate": 48.87,
+      "pickRate": 1.42,
+      "games": 51527
+    },
+    "stats": {
+      "enName": "Stats!",
+      "rawTier": "B",
+      "winRate": 48.87,
+      "pickRate": 0.57,
+      "games": 20647
+    },
+    "upgradesheen": {
+      "enName": "Upgrade Sheen",
+      "rawTier": "B",
+      "winRate": 48.87,
+      "pickRate": 1.54,
+      "games": 56049
+    },
+    "witchfulthinking": {
+      "enName": "Witchful Thinking",
+      "rawTier": "B",
+      "winRate": 48.86,
+      "pickRate": 3.72,
+      "games": 135173
+    },
+    "masterofduality": {
+      "enName": "Master of Duality",
+      "rawTier": "B",
+      "winRate": 48.86,
+      "pickRate": 1.14,
+      "games": 41253
+    },
+    "stuckinherewithme": {
+      "enName": "Stuck In Here With Me",
+      "rawTier": "B",
+      "winRate": 48.86,
+      "pickRate": 0.71,
+      "games": 25735
+    },
+    "thirdtimestheharm": {
+      "enName": "Third Times the Harm",
+      "rawTier": "B",
+      "winRate": 48.8,
+      "pickRate": 0.79,
+      "games": 28796
+    },
+    "getexcited": {
+      "enName": "Get Excited!",
+      "rawTier": "B",
+      "winRate": 48.78,
+      "pickRate": 1.49,
+      "games": 54177
+    },
+    "fortified": {
+      "enName": "Fortified",
+      "rawTier": "B",
+      "winRate": 48.76,
+      "pickRate": 1.6,
+      "games": 58231
+    },
+    "typhoon": {
+      "enName": "Typhoon",
+      "rawTier": "B",
+      "winRate": 48.74,
+      "pickRate": 1.74,
+      "games": 63323
+    },
+    "scopedweapons": {
+      "enName": "Scoped Weapons",
+      "rawTier": "B",
+      "winRate": 48.74,
+      "pickRate": 1.75,
+      "games": 63535
+    },
+    "earthwake": {
+      "enName": "Earthwake",
+      "rawTier": "B",
+      "winRate": 48.73,
+      "pickRate": 0.43,
+      "games": 15484
+    },
+    "itsgotime": {
+      "enName": "It's Go Time",
+      "rawTier": "B",
+      "winRate": 48.73,
+      "pickRate": 0.62,
+      "games": 22415
+    },
+    "mountainsoul": {
+      "enName": "Mountain Soul",
+      "rawTier": "B",
+      "winRate": 48.67,
+      "pickRate": 0.4,
+      "games": 14632
+    },
+    "overextender": {
+      "enName": "Overextender",
+      "rawTier": "B",
+      "winRate": 48.63,
+      "pickRate": 0.22,
+      "games": 8051
+    },
+    "magicmissile": {
+      "enName": "Magic Missile",
+      "rawTier": "B",
+      "winRate": 48.62,
+      "pickRate": 4.01,
+      "games": 145746
+    },
+    "promqueen": {
+      "enName": "Prom Queen",
+      "rawTier": "B",
+      "winRate": 48.59,
+      "pickRate": 0.28,
+      "games": 10348
+    },
+    "itscritical": {
+      "enName": "It's Critical",
+      "rawTier": "B",
+      "winRate": 48.57,
+      "pickRate": 1.59,
+      "games": 57631
+    },
+    "biggestsnowballever": {
+      "enName": "Biggest Snowball Ever",
+      "rawTier": "B",
+      "winRate": 48.57,
+      "pickRate": 1.9,
+      "games": 69163
+    },
+    "steadfasterpresence": {
+      "enName": "Steadfaster Presence",
+      "rawTier": "B",
+      "winRate": 48.54,
+      "pickRate": 2.93,
+      "games": 106375
+    },
+    "terror": {
+      "enName": "Terror",
+      "rawTier": "B",
+      "winRate": 48.53,
+      "pickRate": 0.2,
+      "games": 7327
+    },
+    "upgradecollector": {
+      "enName": "Upgrade Collector",
+      "rawTier": "B",
+      "winRate": 48.52,
+      "pickRate": 2.29,
+      "games": 83039
+    },
+    "endlessdecimation": {
+      "enName": "Endless Decimation",
+      "rawTier": "B",
+      "winRate": 48.48,
+      "pickRate": 1.81,
+      "games": 65670
+    },
+    "squishyslappygrab": {
+      "enName": "Squishy Slappy Grab",
+      "rawTier": "B",
+      "winRate": 48.45,
+      "pickRate": 0.7,
+      "games": 25507
+    },
+    "doubletime": {
+      "enName": "Double Time",
+      "rawTier": "B",
+      "winRate": 48.43,
+      "pickRate": 1.18,
+      "games": 42822
+    },
+    "fromdowntown": {
+      "enName": "From Downtown",
+      "rawTier": "B",
+      "winRate": 48.43,
+      "pickRate": 1.65,
+      "games": 59993
+    },
+    "upgradezhonyas": {
+      "enName": "Upgrade Zhonya's",
+      "rawTier": "B",
+      "winRate": 48.42,
+      "pickRate": 1.62,
+      "games": 58739
+    },
+    "puristcaster": {
+      "enName": "Purist - Caster",
+      "rawTier": "B",
+      "winRate": 48.39,
+      "pickRate": 1.22,
+      "games": 44349
+    },
+    "killsecured": {
+      "enName": "Kill Secured",
+      "rawTier": "B",
+      "winRate": 48.31,
+      "pickRate": 0.81,
+      "games": 29470
+    },
+    "recoil": {
+      "enName": "Recoil",
+      "rawTier": "C",
+      "winRate": 48.25,
+      "pickRate": 1.28,
+      "games": 46584
+    },
+    "hextechsoul": {
+      "enName": "Hextech Soul",
+      "rawTier": "C",
+      "winRate": 48.24,
+      "pickRate": 1.7,
+      "games": 61609
+    },
+    "firebrand": {
+      "enName": "Firebrand",
+      "rawTier": "C",
+      "winRate": 48.21,
+      "pickRate": 1.59,
+      "games": 57827
+    },
+    "natureishealing": {
+      "enName": "Nature is Healing",
+      "rawTier": "C",
+      "winRate": 48.13,
+      "pickRate": 0.68,
+      "games": 24759
+    },
+    "totentanz": {
+      "enName": "Totentanz",
+      "rawTier": "C",
+      "winRate": 48.1,
+      "pickRate": 0.4,
+      "games": 14426
+    },
+    "icecold": {
+      "enName": "Ice Cold",
+      "rawTier": "C",
+      "winRate": 48.07,
+      "pickRate": 1.42,
+      "games": 51705
+    },
+    "impassable": {
+      "enName": "Impassable",
+      "rawTier": "C",
+      "winRate": 48.05,
+      "pickRate": 0.76,
+      "games": 27447
+    },
+    "onehitwonder": {
+      "enName": "One Hit Wonder",
+      "rawTier": "C",
+      "winRate": 48,
+      "pickRate": 2.43,
+      "games": 88259
+    },
+    "juiced": {
+      "enName": "Juiced",
+      "rawTier": "C",
+      "winRate": 47.99,
+      "pickRate": 1.36,
+      "games": 49282
+    },
+    "terraind": {
+      "enName": "Terrain'd",
+      "rawTier": "C",
+      "winRate": 47.94,
+      "pickRate": 0.21,
+      "games": 7687
+    },
+    "mightyshield": {
+      "enName": "Mighty Shield",
+      "rawTier": "C",
+      "winRate": 47.89,
+      "pickRate": 0.26,
+      "games": 9363
+    },
+    "getjinxed": {
+      "enName": "Get Jinxed",
+      "rawTier": "C",
+      "winRate": 47.89,
+      "pickRate": 1.56,
+      "games": 56616
+    },
+    "searingdawn": {
+      "enName": "Searing Dawn",
+      "rawTier": "C",
+      "winRate": 47.79,
+      "pickRate": 0.53,
+      "games": 19108
+    },
+    "dashing": {
+      "enName": "Dashing",
+      "rawTier": "C",
+      "winRate": 47.78,
+      "pickRate": 1.23,
+      "games": 44503
+    },
+    "triggeredinferno": {
+      "enName": "Triggered Inferno",
+      "rawTier": "C",
+      "winRate": 47.74,
+      "pickRate": 1.27,
+      "games": 46020
+    },
+    "infernalsoul": {
+      "enName": "Infernal Soul",
+      "rawTier": "C",
+      "winRate": 47.74,
+      "pickRate": 1.64,
+      "games": 59520
+    },
+    "flashy": {
+      "enName": "Flashy",
+      "rawTier": "C",
+      "winRate": 47.72,
+      "pickRate": 1.04,
+      "games": 37933
+    },
+    "giftofthedrowned": {
+      "enName": "Gift of the Drowned",
+      "rawTier": "C",
+      "winRate": 47.7,
+      "pickRate": 0.81,
+      "games": 29543
+    },
+    "breadandcheese": {
+      "enName": "Bread and Cheese",
+      "rawTier": "C",
+      "winRate": 47.69,
+      "pickRate": 2.24,
+      "games": 81322
+    },
+    "divebomber": {
+      "enName": "Dive Bomber",
+      "rawTier": "C",
+      "winRate": 47.67,
+      "pickRate": 1.13,
+      "games": 40972
+    },
+    "apexinventor": {
+      "enName": "Apex Inventor",
+      "rawTier": "C",
+      "winRate": 47.54,
+      "pickRate": 1.05,
+      "games": 38261
+    },
+    "trustyweapon": {
+      "enName": "Trusty Weapon",
+      "rawTier": "C",
+      "winRate": 47.53,
+      "pickRate": 0.65,
+      "games": 23494
+    },
+    "divineintervention": {
+      "enName": "Divine Intervention",
+      "rawTier": "C",
+      "winRate": 47.49,
+      "pickRate": 0.91,
+      "games": 33062
+    },
+    "sharkbait": {
+      "enName": "Shark Bait",
+      "rawTier": "C",
+      "winRate": 47.45,
+      "pickRate": 0.39,
+      "games": 14048
+    },
+    "archmage": {
+      "enName": "Archmage",
+      "rawTier": "C",
+      "winRate": 47.42,
+      "pickRate": 2.65,
+      "games": 96253
+    },
+    "breadandbutter": {
+      "enName": "Bread And Butter",
+      "rawTier": "C",
+      "winRate": 47.41,
+      "pickRate": 3.12,
+      "games": 113450
+    },
+    "canttouchthis": {
+      "enName": "Can't Touch This",
+      "rawTier": "C",
+      "winRate": 47.38,
+      "pickRate": 1.49,
+      "games": 54191
+    },
+    "crimsoncobalt": {
+      "enName": "CRIMSON COBALT",
+      "rawTier": "C",
+      "winRate": 47.37,
+      "pickRate": 2.97,
+      "games": 107766
+    },
+    "ultimateawakening": {
+      "enName": "Ultimate Awakening",
+      "rawTier": "C",
+      "winRate": 47.35,
+      "pickRate": 2.06,
+      "games": 74961
+    },
+    "skilledsniper": {
+      "enName": "Skilled Sniper",
+      "rawTier": "C",
+      "winRate": 47.31,
+      "pickRate": 2.31,
+      "games": 83761
+    },
+    "nightstalking": {
+      "enName": "Nightstalking",
+      "rawTier": "C",
+      "winRate": 47.29,
+      "pickRate": 1.95,
+      "games": 70741
+    },
+    "poltergeist": {
+      "enName": "Poltergeist",
+      "rawTier": "C",
+      "winRate": 47.22,
+      "pickRate": 0.22,
+      "games": 8020
+    },
+    "riteofascension": {
+      "enName": "Rite of Ascension",
+      "rawTier": "C",
+      "winRate": 47.21,
+      "pickRate": 0.88,
+      "games": 31875
+    },
+    "breadandjam": {
+      "enName": "Bread And Jam",
+      "rawTier": "C",
+      "winRate": 47.16,
+      "pickRate": 1.98,
+      "games": 72096
+    },
+    "snowday": {
+      "enName": "Snowday",
+      "rawTier": "C",
+      "winRate": 47.15,
+      "pickRate": 0.72,
+      "games": 26320
+    },
+    "feymagic": {
+      "enName": "Fey Magic",
+      "rawTier": "C",
+      "winRate": 47.08,
+      "pickRate": 1.26,
+      "games": 45733
+    },
+    "pursuitofpower": {
+      "enName": "Pursuit of Power",
+      "rawTier": "C",
+      "winRate": 47.01,
+      "pickRate": 2.99,
+      "games": 108766
+    },
+    "threadtheneedle": {
+      "enName": "Thread the Needle",
+      "rawTier": "C",
+      "winRate": 47,
+      "pickRate": 3.63,
+      "games": 131762
+    },
+    "pursuitofhaste": {
+      "enName": "Pursuit of Haste",
+      "rawTier": "C",
+      "winRate": 46.97,
+      "pickRate": 2.48,
+      "games": 90197
+    },
+    "pincushion": {
+      "enName": "Pin Cushion",
+      "rawTier": "C",
+      "winRate": 46.94,
+      "pickRate": 0.53,
+      "games": 19207
+    },
+    "upgradesunderedsky": {
+      "enName": "Upgrade Sundered Sky",
+      "rawTier": "C",
+      "winRate": 46.92,
+      "pickRate": 0.5,
+      "games": 17982
+    },
+    "ultimateunstoppable": {
+      "enName": "Ultimate Unstoppable",
+      "rawTier": "C",
+      "winRate": 46.85,
+      "pickRate": 1.43,
+      "games": 51842
+    },
+    "adaptiveward": {
+      "enName": "Adaptive Ward",
+      "rawTier": "C",
+      "winRate": 46.79,
+      "pickRate": 0.25,
+      "games": 9192
+    },
+    "shrinkray": {
+      "enName": "Shrink Ray",
+      "rawTier": "C",
+      "winRate": 46.78,
+      "pickRate": 1.06,
+      "games": 38581
+    },
+    "ultimaterecursion": {
+      "enName": "Ultimate Recursion",
+      "rawTier": "C",
+      "winRate": 46.72,
+      "pickRate": 3.8,
+      "games": 138080
+    },
+    "itskillingtime": {
+      "enName": "It's Killing Time",
+      "rawTier": "C",
+      "winRate": 46.7,
+      "pickRate": 2.75,
+      "games": 99728
+    },
+    "arcaneaxiom": {
+      "enName": "Arcane Axiom",
+      "rawTier": "C",
+      "winRate": 46.66,
+      "pickRate": 2.81,
+      "games": 102018
+    },
+    "holysnowball": {
+      "enName": "Holy Snowball",
+      "rawTier": "C",
+      "winRate": 46.59,
+      "pickRate": 0.65,
+      "games": 23495
+    },
+    "handsoffthetalent": {
+      "enName": "Hands off the Talent",
+      "rawTier": "C",
+      "winRate": 46.54,
+      "pickRate": 0.68,
+      "games": 24831
+    },
+    "quickstep": {
+      "enName": "Quickstep",
+      "rawTier": "C",
+      "winRate": 46.47,
+      "pickRate": 0.69,
+      "games": 25082
+    },
+    "chainreaction": {
+      "enName": "Chain Reaction",
+      "rawTier": "C",
+      "winRate": 46.39,
+      "pickRate": 0.7,
+      "games": 25318
+    },
+    "ultimaterevolution": {
+      "enName": "Ultimate Revolution",
+      "rawTier": "C",
+      "winRate": 46.38,
+      "pickRate": 2.58,
+      "games": 93841
+    },
+    "pinball": {
+      "enName": "Pinball",
+      "rawTier": "C",
+      "winRate": 46.36,
+      "pickRate": 1.12,
+      "games": 40765
+    },
+    "pandorasbox": {
+      "enName": "Pandora's Box",
+      "rawTier": "C",
+      "winRate": 46.27,
+      "pickRate": 1.13,
+      "games": 41107
+    },
+    "overloaded": {
+      "enName": "Overloaded",
+      "rawTier": "C",
+      "winRate": 46.25,
+      "pickRate": 1.61,
+      "games": 58395
+    },
+    "brassblast": {
+      "enName": "Brass Blast",
+      "rawTier": "C",
+      "winRate": 45.77,
+      "pickRate": 0.65,
+      "games": 23648
+    },
+    "ticklemonster": {
+      "enName": "Tickle Monster",
+      "rawTier": "C",
+      "winRate": 45.66,
+      "pickRate": 0.83,
+      "games": 30015
+    },
+    "spinmerightround": {
+      "enName": "Spin Me Right Round",
+      "rawTier": "D",
+      "winRate": 45.29,
+      "pickRate": 0.23,
+      "games": 8198
+    },
+    "surgefield": {
+      "enName": "Surge Field",
+      "rawTier": "D",
+      "winRate": 45.27,
+      "pickRate": 0.19,
+      "games": 6793
+    },
+    "multishot": {
+      "enName": "Multishot",
+      "rawTier": "D",
+      "winRate": 44.77,
+      "pickRate": 0.75,
+      "games": 27123
+    },
+    "flash2": {
+      "enName": "Flash 2",
+      "rawTier": "C",
+      "winRate": 44.37,
+      "pickRate": 0.02,
+      "games": 773
+    },
+    "rise": {
+      "enName": "RISE",
+      "rawTier": "D",
+      "winRate": 43.75,
+      "pickRate": 0.98,
+      "games": 35421
+    },
+    "glasscannon": {
+      "enName": "Glass Cannon",
+      "rawTier": "D",
+      "winRate": 43.5,
+      "pickRate": 0.81,
+      "games": 29562
+    },
+    "flashbang": {
+      "enName": "Flashbang",
+      "rawTier": "D",
+      "winRate": 43.35,
+      "pickRate": 0.02,
+      "games": 849
+    }
+  },
+  "difficultyById": {
+    "aatrox": "中等",
+    "ahri": "中等",
+    "akali": "中等",
+    "akshan": "中等",
+    "alistar": "中等",
+    "ambessa": "较高",
+    "amumu": "简单",
+    "anivia": "较高",
+    "annie": "中等",
+    "aphelios": "较高",
+    "ashe": "中等",
+    "aurelionsol": "中等",
+    "aurora": "中等",
+    "azir": "较高",
+    "bard": "较高",
+    "belveth": "较高",
+    "blitzcrank": "中等",
+    "brand": "中等",
+    "braum": "简单",
+    "briar": "简单",
+    "caitlyn": "中等",
+    "camille": "中等",
+    "cassiopeia": "较高",
+    "chogath": "中等",
+    "corki": "中等",
+    "darius": "简单",
+    "diana": "中等",
+    "draven": "较高",
+    "drmundo": "中等",
+    "ekko": "较高",
+    "elise": "较高",
+    "evelynn": "较高",
+    "ezreal": "中等",
+    "fiddlesticks": "较高",
+    "fiora": "简单",
+    "fizz": "中等",
+    "galio": "中等",
+    "gangplank": "较高",
+    "garen": "中等",
+    "gnar": "较高",
+    "gragas": "中等",
+    "graves": "简单",
+    "gwen": "中等",
+    "hecarim": "中等",
+    "heimerdinger": "较高",
+    "hwei": "较高",
+    "illaoi": "中等",
+    "irelia": "中等",
+    "ivern": "中等",
+    "janna": "中等",
+    "jarvaniv": "中等",
+    "jax": "中等",
+    "jayce": "中等",
+    "jhin": "中等",
+    "jinx": "中等",
+    "kaisa": "中等",
+    "kalista": "中等",
+    "karma": "中等",
+    "karthus": "中等",
+    "kassadin": "较高",
+    "katarina": "较高",
+    "kayle": "中等",
+    "kayn": "较高",
+    "kennen": "中等",
+    "khazix": "中等",
+    "kindred": "中等",
+    "kled": "中等",
+    "kogmaw": "中等",
+    "ksante": "较高",
+    "leblanc": "较高",
+    "leesin": "中等",
+    "leona": "中等",
+    "lillia": "较高",
+    "lissandra": "中等",
+    "locke": "中等",
+    "lucian": "中等",
+    "lulu": "中等",
+    "lux": "中等",
+    "malphite": "简单",
+    "malzahar": "中等",
+    "maokai": "简单",
+    "masteryi": "中等",
+    "mel": "中等",
+    "milio": "中等",
+    "missfortune": "简单",
+    "wukong": "简单",
+    "mordekaiser": "中等",
+    "morgana": "简单",
+    "naafiri": "简单",
+    "nami": "中等",
+    "nasus": "中等",
+    "nautilus": "中等",
+    "neeko": "中等",
+    "nidalee": "较高",
+    "nilah": "较高",
+    "nocturne": "中等",
+    "nunu": "中等",
+    "olaf": "简单",
+    "orianna": "中等",
+    "ornn": "中等",
+    "pantheon": "中等",
+    "poppy": "中等",
+    "pyke": "中等",
+    "qiyana": "较高",
+    "quinn": "中等",
+    "rakan": "中等",
+    "rammus": "中等",
+    "reksai": "简单",
+    "rell": "中等",
+    "renata": "较高",
+    "renekton": "简单",
+    "rengar": "较高",
+    "riven": "较高",
+    "rumble": "较高",
+    "ryze": "中等",
+    "samira": "中等",
+    "sejuani": "中等",
+    "senna": "中等",
+    "seraphine": "中等",
+    "sett": "简单",
+    "shaco": "较高",
+    "shen": "中等",
+    "shyvana": "中等",
+    "singed": "中等",
+    "sion": "中等",
+    "sivir": "中等",
+    "skarner": "中等",
+    "smolder": "中等",
+    "sona": "中等",
+    "soraka": "简单",
+    "swain": "较高",
+    "sylas": "中等",
+    "syndra": "较高",
+    "tahmkench": "中等",
+    "taliyah": "中等",
+    "talon": "中等",
+    "taric": "简单",
+    "teemo": "中等",
+    "thresh": "中等",
+    "tristana": "中等",
+    "trundle": "中等",
+    "tryndamere": "中等",
+    "twistedfate": "较高",
+    "twitch": "中等",
+    "udyr": "中等",
+    "urgot": "较高",
+    "varus": "简单",
+    "vayne": "较高",
+    "veigar": "中等",
+    "velkoz": "较高",
+    "vex": "中等",
+    "vi": "中等",
+    "viego": "中等",
+    "viktor": "较高",
+    "vladimir": "中等",
+    "volibear": "简单",
+    "warwick": "简单",
+    "xayah": "中等",
+    "xerath": "较高",
+    "xinzhao": "简单",
+    "yasuo": "较高",
+    "yone": "较高",
+    "yorick": "中等",
+    "yunara": "中等",
+    "yuumi": "简单",
+    "zaahen": "简单",
+    "zac": "较高",
+    "zed": "中等",
+    "zeri": "中等",
+    "ziggs": "中等",
+    "zilean": "中等",
+    "zoe": "中等",
+    "zyra": "中等"
   }
 }

@@ -1,15 +1,10 @@
 <view class="page-container tab-page-container">
-  <!-- 顶部版本状态 & 快捷入口 -->
+  <!-- 顶部标题 & 右上角版本信息 -->
   <view class="hero-header">
-    <view>
-      <text class="brand-title">海克斯大乱斗助手</text>
-      <text class="brand-sub">v{{patchVersion}} · {{updatedAt}}</text>
-    </view>
-    <view class="header-actions">
-      <view class="pill-btn {{compareMode ? 'pill-btn-active' : ''}}" bindtap="onToggleCompareMode">
-        🎲 {{compareMode ? '退出对比' : '摇骰子对比'}}
-      </view>
-      <view class="pill-btn pill-cyan" bindtap="onGoAugmentDecision">📷 识三选一</view>
+    <text class="brand-title">海斗系统</text>
+    <view class="version-meta">
+      <text class="version-line">游戏版本: v{{patchVersion}}</text>
+      <text class="version-line">数据版本: {{updatedAtShort}}</text>
     </view>
   </view>
 
@@ -29,23 +24,35 @@
       </view>
     </view>
     <view class="live-resume-actions">
-      <view class="live-act-go">继续 →</view>
+      <view
+        class="live-act-go"
+        catchtap="onResumeLiveMatch"
+        data-id="{{liveBanner.championId}}"
+      >继续 →</view>
       <view class="live-act-settle" catchtap="onSettleLiveMatch">战报</view>
       <view class="live-act-end" catchtap="onEndLiveMatch">×</view>
     </view>
   </view>
 
-  <!-- 极速搜索框 -->
-  <view class="search-bar">
-    <text class="search-icon">⌕</text>
-    <input
-      class="search-input"
-      placeholder="搜英雄 / 黑话 / 首字母（如 火男、VN、ys、ez）"
-      placeholder-class="search-placeholder"
-      value="{{query}}"
-      bindinput="onSearchInput"
-    />
-    <text class="search-clear" wx:if="{{query}}" bindtap="onClearSearch">清空</text>
+  <!-- 极速搜索框 + 英雄对比入口 -->
+  <view class="index-search-row">
+    <view class="search-bar index-search-bar">
+      <text class="search-icon">⌕</text>
+      <input
+        class="search-input"
+        placeholder="搜索(名称/俗称/首字母)"
+        placeholder-class="search-placeholder"
+        value="{{query}}"
+        bindinput="onSearchInput"
+      />
+      <text class="search-clear" wx:if="{{query}}" bindtap="onClearSearch">清空</text>
+    </view>
+    <view
+      class="compare-entry-btn {{compareMode ? 'pill-btn-active' : ''}}"
+      bindtap="onToggleCompareMode"
+    >
+      🎲 {{compareMode ? '退出对比' : '英雄对比'}}
+    </view>
   </view>
 
   <!-- 摇骰子对比提示条 -->
@@ -63,7 +70,7 @@
   <view class="quick-access-box" wx:if="{{!query && quickChampions.length > 0}}">
     <view class="quick-head">
       <text class="quick-lbl">★ 常用 & 最近</text>
-      <text class="quick-hint">{{compareMode ? '点头像直接加入/取消对比' : '零打字 1 秒进攻略'}}</text>
+      <text class="quick-hint" wx:if="{{compareMode}}">点头像直接加入/取消对比</text>
     </view>
     <scroll-view class="quick-scroll" scroll-x>
       <view class="quick-row">
@@ -129,12 +136,14 @@
       </view>
 
       <view class="champ-info">
-        <view class="champ-name-row">
-          <text class="champ-title">{{item.title}}</text>
-          <text class="champ-subname">{{item.name}}</text>
-          <tier-tag tier="{{item.tier}}" />
+        <view class="champ-top-zone {{item.comboLineText ? 'has-combos' : 'no-combos'}}">
+          <view class="champ-name-row">
+            <text class="champ-title">{{item.title}}</text>
+            <text class="champ-subname">{{item.name}}</text>
+            <tier-tag tier="{{item.tier}}" />
+          </view>
+          <text class="champ-liner" wx:if="{{item.comboLineText}}">{{item.comboLineText}}</text>
         </view>
-        <text class="champ-liner">{{item.oneLiner}}</text>
         <view class="champ-meta-row">
           <text class="meta-tag">{{item.roleText}}</text>
           <text class="meta-buff">伤害 {{item.aramBuff.damageDealt}} · 承伤 {{item.aramBuff.damageTaken}}</text>
@@ -183,7 +192,7 @@
   <view class="modal-mask" wx:if="{{showCompareModal}}" catchtap="onCloseCompareModal">
     <view class="modal-box safe-sheet-bottom" catchtap="noop">
       <view class="modal-head">
-        <text class="modal-title">🎲 摇骰子英雄横向对比</text>
+        <text class="modal-title">🎲 英雄横向对比</text>
         <text class="modal-close" bindtap="onCloseCompareModal">关闭</text>
       </view>
 
@@ -233,7 +242,7 @@
               <text class="cmp-k">乱斗暗改</text>
               <text class="cmp-v">攻 {{item.aramBuff.damageDealt}} / 守 {{item.aramBuff.damageTaken}}</text>
             </view>
-            <view class="cmp-kv">
+            <view class="cmp-kv" wx:if="{{item.funIndex}}">
               <text class="cmp-k">爽感上限</text>
               <text class="cmp-v cyan">{{item.funIndex}} / 5 ★</text>
             </view>

@@ -8,7 +8,7 @@
     <view class="picker-search">
       <input
         class="picker-input"
-        placeholder="搜中文 / 昵称 / 首字母（如 火男 / ys / ez）"
+        placeholder="搜索(名称/俗称/首字母)"
         placeholder-class="picker-ph"
         value="{{query}}"
         bindinput="onInput"

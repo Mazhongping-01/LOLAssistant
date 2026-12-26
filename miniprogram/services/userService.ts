@@ -34,14 +34,10 @@ function getFavoritesMeta(): FavoritesMeta {
 
 export function getFavoriteIds(): string[] {
   try {
-    const meta = getFavoritesMeta();
     const list = wx.getStorageSync<string[]>(APP_CONFIG.STORAGE_KEYS.FAVORITES);
-    if (meta.initialized) {
-      return Array.isArray(list) ? list : [];
-    }
-    return Array.isArray(list) && list.length > 0 ? list : ['brand', 'jinx', 'malphite'];
+    return Array.isArray(list) ? list : [];
   } catch {
-    return ['brand', 'jinx', 'malphite'];
+    return [];
   }
 }
 

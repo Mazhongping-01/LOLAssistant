@@ -42,6 +42,7 @@
    - **Hard Meltdowns**: Zero core-augment overlap or pure-AD vs pure-AP item profile conflict forces `blocked = true` (never merged).
    - **`S >= 0.75` vs `SEED_COMBOS`**: Fuses shared major items into `coreItemIds` (at most 1 boot), moves non-core diff items into `situationalItemIds` with tactical replacement clauses, and merges compatible heroes & sources.
    - **`0.50 <= S < 0.75` vs `SEED_COMBOS`**: Routes to `STAGED_SUBMISSIONS` with `similarTargetId` / `similarTargetName` / `similarityScore` so the Admin Review Desk renders `[驳回] [并入原流派] [独立上线]`.
+   - **`distinctCoreVariant: true` (Optional)**: Set on intentional multi-combination families that share the same umbrella `name` (e.g., `"居家办公"`) and are differentiated by distinct `coreAugments` sets. Candidates with distinct core-augment sets bypass cross-variant merging/downgrading while identical core-augment sets still deduplicate idempotently.
    - **`S >= 0.75` vs `STAGED_SUBMISSIONS`**: Fuses pending single-source drafts across independent URLs/platforms; once `>= 2` independent sources clear `单一孤证` and no hard content risk (`命中当期改动`) remains, auto-promotes directly to `SEED_COMBOS`!
 
 ---

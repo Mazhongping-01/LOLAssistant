@@ -38,19 +38,7 @@ function notifyVoteListeners(): void {
   }
 }
 
-// 仅在未接入微信云开发的本地离线模式下使用演示基数；云开发启用时以云端真实票数为准
-const LOCAL_DEMO_STATS: Record<string, { likes: number; dislikes: number }> = {
-  combo_burn_conduit: { likes: 318, dislikes: 12 },
-  combo_jeweled_nuke: { likes: 276, dislikes: 19 },
-  combo_untouchable_engage: { likes: 245, dislikes: 15 },
-  combo_immortal_steel: { likes: 289, dislikes: 22 },
-  combo_dual_gatling: { likes: 264, dislikes: 11 },
-  combo_eureka_urf: { likes: 192, dislikes: 28 },
-  build_brand_burn: { likes: 184, dislikes: 9 },
-  build_brand_crit: { likes: 142, dislikes: 14 },
-  build_jinx_crit: { likes: 165, dislikes: 8 },
-  build_malphite_tank: { likes: 203, dislikes: 12 },
-};
+// 所有未投票条目的初始票数均为 0（无演示基数）
 
 export function setNetDislikesThreshold(threshold: number): void {
   if (typeof threshold === 'number' && threshold > 0) {
@@ -87,16 +75,13 @@ export function getVoteState(
   if (map[targetId]) {
     return map[targetId];
   }
-  const seed = isCloudEnabled()
-    ? { likes: 0, dislikes: 0 }
-    : LOCAL_DEMO_STATS[targetId] || { likes: 42, dislikes: 3 };
   return {
     targetId,
     targetType,
-    likes: seed.likes,
-    dislikes: seed.dislikes,
+    likes: 0,
+    dislikes: 0,
     myVote: 0,
-    status: seed.dislikes - seed.likes > netDislikesThreshold ? 'auto_removed' : 'active',
+    status: 'active',
   };
 }
 

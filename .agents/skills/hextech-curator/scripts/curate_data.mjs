@@ -200,6 +200,12 @@ function updateEnvTimestamps(envContent, patchVersion, updatedAtCst) {
   return next;
 }
 
+function hasIdenticalCoreAugments(comboA, comboB) {
+  const a = Array.from(new Set(comboA?.coreAugmentIds || [])).sort();
+  const b = Array.from(new Set(comboB?.coreAugmentIds || [])).sort();
+  return a.length > 0 && a.length === b.length && a.every((id, idx) => id === b[idx]);
+}
+
 function buildSubmissionId(combo, patch) {
   const rawKey = `${patch}::${combo.id}::${combo.provenance?.sources?.[0]?.refUrl || combo.name}`;
   const hash = crypto.createHash('sha1').update(rawKey).digest('hex').slice(0, 12);
@@ -469,7 +475,13 @@ export function processCurationPayload({
     }
 
     // 2. 先与正式流派库计算三维加权相似度 (符文 50% + 装备 30% + 英雄定位 20%)
-    const bestOfficial = findBestSimilarityMatch(nextCombos, evalRes.combo, ctx);
+    //    若候选显式声明 distinctCoreVariant: true（同名套路按不同核心海克斯组合独立建卡），
+    //    仅与核心海克斯集合完全一致的既有条目做幂等合并，不与不同核心组合触发近似变体拦截。
+    const isDistinctCoreVariant = cand.distinctCoreVariant === true;
+    const officialMatchPool = isDistinctCoreVariant
+      ? nextCombos.map((c) => (hasIdenticalCoreAugments(c, evalRes.combo) ? c : null))
+      : nextCombos;
+    const bestOfficial = findBestSimilarityMatch(officialMatchPool, evalRes.combo, ctx);
     const hasHardContentRisk =
       evalRes.riskFlags.includes('命中当期改动') ||
       evalRes.riskFlags.includes('词条描述存在旧版偏差');
@@ -529,13 +541,19 @@ export function processCurationPayload({
       evalRes.action = 'admin_review';
     }
 
-    // 3. 若不属于正式库近似变体，再检查待审池 STAGED_SUBMISSIONS 是否存在 S >= 0.75 的待审孤证可合流转正
-    if (!similarMeta) {
+    // 3. 检查待审池 STAGED_SUBMISSIONS 是否存在 S >= 0.75 的同构待审孤证可合流转正（优先于近似变体重复入池）
+    {
       const pendingIndices = [];
       const pendingCombos = [];
       for (let idx = 0; idx < nextStaged.length; idx++) {
         const st = nextStaged[idx];
         if (st && st.status === 'pending_review' && st.extractedCombo) {
+          if (
+            isDistinctCoreVariant &&
+            !hasIdenticalCoreAugments(st.extractedCombo, evalRes.combo)
+          ) {
+            continue;
+          }
           pendingIndices.push(idx);
           pendingCombos.push(st.extractedCombo);
         }

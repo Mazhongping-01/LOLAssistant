@@ -141,7 +141,7 @@ Page({
 
     const champId = query.championId || 'brand';
     const champ = getChampionById(champId);
-    const augIds = (query.augmentIds || '').split(',').filter(Boolean).slice(0, 4);
+    const augIds = (query.augmentIds || '').split(',').filter(Boolean);
     const defaultBuildItems = (champ?.builds?.[0]?.coreItemIds || []).slice(0, 5);
     const itemIds = (query.itemIds || '').split(',').filter(Boolean).slice(0, 5);
     const finalItemIds = itemIds.length > 0 ? itemIds : defaultBuildItems;
@@ -204,10 +204,6 @@ Page({
   },
 
   onOpenAugPicker() {
-    if (this.data.selectedAugmentIds.length >= 4) {
-      wx.showToast({ title: '最多选择 4 个海克斯', icon: 'none' });
-      return;
-    }
     this.setData({ showAugPicker: true, augQuery: '', augList: getAllAugments() });
   },
 
@@ -223,7 +219,7 @@ Page({
   onPickAugment(e: WechatMiniprogram.TouchEvent<{ id: string }>) {
     const id = e.currentTarget.dataset.id;
     const ids = [...this.data.selectedAugmentIds];
-    if (!ids.includes(id) && ids.length < 4) {
+    if (!ids.includes(id)) {
       ids.push(id);
     }
     const map = new Map(getAllAugments().map((a) => [a.id, a]));
@@ -508,7 +504,7 @@ Page({
 
         ctx.fillStyle = '#0AC8B9';
         ctx.font = '19px sans-serif';
-        ctx.fillText('微信搜索「海斗助手」一键抄本局海克斯与变阵出装', 54, 906);
+        ctx.fillText('微信搜索「海斗系统」一键抄本局海克斯与变阵出装', 54, 906);
 
         if (wx.canvasToTempFilePath) {
           wx.canvasToTempFilePath({

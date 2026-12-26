@@ -38,12 +38,25 @@ Read its output to note:
 
 ### Step 2: Collect & Cross-Verify Evidence (Zero-Trust Scraping Rules)
 
-When gathering candidates via `search_web` or `browser`:
-1. **Cover Complementary Sources**: Check Bilibili (`bilibili.com`), NGA (`nga.cn`), Reddit (`reddit.com/r/ARAM`), YouTube (`ARAM Mayhem`), and data sites rather than relying on a single short-video title.
-2. **Filter Out Non-ARAM & Outdated Content**:
-   - Reject **2v2v2v2 Arena (斗魂竞技场)** exclusive prismatic items or Arena-only mechanics that do not exist on Howling Abyss.
+When gathering candidates via Bilibili batch patrol, `search_web`, or `browser`:
+1. **Bilibili Batch Video Discovery & Multimodal Extraction (Recommended for Domestic Black-Tech Patrol)**:
+   - Run the Bilibili PC-ARAM candidate scanner (auto-filters out Wild Rift `手游 / lolm`, TFT/Golden Spatula, 2v2v2v2 Arena, and outdated videos; skips heroes without high-relevance combo guides):
+     ```bash
+     node .agents/skills/hextech-curator/scripts/search_bilibili_candidates.mjs --limit 12 --days 60 --out /tmp/bili-candidates.json
+     # Or target specific heroes:
+     node .agents/skills/hextech-curator/scripts/search_bilibili_candidates.mjs --heroes brand,jhin,senna,smolder --days 60
+     ```
+   - Download selected high-value candidate videos as lightweight 360p MP4s into a scratch folder outside the workspace:
+     ```bash
+     node .agents/skills/hextech-curator/scripts/fetch_bilibili_video.mjs --bvid <BV_ID> --out <scratch_dir>/<BV_ID>.mp4
+     ```
+   - Inspect both **video frames (HUD item icons, augment cards, stat panels, skill ranks)** and **spoken narration (combo precautions, skill-leveling rules, difficulty)** via `read_file` (`VideoOptions` with `frames` + `audio`), optionally fanning out parallel subagents for batch extraction. Always delete temporary `.mp4` files immediately after extraction.
+   - When one hero archetype has multiple distinct core-augment combinations sharing the same umbrella name (e.g., `"居家办公"`), set `"distinctCoreVariant": true` so each distinct `coreAugments` combination gets its own card while identical core sets remain idempotent.
+2. **Cover Complementary Sources**: Check Bilibili (`bilibili.com`), NGA (`nga.cn`), Reddit (`reddit.com/r/ARAM`), YouTube (`ARAM Mayhem`), and data sites rather than relying on a single short-video title.
+3. **Filter Out Non-ARAM & Outdated Content**:
+   - Reject **League of Legends: Wild Rift (英雄联盟手游 / lolm)** and **2v2v2v2 Arena (斗魂竞技场)** exclusive augments/items that do not exist on PC Howling Abyss.
    - Reject old-season posts referencing deleted items (e.g., Divine Sunderer `神圣分离者`, Demonic Embrace `恶魔之拥`, Goredrinker `渴血战斧`, Prowler's Claw `暗行者之爪`).
-3. **Record Honest Evidence Metadata** (do NOT inflate fields to game the score):
+4. **Record Honest Evidence Metadata** (do NOT inflate fields to game the score):
    - Set `sourcePatch` ONLY to the patch actually stated or implied by the post's publish date; leave `""` if unknown.
    - Set `hasMatchProof: true` ONLY when the source shows actual match stats, win-rate data, or a concrete mechanical test.
    - Set `hasInferredCoreSlots: true` whenever the source only named 1–2 items/augments and you inferred the remaining core slots.

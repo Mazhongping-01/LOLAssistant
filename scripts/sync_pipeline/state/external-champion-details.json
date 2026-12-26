@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-26 00:02 UTC+8",
+  "fetchedAt": "2026-12-26 00:45 UTC+8",
   "count": 173,
   "successCount": 173,
   "failCount": 0,
@@ -314,7 +314,51 @@
           "pickRate": 2.63,
           "games": 721
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "fiddlesticks",
+            "winRate": 61.13
+          },
+          {
+            "id": "lulu",
+            "winRate": 61.28
+          },
+          {
+            "id": "diana",
+            "winRate": 60.29
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "fiora",
+            "winRate": 60.27
+          },
+          {
+            "id": "ksante",
+            "winRate": 71.11
+          },
+          {
+            "id": "rakan",
+            "winRate": 66.86
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "fiddlesticks",
+            "winRate": 56.54
+          },
+          {
+            "id": "sona",
+            "winRate": 48.77
+          },
+          {
+            "id": "vex",
+            "winRate": 52.37
+          }
+        ]
+      }
     },
     "nilah": {
       "augments": {
@@ -626,7 +670,51 @@
           "pickRate": 3.01,
           "games": 209
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "ivern",
+            "winRate": 73
+          },
+          {
+            "id": "riven",
+            "winRate": 66.1
+          },
+          {
+            "id": "naafiri",
+            "winRate": 61.45
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "fiora",
+            "winRate": 59.52
+          },
+          {
+            "id": "rell",
+            "winRate": 59.31
+          },
+          {
+            "id": "drmundo",
+            "winRate": 60.66
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "illaoi",
+            "winRate": 44.52
+          },
+          {
+            "id": "kennen",
+            "winRate": 50.43
+          },
+          {
+            "id": "qiyana",
+            "winRate": 50.52
+          }
+        ]
+      }
     },
     "zaahen": {
       "augments": {
@@ -938,7 +1026,51 @@
           "pickRate": 5.04,
           "games": 662
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "orianna",
+            "winRate": 64.14
+          },
+          {
+            "id": "fizz",
+            "winRate": 65.41
+          },
+          {
+            "id": "leblanc",
+            "winRate": 58.17
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "rakan",
+            "winRate": 67.25
+          },
+          {
+            "id": "janna",
+            "winRate": 59.2
+          },
+          {
+            "id": "xinzhao",
+            "winRate": 56.04
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "kled",
+            "winRate": 43.16
+          },
+          {
+            "id": "qiyana",
+            "winRate": 50.25
+          },
+          {
+            "id": "ksante",
+            "winRate": 55.17
+          }
+        ]
+      }
     },
     "ryze": {
       "augments": {
@@ -1250,7 +1382,51 @@
           "pickRate": 2.15,
           "games": 483
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "ksante",
+            "winRate": 60.9
+          },
+          {
+            "id": "nilah",
+            "winRate": 67.72
+          },
+          {
+            "id": "akshan",
+            "winRate": 57.84
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "reksai",
+            "winRate": 63.49
+          },
+          {
+            "id": "renekton",
+            "winRate": 66.41
+          },
+          {
+            "id": "kayn",
+            "winRate": 60.61
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "aatrox",
+            "winRate": 54.17
+          },
+          {
+            "id": "xayah",
+            "winRate": 51.18
+          },
+          {
+            "id": "heimerdinger",
+            "winRate": 51.46
+          }
+        ]
+      }
     },
     "xinzhao": {
       "augments": {
@@ -1562,7 +1738,51 @@
           "pickRate": 2.88,
           "games": 558
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "olaf",
+            "winRate": 63.59
+          },
+          {
+            "id": "anivia",
+            "winRate": 58.5
+          },
+          {
+            "id": "hwei",
+            "winRate": 62.65
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "kled",
+            "winRate": 61.11
+          },
+          {
+            "id": "camille",
+            "winRate": 64.75
+          },
+          {
+            "id": "maokai",
+            "winRate": 61.46
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "azir",
+            "winRate": 49
+          },
+          {
+            "id": "illaoi",
+            "winRate": 50.67
+          },
+          {
+            "id": "nilah",
+            "winRate": 44.39
+          }
+        ]
+      }
     },
     "fiora": {
       "augments": {
@@ -1874,7 +2094,51 @@
           "pickRate": 3.86,
           "games": 318
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "xerath",
+            "winRate": 63.64
+          },
+          {
+            "id": "neeko",
+            "winRate": 59.64
+          },
+          {
+            "id": "yorick",
+            "winRate": 59.62
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "nocturne",
+            "winRate": 68.13
+          },
+          {
+            "id": "kassadin",
+            "winRate": 60.12
+          },
+          {
+            "id": "elise",
+            "winRate": 63.16
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "ivern",
+            "winRate": 42.95
+          },
+          {
+            "id": "nilah",
+            "winRate": 40.48
+          },
+          {
+            "id": "kindred",
+            "winRate": 48.73
+          }
+        ]
+      }
     },
     "belveth": {
       "augments": {
@@ -2186,7 +2450,51 @@
           "pickRate": 3.01,
           "games": 451
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "taric",
+            "winRate": 71.6
+          },
+          {
+            "id": "rakan",
+            "winRate": 64.9
+          },
+          {
+            "id": "ksante",
+            "winRate": 58.51
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "ambessa",
+            "winRate": 63.86
+          },
+          {
+            "id": "gwen",
+            "winRate": 60
+          },
+          {
+            "id": "olaf",
+            "winRate": 65.68
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "aphelios",
+            "winRate": 47.34
+          },
+          {
+            "id": "xayah",
+            "winRate": 49.89
+          },
+          {
+            "id": "hwei",
+            "winRate": 50
+          }
+        ]
+      }
     },
     "rell": {
       "augments": {
@@ -2498,7 +2806,51 @@
           "pickRate": 1.4,
           "games": 239
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "nilah",
+            "winRate": 68.29
+          },
+          {
+            "id": "vex",
+            "winRate": 62.61
+          },
+          {
+            "id": "taric",
+            "winRate": 65.26
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "rammus",
+            "winRate": 65.63
+          },
+          {
+            "id": "elise",
+            "winRate": 63.09
+          },
+          {
+            "id": "galio",
+            "winRate": 57.64
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "ksante",
+            "winRate": 51.49
+          },
+          {
+            "id": "nilah",
+            "winRate": 40.69
+          },
+          {
+            "id": "gwen",
+            "winRate": 40.41
+          }
+        ]
+      }
     },
     "lillia": {
       "augments": {
@@ -2810,7 +3162,51 @@
           "pickRate": 2.36,
           "games": 601
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "rammus",
+            "winRate": 61
+          },
+          {
+            "id": "briar",
+            "winRate": 59.66
+          },
+          {
+            "id": "evelynn",
+            "winRate": 60.1
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "poppy",
+            "winRate": 59.59
+          },
+          {
+            "id": "rakan",
+            "winRate": 63.04
+          },
+          {
+            "id": "chogath",
+            "winRate": 62.94
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "fizz",
+            "winRate": 48.03
+          },
+          {
+            "id": "annie",
+            "winRate": 47.55
+          },
+          {
+            "id": "belveth",
+            "winRate": 41.93
+          }
+        ]
+      }
     },
     "sett": {
       "augments": {
@@ -3122,7 +3518,51 @@
           "pickRate": 2.47,
           "games": 743
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "sejuani",
+            "winRate": 57.93
+          },
+          {
+            "id": "riven",
+            "winRate": 57.26
+          },
+          {
+            "id": "azir",
+            "winRate": 58.58
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "rammus",
+            "winRate": 62.66
+          },
+          {
+            "id": "lissandra",
+            "winRate": 61.26
+          },
+          {
+            "id": "skarner",
+            "winRate": 61.8
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "ksante",
+            "winRate": 54.07
+          },
+          {
+            "id": "azir",
+            "winRate": 48.77
+          },
+          {
+            "id": "lillia",
+            "winRate": 44.39
+          }
+        ]
+      }
     },
     "gwen": {
       "augments": {
@@ -3434,7 +3874,51 @@
           "pickRate": 3.84,
           "games": 382
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "ambessa",
+            "winRate": 71.96
+          },
+          {
+            "id": "camille",
+            "winRate": 66.67
+          },
+          {
+            "id": "renata",
+            "winRate": 67.61
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "rammus",
+            "winRate": 69.33
+          },
+          {
+            "id": "sion",
+            "winRate": 65.71
+          },
+          {
+            "id": "rell",
+            "winRate": 59.59
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "camille",
+            "winRate": 43.48
+          },
+          {
+            "id": "kled",
+            "winRate": 43.24
+          },
+          {
+            "id": "vi",
+            "winRate": 48.1
+          }
+        ]
+      }
     },
     "sona": {
       "augments": {
@@ -3746,7 +4230,51 @@
           "pickRate": 5.66,
           "games": 1249
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "kennen",
+            "winRate": 55.59
+          },
+          {
+            "id": "kogmaw",
+            "winRate": 58.79
+          },
+          {
+            "id": "kled",
+            "winRate": 62.6
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "viego",
+            "winRate": 56.32
+          },
+          {
+            "id": "gwen",
+            "winRate": 54.02
+          },
+          {
+            "id": "fiora",
+            "winRate": 53.91
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "talon",
+            "winRate": 46.8
+          },
+          {
+            "id": "leblanc",
+            "winRate": 54.43
+          },
+          {
+            "id": "nilah",
+            "winRate": 43.39
+          }
+        ]
+      }
     },
     "rengar": {
       "augments": {
@@ -4058,7 +4586,51 @@
           "pickRate": 3.26,
           "games": 656
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "taliyah",
+            "winRate": 61.31
+          },
+          {
+            "id": "anivia",
+            "winRate": 56.44
+          },
+          {
+            "id": "aurelionsol",
+            "winRate": 62.9
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "aphelios",
+            "winRate": 57.94
+          },
+          {
+            "id": "nunu",
+            "winRate": 63.15
+          },
+          {
+            "id": "aurora",
+            "winRate": 57.19
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "taric",
+            "winRate": 42.45
+          },
+          {
+            "id": "rakan",
+            "winRate": 48.39
+          },
+          {
+            "id": "vi",
+            "winRate": 48.57
+          }
+        ]
+      }
     },
     "masteryi": {
       "augments": {
@@ -4370,7 +4942,51 @@
           "pickRate": 5.17,
           "games": 1407
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "vex",
+            "winRate": 67.52
+          },
+          {
+            "id": "anivia",
+            "winRate": 58.25
+          },
+          {
+            "id": "karthus",
+            "winRate": 59.67
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "kalista",
+            "winRate": 62.98
+          },
+          {
+            "id": "bard",
+            "winRate": 61.17
+          },
+          {
+            "id": "smolder",
+            "winRate": 60.35
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "rakan",
+            "winRate": 46.91
+          },
+          {
+            "id": "yorick",
+            "winRate": 52.08
+          },
+          {
+            "id": "taric",
+            "winRate": 45.24
+          }
+        ]
+      }
     },
     "shyvana": {
       "augments": {
@@ -4682,7 +5298,51 @@
           "pickRate": 2.4,
           "games": 379
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "elise",
+            "winRate": 61.95
+          },
+          {
+            "id": "bard",
+            "winRate": 61.92
+          },
+          {
+            "id": "kennen",
+            "winRate": 55.9
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "annie",
+            "winRate": 59.89
+          },
+          {
+            "id": "talon",
+            "winRate": 60.86
+          },
+          {
+            "id": "fiora",
+            "winRate": 56.15
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "aatrox",
+            "winRate": 46.43
+          },
+          {
+            "id": "quinn",
+            "winRate": 46.98
+          },
+          {
+            "id": "zeri",
+            "winRate": 48.32
+          }
+        ]
+      }
     },
     "yuumi": {
       "augments": {
@@ -4994,7 +5654,51 @@
           "pickRate": 9.4,
           "games": 1862
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "braum",
+            "winRate": 59.74
+          },
+          {
+            "id": "skarner",
+            "winRate": 59.04
+          },
+          {
+            "id": "renekton",
+            "winRate": 57.94
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "aurora",
+            "winRate": 58.64
+          },
+          {
+            "id": "draven",
+            "winRate": 57.14
+          },
+          {
+            "id": "karthus",
+            "winRate": 61.1
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "kled",
+            "winRate": 35.71
+          },
+          {
+            "id": "nunu",
+            "winRate": 51.8
+          },
+          {
+            "id": "azir",
+            "winRate": 48.53
+          }
+        ]
+      }
     },
     "galio": {
       "augments": {
@@ -5306,7 +6010,51 @@
           "pickRate": 3.04,
           "games": 704
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "azir",
+            "winRate": 59.47
+          },
+          {
+            "id": "quinn",
+            "winRate": 58.2
+          },
+          {
+            "id": "kassadin",
+            "winRate": 62.16
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "fizz",
+            "winRate": 58.77
+          },
+          {
+            "id": "khazix",
+            "winRate": 60.98
+          },
+          {
+            "id": "vex",
+            "winRate": 57.97
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "smolder",
+            "winRate": 44.53
+          },
+          {
+            "id": "reksai",
+            "winRate": 46.51
+          },
+          {
+            "id": "rell",
+            "winRate": 42.36
+          }
+        ]
+      }
     },
     "tryndamere": {
       "augments": {
@@ -5618,7 +6366,51 @@
           "pickRate": 4.31,
           "games": 589
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "wukong",
+            "winRate": 61.73
+          },
+          {
+            "id": "talon",
+            "winRate": 62.86
+          },
+          {
+            "id": "mel",
+            "winRate": 61.31
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "camille",
+            "winRate": 60.5
+          },
+          {
+            "id": "jarvaniv",
+            "winRate": 62.15
+          },
+          {
+            "id": "kaisa",
+            "winRate": 61.45
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "yorick",
+            "winRate": 50.91
+          },
+          {
+            "id": "zac",
+            "winRate": 50.37
+          },
+          {
+            "id": "aatrox",
+            "winRate": 51.4
+          }
+        ]
+      }
     },
     "janna": {
       "augments": {
@@ -5930,7 +6722,51 @@
           "pickRate": 8.25,
           "games": 1451
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "renekton",
+            "winRate": 59.73
+          },
+          {
+            "id": "elise",
+            "winRate": 60.78
+          },
+          {
+            "id": "jarvaniv",
+            "winRate": 56.6
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "ksante",
+            "winRate": 68.94
+          },
+          {
+            "id": "fiora",
+            "winRate": 54.03
+          },
+          {
+            "id": "warwick",
+            "winRate": 58.62
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "ivern",
+            "winRate": 43.12
+          },
+          {
+            "id": "kennen",
+            "winRate": 52.21
+          },
+          {
+            "id": "zaahen",
+            "winRate": 40.8
+          }
+        ]
+      }
     },
     "taric": {
       "augments": {
@@ -6242,7 +7078,51 @@
           "pickRate": 2.04,
           "games": 206
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "kindred",
+            "winRate": 63.39
+          },
+          {
+            "id": "belveth",
+            "winRate": 71.6
+          },
+          {
+            "id": "kled",
+            "winRate": 67.14
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "kled",
+            "winRate": 63.89
+          },
+          {
+            "id": "rengar",
+            "winRate": 57.55
+          },
+          {
+            "id": "illaoi",
+            "winRate": 62.14
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "riven",
+            "winRate": 42.86
+          },
+          {
+            "id": "kennen",
+            "winRate": 47.67
+          },
+          {
+            "id": "heimerdinger",
+            "winRate": 45.85
+          }
+        ]
+      }
     },
     "ekko": {
       "augments": {
@@ -6554,7 +7434,51 @@
           "pickRate": 8.01,
           "games": 1866
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "kalista",
+            "winRate": 58.81
+          },
+          {
+            "id": "vi",
+            "winRate": 56.94
+          },
+          {
+            "id": "xayah",
+            "winRate": 57.35
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "camille",
+            "winRate": 61.67
+          },
+          {
+            "id": "ksante",
+            "winRate": 64.57
+          },
+          {
+            "id": "bard",
+            "winRate": 57.59
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "warwick",
+            "winRate": 47.06
+          },
+          {
+            "id": "poppy",
+            "winRate": 45.01
+          },
+          {
+            "id": "renekton",
+            "winRate": 51.7
+          }
+        ]
+      }
     },
     "alistar": {
       "augments": {
@@ -6866,7 +7790,51 @@
           "pickRate": 2.91,
           "games": 692
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "cassiopeia",
+            "winRate": 59.41
+          },
+          {
+            "id": "kindred",
+            "winRate": 57.77
+          },
+          {
+            "id": "evelynn",
+            "winRate": 59.61
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "rakan",
+            "winRate": 63.41
+          },
+          {
+            "id": "talon",
+            "winRate": 58.66
+          },
+          {
+            "id": "elise",
+            "winRate": 59.5
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "smolder",
+            "winRate": 43.58
+          },
+          {
+            "id": "cassiopeia",
+            "winRate": 48.8
+          },
+          {
+            "id": "reksai",
+            "winRate": 46.67
+          }
+        ]
+      }
     },
     "ambessa": {
       "augments": {
@@ -7178,7 +8146,51 @@
           "pickRate": 3.74,
           "games": 376
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "gwen",
+            "winRate": 71.96
+          },
+          {
+            "id": "kled",
+            "winRate": 67.31
+          },
+          {
+            "id": "azir",
+            "winRate": 62.5
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "camille",
+            "winRate": 65
+          },
+          {
+            "id": "rammus",
+            "winRate": 64.46
+          },
+          {
+            "id": "renata",
+            "winRate": 58.26
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "belveth",
+            "winRate": 36.14
+          },
+          {
+            "id": "qiyana",
+            "winRate": 48.48
+          },
+          {
+            "id": "orianna",
+            "winRate": 47.78
+          }
+        ]
+      }
     },
     "kled": {
       "augments": {
@@ -7470,7 +8482,51 @@
           "pickRate": 3.22,
           "games": 175
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "ambessa",
+            "winRate": 67.31
+          },
+          {
+            "id": "velkoz",
+            "winRate": 64.71
+          },
+          {
+            "id": "taric",
+            "winRate": 67.14
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "yuumi",
+            "winRate": 64.29
+          },
+          {
+            "id": "naafiri",
+            "winRate": 71.74
+          },
+          {
+            "id": "zaahen",
+            "winRate": 56.84
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "olaf",
+            "winRate": 38.71
+          },
+          {
+            "id": "taric",
+            "winRate": 36.11
+          },
+          {
+            "id": "ksante",
+            "winRate": 46
+          }
+        ]
+      }
     },
     "poppy": {
       "augments": {
@@ -7782,7 +8838,51 @@
           "pickRate": 1.91,
           "games": 257
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "ksante",
+            "winRate": 56.04
+          },
+          {
+            "id": "nilah",
+            "winRate": 66.67
+          },
+          {
+            "id": "heimerdinger",
+            "winRate": 60.42
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "kindred",
+            "winRate": 63.7
+          },
+          {
+            "id": "shen",
+            "winRate": 61
+          },
+          {
+            "id": "talon",
+            "winRate": 58.61
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "lillia",
+            "winRate": 40.41
+          },
+          {
+            "id": "taliyah",
+            "winRate": 44.5
+          },
+          {
+            "id": "kogmaw",
+            "winRate": 45.83
+          }
+        ]
+      }
     },
     "drmundo": {
       "augments": {
@@ -8094,7 +9194,51 @@
           "pickRate": 2.59,
           "games": 750
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "wukong",
+            "winRate": 57.29
+          },
+          {
+            "id": "smolder",
+            "winRate": 59.25
+          },
+          {
+            "id": "zyra",
+            "winRate": 58.09
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "orianna",
+            "winRate": 60.13
+          },
+          {
+            "id": "kennen",
+            "winRate": 64.53
+          },
+          {
+            "id": "zoe",
+            "winRate": 61.75
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "nilah",
+            "winRate": 39.34
+          },
+          {
+            "id": "belveth",
+            "winRate": 38.6
+          },
+          {
+            "id": "ksante",
+            "winRate": 53.28
+          }
+        ]
+      }
     },
     "draven": {
       "augments": {
@@ -8406,7 +9550,51 @@
           "pickRate": 3.17,
           "games": 681
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "taric",
+            "winRate": 63.6
+          },
+          {
+            "id": "evelynn",
+            "winRate": 60.18
+          },
+          {
+            "id": "urgot",
+            "winRate": 55.51
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "kassadin",
+            "winRate": 55.64
+          },
+          {
+            "id": "karthus",
+            "winRate": 60.11
+          },
+          {
+            "id": "nocturne",
+            "winRate": 56.21
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "skarner",
+            "winRate": 46.34
+          },
+          {
+            "id": "taric",
+            "winRate": 41.94
+          },
+          {
+            "id": "leona",
+            "winRate": 45.64
+          }
+        ]
+      }
     },
     "ivern": {
       "augments": {
@@ -8718,7 +9906,51 @@
           "pickRate": 4.16,
           "games": 492
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "nilah",
+            "winRate": 73
+          },
+          {
+            "id": "hecarim",
+            "winRate": 58.79
+          },
+          {
+            "id": "bard",
+            "winRate": 61.29
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "fiora",
+            "winRate": 57.05
+          },
+          {
+            "id": "vex",
+            "winRate": 61.06
+          },
+          {
+            "id": "camille",
+            "winRate": 62.65
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "renekton",
+            "winRate": 47.06
+          },
+          {
+            "id": "kindred",
+            "winRate": 47.41
+          },
+          {
+            "id": "aphelios",
+            "winRate": 43.92
+          }
+        ]
+      }
     },
     "kassadin": {
       "augments": {
@@ -9030,7 +10262,51 @@
           "pickRate": 2.3,
           "games": 315
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "veigar",
+            "winRate": 61.67
+          },
+          {
+            "id": "kennen",
+            "winRate": 55.43
+          },
+          {
+            "id": "rammus",
+            "winRate": 58.5
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "taliyah",
+            "winRate": 61.84
+          },
+          {
+            "id": "camille",
+            "winRate": 61.32
+          },
+          {
+            "id": "ksante",
+            "winRate": 65.69
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "aphelios",
+            "winRate": 42.55
+          },
+          {
+            "id": "skarner",
+            "winRate": 47.15
+          },
+          {
+            "id": "yorick",
+            "winRate": 48.6
+          }
+        ]
+      }
     },
     "ahri": {
       "augments": {
@@ -9342,7 +10618,51 @@
           "pickRate": 4.23,
           "games": 1286
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "akshan",
+            "winRate": 56.37
+          },
+          {
+            "id": "trundle",
+            "winRate": 61.72
+          },
+          {
+            "id": "gnar",
+            "winRate": 54.71
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "nocturne",
+            "winRate": 58.07
+          },
+          {
+            "id": "riven",
+            "winRate": 60.32
+          },
+          {
+            "id": "azir",
+            "winRate": 58.29
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "zed",
+            "winRate": 47.85
+          },
+          {
+            "id": "kindred",
+            "winRate": 49.85
+          },
+          {
+            "id": "akshan",
+            "winRate": 51.72
+          }
+        ]
+      }
     },
     "viktor": {
       "augments": {
@@ -9654,7 +10974,51 @@
           "pickRate": 3.74,
           "games": 839
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "ambessa",
+            "winRate": 65.3
+          },
+          {
+            "id": "gwen",
+            "winRate": 66.52
+          },
+          {
+            "id": "skarner",
+            "winRate": 57.14
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "cassiopeia",
+            "winRate": 61.62
+          },
+          {
+            "id": "skarner",
+            "winRate": 60.54
+          },
+          {
+            "id": "briar",
+            "winRate": 57.27
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "khazix",
+            "winRate": 46.95
+          },
+          {
+            "id": "ambessa",
+            "winRate": 42.72
+          },
+          {
+            "id": "rakan",
+            "winRate": 49.84
+          }
+        ]
+      }
     },
     "yasuo": {
       "augments": {
@@ -9966,7 +11330,51 @@
           "pickRate": 3.08,
           "games": 649
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "twistedfate",
+            "winRate": 60.61
+          },
+          {
+            "id": "reksai",
+            "winRate": 57.89
+          },
+          {
+            "id": "gragas",
+            "winRate": 56.22
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "ivern",
+            "winRate": 56.31
+          },
+          {
+            "id": "varus",
+            "winRate": 59.1
+          },
+          {
+            "id": "naafiri",
+            "winRate": 61.98
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "olaf",
+            "winRate": 42.02
+          },
+          {
+            "id": "soraka",
+            "winRate": 44.97
+          },
+          {
+            "id": "taliyah",
+            "winRate": 46.88
+          }
+        ]
+      }
     },
     "trundle": {
       "augments": {
@@ -10278,7 +11686,51 @@
           "pickRate": 5.92,
           "games": 833
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "graves",
+            "winRate": 61.85
+          },
+          {
+            "id": "orianna",
+            "winRate": 59.7
+          },
+          {
+            "id": "nunu",
+            "winRate": 55.25
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "vex",
+            "winRate": 60.64
+          },
+          {
+            "id": "leona",
+            "winRate": 58.19
+          },
+          {
+            "id": "ksante",
+            "winRate": 65.74
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "skarner",
+            "winRate": 48.13
+          },
+          {
+            "id": "kalista",
+            "winRate": 45.56
+          },
+          {
+            "id": "zac",
+            "winRate": 49.81
+          }
+        ]
+      }
     },
     "twistedfate": {
       "augments": {
@@ -10590,7 +12042,51 @@
           "pickRate": 3.58,
           "games": 1083
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "camille",
+            "winRate": 57.71
+          },
+          {
+            "id": "kled",
+            "winRate": 61.88
+          },
+          {
+            "id": "yasuo",
+            "winRate": 60.61
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "quinn",
+            "winRate": 58.51
+          },
+          {
+            "id": "skarner",
+            "winRate": 59.38
+          },
+          {
+            "id": "kalista",
+            "winRate": 55.93
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "warwick",
+            "winRate": 47.13
+          },
+          {
+            "id": "reksai",
+            "winRate": 46.89
+          },
+          {
+            "id": "maokai",
+            "winRate": 48.04
+          }
+        ]
+      }
     },
     "aurelionsol": {
       "augments": {
@@ -10902,7 +12398,51 @@
           "pickRate": 4.07,
           "games": 1296
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "tryndamere",
+            "winRate": 63.64
+          },
+          {
+            "id": "rengar",
+            "winRate": 62.9
+          },
+          {
+            "id": "hecarim",
+            "winRate": 56.11
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "reksai",
+            "winRate": 58.95
+          },
+          {
+            "id": "illaoi",
+            "winRate": 59.78
+          },
+          {
+            "id": "elise",
+            "winRate": 58.97
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "fiora",
+            "winRate": 40.53
+          },
+          {
+            "id": "briar",
+            "winRate": 46.69
+          },
+          {
+            "id": "yuumi",
+            "winRate": 43.48
+          }
+        ]
+      }
     },
     "pantheon": {
       "augments": {
@@ -11214,7 +12754,51 @@
           "pickRate": 7.54,
           "games": 1533
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "yorick",
+            "winRate": 61.24
+          },
+          {
+            "id": "urgot",
+            "winRate": 58
+          },
+          {
+            "id": "cassiopeia",
+            "winRate": 56.6
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "jax",
+            "winRate": 57.82
+          },
+          {
+            "id": "reksai",
+            "winRate": 58.06
+          },
+          {
+            "id": "yuumi",
+            "winRate": 52.94
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "gnar",
+            "winRate": 49.7
+          },
+          {
+            "id": "urgot",
+            "winRate": 49.26
+          },
+          {
+            "id": "belveth",
+            "winRate": 39.09
+          }
+        ]
+      }
     },
     "viego": {
       "augments": {
@@ -11526,7 +13110,51 @@
           "pickRate": 4.07,
           "games": 654
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "reksai",
+            "winRate": 63.24
+          },
+          {
+            "id": "brand",
+            "winRate": 60.63
+          },
+          {
+            "id": "bard",
+            "winRate": 61.16
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "cassiopeia",
+            "winRate": 63.84
+          },
+          {
+            "id": "milio",
+            "winRate": 58.6
+          },
+          {
+            "id": "zed",
+            "winRate": 59.18
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "kled",
+            "winRate": 41.27
+          },
+          {
+            "id": "braum",
+            "winRate": 48.52
+          },
+          {
+            "id": "gnar",
+            "winRate": 50.52
+          }
+        ]
+      }
     },
     "yunara": {
       "augments": {
@@ -11838,7 +13466,51 @@
           "pickRate": 3.3,
           "games": 935
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "gwen",
+            "winRate": 65.25
+          },
+          {
+            "id": "rammus",
+            "winRate": 56.46
+          },
+          {
+            "id": "nilah",
+            "winRate": 64.47
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "yorick",
+            "winRate": 67.23
+          },
+          {
+            "id": "annie",
+            "winRate": 55.09
+          },
+          {
+            "id": "bard",
+            "winRate": 56.35
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "rammus",
+            "winRate": 48.58
+          },
+          {
+            "id": "nocturne",
+            "winRate": 45.25
+          },
+          {
+            "id": "nilah",
+            "winRate": 40.86
+          }
+        ]
+      }
     },
     "tahmkench": {
       "augments": {
@@ -12150,7 +13822,51 @@
           "pickRate": 1.12,
           "games": 375
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "cassiopeia",
+            "winRate": 55.22
+          },
+          {
+            "id": "hwei",
+            "winRate": 57.79
+          },
+          {
+            "id": "renata",
+            "winRate": 59.39
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "leblanc",
+            "winRate": 64.14
+          },
+          {
+            "id": "vex",
+            "winRate": 55.4
+          },
+          {
+            "id": "rammus",
+            "winRate": 58.27
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "ksante",
+            "winRate": 51.72
+          },
+          {
+            "id": "vayne",
+            "winRate": 44.34
+          },
+          {
+            "id": "nilah",
+            "winRate": 40.65
+          }
+        ]
+      }
     },
     "annie": {
       "augments": {
@@ -12462,7 +14178,51 @@
           "pickRate": 3.26,
           "games": 528
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "vex",
+            "winRate": 60.77
+          },
+          {
+            "id": "nidalee",
+            "winRate": 54.95
+          },
+          {
+            "id": "taric",
+            "winRate": 61.45
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "leesin",
+            "winRate": 65.52
+          },
+          {
+            "id": "cassiopeia",
+            "winRate": 62.44
+          },
+          {
+            "id": "reksai",
+            "winRate": 58.75
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "renekton",
+            "winRate": 46.54
+          },
+          {
+            "id": "shyvana",
+            "winRate": 40.11
+          },
+          {
+            "id": "talon",
+            "winRate": 43.36
+          }
+        ]
+      }
     },
     "volibear": {
       "augments": {
@@ -12774,7 +14534,51 @@
           "pickRate": 1.39,
           "games": 345
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "kled",
+            "winRate": 62.77
+          },
+          {
+            "id": "rammus",
+            "winRate": 56.97
+          },
+          {
+            "id": "ivern",
+            "winRate": 60.69
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "naafiri",
+            "winRate": 63.8
+          },
+          {
+            "id": "xayah",
+            "winRate": 57.46
+          },
+          {
+            "id": "skarner",
+            "winRate": 59.31
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "fiora",
+            "winRate": 40.23
+          },
+          {
+            "id": "nilah",
+            "winRate": 40
+          },
+          {
+            "id": "ksante",
+            "winRate": 52.47
+          }
+        ]
+      }
     },
     "renata": {
       "augments": {
@@ -13086,7 +14890,51 @@
           "pickRate": 7.71,
           "games": 1146
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "gwen",
+            "winRate": 67.61
+          },
+          {
+            "id": "taliyah",
+            "winRate": 60.44
+          },
+          {
+            "id": "kindred",
+            "winRate": 58.66
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "kled",
+            "winRate": 57.28
+          },
+          {
+            "id": "rell",
+            "winRate": 54.39
+          },
+          {
+            "id": "irelia",
+            "winRate": 60.34
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "fiora",
+            "winRate": 39.26
+          },
+          {
+            "id": "ambessa",
+            "winRate": 41.74
+          },
+          {
+            "id": "naafiri",
+            "winRate": 49.55
+          }
+        ]
+      }
     },
     "vayne": {
       "augments": {
@@ -13398,7 +15246,51 @@
           "pickRate": 3.88,
           "games": 1222
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "locke",
+            "winRate": 54.65
+          },
+          {
+            "id": "taliyah",
+            "winRate": 57.01
+          },
+          {
+            "id": "rumble",
+            "winRate": 56.42
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "reksai",
+            "winRate": 62.63
+          },
+          {
+            "id": "galio",
+            "winRate": 54.66
+          },
+          {
+            "id": "rell",
+            "winRate": 53.51
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "cassiopeia",
+            "winRate": 49.21
+          },
+          {
+            "id": "milio",
+            "winRate": 45.59
+          },
+          {
+            "id": "nilah",
+            "winRate": 41.18
+          }
+        ]
+      }
     },
     "aurora": {
       "augments": {
@@ -13710,7 +15602,51 @@
           "pickRate": 5.78,
           "games": 1095
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "skarner",
+            "winRate": 56.28
+          },
+          {
+            "id": "jax",
+            "winRate": 59.07
+          },
+          {
+            "id": "fiora",
+            "winRate": 62.25
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "illaoi",
+            "winRate": 59.45
+          },
+          {
+            "id": "yorick",
+            "winRate": 61.18
+          },
+          {
+            "id": "braum",
+            "winRate": 60
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "ksante",
+            "winRate": 49.4
+          },
+          {
+            "id": "yuumi",
+            "winRate": 41.36
+          },
+          {
+            "id": "zoe",
+            "winRate": 48.72
+          }
+        ]
+      }
     },
     "graves": {
       "augments": {
@@ -14022,7 +15958,51 @@
           "pickRate": 2.23,
           "games": 540
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "trundle",
+            "winRate": 61.85
+          },
+          {
+            "id": "evelynn",
+            "winRate": 59.31
+          },
+          {
+            "id": "velkoz",
+            "winRate": 57.51
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "camille",
+            "winRate": 61.29
+          },
+          {
+            "id": "taric",
+            "winRate": 54.28
+          },
+          {
+            "id": "mordekaiser",
+            "winRate": 58.71
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "fiora",
+            "winRate": 38.76
+          },
+          {
+            "id": "lulu",
+            "winRate": 48.66
+          },
+          {
+            "id": "braum",
+            "winRate": 49.39
+          }
+        ]
+      }
     },
     "teemo": {
       "augments": {
@@ -14334,7 +16314,51 @@
           "pickRate": 2.65,
           "games": 974
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "camille",
+            "winRate": 56.19
+          },
+          {
+            "id": "yorick",
+            "winRate": 53.48
+          },
+          {
+            "id": "briar",
+            "winRate": 56.87
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "kalista",
+            "winRate": 56.82
+          },
+          {
+            "id": "nilah",
+            "winRate": 51.59
+          },
+          {
+            "id": "vi",
+            "winRate": 57.36
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "olaf",
+            "winRate": 45.5
+          },
+          {
+            "id": "evelynn",
+            "winRate": 45.69
+          },
+          {
+            "id": "naafiri",
+            "winRate": 51.28
+          }
+        ]
+      }
     },
     "morgana": {
       "augments": {
@@ -14646,7 +16670,51 @@
           "pickRate": 3.04,
           "games": 1182
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "reksai",
+            "winRate": 57.35
+          },
+          {
+            "id": "shyvana",
+            "winRate": 61.1
+          },
+          {
+            "id": "tristana",
+            "winRate": 55.79
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "aatrox",
+            "winRate": 60.45
+          },
+          {
+            "id": "thresh",
+            "winRate": 55.33
+          },
+          {
+            "id": "cassiopeia",
+            "winRate": 57.87
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "ambessa",
+            "winRate": 43.4
+          },
+          {
+            "id": "nidalee",
+            "winRate": 50
+          },
+          {
+            "id": "naafiri",
+            "winRate": 51.27
+          }
+        ]
+      }
     },
     "milio": {
       "augments": {
@@ -14958,7 +17026,51 @@
           "pickRate": 5.09,
           "games": 1001
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "camille",
+            "winRate": 57.98
+          },
+          {
+            "id": "gwen",
+            "winRate": 63.64
+          },
+          {
+            "id": "yunara",
+            "winRate": 59.13
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "cassiopeia",
+            "winRate": 61.99
+          },
+          {
+            "id": "irelia",
+            "winRate": 59.69
+          },
+          {
+            "id": "pantheon",
+            "winRate": 54.21
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "vladimir",
+            "winRate": 43.72
+          },
+          {
+            "id": "ksante",
+            "winRate": 50.71
+          },
+          {
+            "id": "viego",
+            "winRate": 41.4
+          }
+        ]
+      }
     },
     "corki": {
       "augments": {
@@ -15270,7 +17382,51 @@
           "pickRate": 6.69,
           "games": 1478
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "evelynn",
+            "winRate": 61.7
+          },
+          {
+            "id": "ksante",
+            "winRate": 53.79
+          },
+          {
+            "id": "lulu",
+            "winRate": 56.01
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "ambessa",
+            "winRate": 53.92
+          },
+          {
+            "id": "nunu",
+            "winRate": 60.71
+          },
+          {
+            "id": "renekton",
+            "winRate": 59.84
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "azir",
+            "winRate": 45.92
+          },
+          {
+            "id": "yorick",
+            "winRate": 49.2
+          },
+          {
+            "id": "kled",
+            "winRate": 42.35
+          }
+        ]
+      }
     },
     "leona": {
       "augments": {
@@ -15582,7 +17738,51 @@
           "pickRate": 1.47,
           "games": 366
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "nilah",
+            "winRate": 65.88
+          },
+          {
+            "id": "gwen",
+            "winRate": 63.52
+          },
+          {
+            "id": "elise",
+            "winRate": 57
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "draven",
+            "winRate": 54.36
+          },
+          {
+            "id": "irelia",
+            "winRate": 58.39
+          },
+          {
+            "id": "vex",
+            "winRate": 55.88
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "reksai",
+            "winRate": 38.61
+          },
+          {
+            "id": "trundle",
+            "winRate": 41.81
+          },
+          {
+            "id": "illaoi",
+            "winRate": 45.32
+          }
+        ]
+      }
     },
     "shen": {
       "augments": {
@@ -15894,7 +18094,51 @@
           "pickRate": 1.19,
           "games": 208
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "olaf",
+            "winRate": 58.93
+          },
+          {
+            "id": "nasus",
+            "winRate": 58.6
+          },
+          {
+            "id": "camille",
+            "winRate": 56.6
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "riven",
+            "winRate": 58.76
+          },
+          {
+            "id": "rengar",
+            "winRate": 52.15
+          },
+          {
+            "id": "camille",
+            "winRate": 57.39
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "poppy",
+            "winRate": 39
+          },
+          {
+            "id": "quinn",
+            "winRate": 45
+          },
+          {
+            "id": "smolder",
+            "winRate": 44.91
+          }
+        ]
+      }
     },
     "aphelios": {
       "augments": {
@@ -16206,7 +18450,51 @@
           "pickRate": 2.97,
           "games": 472
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "rakan",
+            "winRate": 62.5
+          },
+          {
+            "id": "rumble",
+            "winRate": 63.94
+          },
+          {
+            "id": "lulu",
+            "winRate": 59.51
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "kassadin",
+            "winRate": 57.45
+          },
+          {
+            "id": "belveth",
+            "winRate": 52.66
+          },
+          {
+            "id": "singed",
+            "winRate": 59.49
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "hecarim",
+            "winRate": 45.54
+          },
+          {
+            "id": "aatrox",
+            "winRate": 46.95
+          },
+          {
+            "id": "rammus",
+            "winRate": 47.3
+          }
+        ]
+      }
     },
     "nocturne": {
       "augments": {
@@ -16518,7 +18806,51 @@
           "pickRate": 4.29,
           "games": 399
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "cassiopeia",
+            "winRate": 56.82
+          },
+          {
+            "id": "diana",
+            "winRate": 56.88
+          },
+          {
+            "id": "skarner",
+            "winRate": 56.98
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "reksai",
+            "winRate": 58.62
+          },
+          {
+            "id": "aphelios",
+            "winRate": 55.17
+          },
+          {
+            "id": "qiyana",
+            "winRate": 60.38
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "elise",
+            "winRate": 35
+          },
+          {
+            "id": "fiora",
+            "winRate": 31.87
+          },
+          {
+            "id": "urgot",
+            "winRate": 42.96
+          }
+        ]
+      }
     },
     "smolder": {
       "augments": {
@@ -16830,7 +19162,51 @@
           "pickRate": 2.69,
           "games": 1074
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "soraka",
+            "winRate": 56.34
+          },
+          {
+            "id": "jax",
+            "winRate": 57.18
+          },
+          {
+            "id": "drmundo",
+            "winRate": 59.25
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "skarner",
+            "winRate": 63.5
+          },
+          {
+            "id": "alistar",
+            "winRate": 56.42
+          },
+          {
+            "id": "yorick",
+            "winRate": 63.17
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "masteryi",
+            "winRate": 39.65
+          },
+          {
+            "id": "khazix",
+            "winRate": 48.11
+          },
+          {
+            "id": "rengar",
+            "winRate": 42.51
+          }
+        ]
+      }
     },
     "kalista": {
       "augments": {
@@ -17142,7 +19518,51 @@
           "pickRate": 3.77,
           "games": 515
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "rakan",
+            "winRate": 55.94
+          },
+          {
+            "id": "jarvaniv",
+            "winRate": 54.34
+          },
+          {
+            "id": "khazix",
+            "winRate": 56.07
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "aatrox",
+            "winRate": 63.82
+          },
+          {
+            "id": "skarner",
+            "winRate": 62.28
+          },
+          {
+            "id": "olaf",
+            "winRate": 59.39
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "masteryi",
+            "winRate": 37.02
+          },
+          {
+            "id": "camille",
+            "winRate": 44.57
+          },
+          {
+            "id": "teemo",
+            "winRate": 43.18
+          }
+        ]
+      }
     },
     "syndra": {
       "augments": {
@@ -17454,7 +19874,51 @@
           "pickRate": 3.76,
           "games": 908
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "reksai",
+            "winRate": 60.15
+          },
+          {
+            "id": "kayn",
+            "winRate": 59.01
+          },
+          {
+            "id": "zaahen",
+            "winRate": 63.91
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "kled",
+            "winRate": 54.55
+          },
+          {
+            "id": "lulu",
+            "winRate": 58.68
+          },
+          {
+            "id": "taliyah",
+            "winRate": 55.84
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "gnar",
+            "winRate": 49.13
+          },
+          {
+            "id": "fizz",
+            "winRate": 46.26
+          },
+          {
+            "id": "chogath",
+            "winRate": 49.75
+          }
+        ]
+      }
     },
     "nasus": {
       "augments": {
@@ -17766,7 +20230,51 @@
           "pickRate": 4.25,
           "games": 730
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "rakan",
+            "winRate": 57.14
+          },
+          {
+            "id": "jayce",
+            "winRate": 55.5
+          },
+          {
+            "id": "shen",
+            "winRate": 58.6
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "azir",
+            "winRate": 59.11
+          },
+          {
+            "id": "karma",
+            "winRate": 58.91
+          },
+          {
+            "id": "jax",
+            "winRate": 55.5
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "yorick",
+            "winRate": 48.03
+          },
+          {
+            "id": "soraka",
+            "winRate": 45.74
+          },
+          {
+            "id": "taric",
+            "winRate": 42.19
+          }
+        ]
+      }
     },
     "gangplank": {
       "augments": {
@@ -18078,7 +20586,51 @@
           "pickRate": 7.05,
           "games": 2186
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "qiyana",
+            "winRate": 54.02
+          },
+          {
+            "id": "skarner",
+            "winRate": 53.87
+          },
+          {
+            "id": "shen",
+            "winRate": 56.75
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "cassiopeia",
+            "winRate": 62.69
+          },
+          {
+            "id": "reksai",
+            "winRate": 57.14
+          },
+          {
+            "id": "lillia",
+            "winRate": 50.93
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "ksante",
+            "winRate": 50.37
+          },
+          {
+            "id": "zac",
+            "winRate": 49.75
+          },
+          {
+            "id": "sejuani",
+            "winRate": 48.88
+          }
+        ]
+      }
     },
     "talon": {
       "augments": {
@@ -18390,7 +20942,51 @@
           "pickRate": 2.45,
           "games": 404
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "tryndamere",
+            "winRate": 62.86
+          },
+          {
+            "id": "elise",
+            "winRate": 57.96
+          },
+          {
+            "id": "kled",
+            "winRate": 60.78
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "annie",
+            "winRate": 56.64
+          },
+          {
+            "id": "sona",
+            "winRate": 53.2
+          },
+          {
+            "id": "nilah",
+            "winRate": 51.37
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "cassiopeia",
+            "winRate": 46.02
+          },
+          {
+            "id": "shyvana",
+            "winRate": 39.14
+          },
+          {
+            "id": "kled",
+            "winRate": 40.46
+          }
+        ]
+      }
     },
     "nami": {
       "augments": {
@@ -18702,7 +21298,51 @@
           "pickRate": 7.48,
           "games": 1676
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "hecarim",
+            "winRate": 55.74
+          },
+          {
+            "id": "elise",
+            "winRate": 55.98
+          },
+          {
+            "id": "kalista",
+            "winRate": 57.18
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "ksante",
+            "winRate": 63.22
+          },
+          {
+            "id": "rell",
+            "winRate": 52.06
+          },
+          {
+            "id": "garen",
+            "winRate": 61.47
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "fizz",
+            "winRate": 45.4
+          },
+          {
+            "id": "neeko",
+            "winRate": 50.32
+          },
+          {
+            "id": "nautilus",
+            "winRate": 46.56
+          }
+        ]
+      }
     },
     "jax": {
       "augments": {
@@ -19014,7 +21654,51 @@
           "pickRate": 3.65,
           "games": 580
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "camille",
+            "winRate": 59.04
+          },
+          {
+            "id": "kled",
+            "winRate": 62.86
+          },
+          {
+            "id": "leblanc",
+            "winRate": 51.79
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "nilah",
+            "winRate": 52.35
+          },
+          {
+            "id": "mordekaiser",
+            "winRate": 58.39
+          },
+          {
+            "id": "evelynn",
+            "winRate": 55.77
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "illaoi",
+            "winRate": 42.95
+          },
+          {
+            "id": "sejuani",
+            "winRate": 46.31
+          },
+          {
+            "id": "pantheon",
+            "winRate": 42.18
+          }
+        ]
+      }
     },
     "kayn": {
       "augments": {
@@ -19326,7 +22010,51 @@
           "pickRate": 3.13,
           "games": 496
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "yorick",
+            "winRate": 55.08
+          },
+          {
+            "id": "syndra",
+            "winRate": 59.01
+          },
+          {
+            "id": "taric",
+            "winRate": 60.95
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "renekton",
+            "winRate": 64.64
+          },
+          {
+            "id": "urgot",
+            "winRate": 64.68
+          },
+          {
+            "id": "taric",
+            "winRate": 54.67
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "gragas",
+            "winRate": 43.26
+          },
+          {
+            "id": "singed",
+            "winRate": 44.36
+          },
+          {
+            "id": "ryze",
+            "winRate": 39.39
+          }
+        ]
+      }
     },
     "vex": {
       "augments": {
@@ -19638,7 +22366,51 @@
           "pickRate": 4.64,
           "games": 590
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "masteryi",
+            "winRate": 67.52
+          },
+          {
+            "id": "ksante",
+            "winRate": 53.66
+          },
+          {
+            "id": "annie",
+            "winRate": 60.77
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "rumble",
+            "winRate": 59.66
+          },
+          {
+            "id": "urgot",
+            "winRate": 61.07
+          },
+          {
+            "id": "ksante",
+            "winRate": 63.74
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "ivern",
+            "winRate": 38.94
+          },
+          {
+            "id": "trundle",
+            "winRate": 39.36
+          },
+          {
+            "id": "irelia",
+            "winRate": 45.41
+          }
+        ]
+      }
     },
     "jinx": {
       "augments": {
@@ -19950,7 +22722,51 @@
           "pickRate": 4.39,
           "games": 1695
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "nocturne",
+            "winRate": 57.3
+          },
+          {
+            "id": "darius",
+            "winRate": 55.32
+          },
+          {
+            "id": "elise",
+            "winRate": 55.31
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "yorick",
+            "winRate": 60.3
+          },
+          {
+            "id": "urgot",
+            "winRate": 58.59
+          },
+          {
+            "id": "garen",
+            "winRate": 60.67
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "taric",
+            "winRate": 43.41
+          },
+          {
+            "id": "draven",
+            "winRate": 44.04
+          },
+          {
+            "id": "karma",
+            "winRate": 48.68
+          }
+        ]
+      }
     },
     "fizz": {
       "augments": {
@@ -20262,7 +23078,51 @@
           "pickRate": 6.39,
           "games": 1451
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "zaahen",
+            "winRate": 65.41
+          },
+          {
+            "id": "kindred",
+            "winRate": 57.35
+          },
+          {
+            "id": "ksante",
+            "winRate": 51.22
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "evelynn",
+            "winRate": 55.76
+          },
+          {
+            "id": "lillia",
+            "winRate": 51.97
+          },
+          {
+            "id": "zeri",
+            "winRate": 57.05
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "reksai",
+            "winRate": 39.22
+          },
+          {
+            "id": "galio",
+            "winRate": 41.23
+          },
+          {
+            "id": "shyvana",
+            "winRate": 41.53
+          }
+        ]
+      }
     },
     "velkoz": {
       "augments": {
@@ -20574,7 +23434,51 @@
           "pickRate": 4.39,
           "games": 1242
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "kled",
+            "winRate": 64.71
+          },
+          {
+            "id": "elise",
+            "winRate": 59.79
+          },
+          {
+            "id": "briar",
+            "winRate": 59.73
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "skarner",
+            "winRate": 58.48
+          },
+          {
+            "id": "aatrox",
+            "winRate": 59.25
+          },
+          {
+            "id": "belveth",
+            "winRate": 47.85
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "naafiri",
+            "winRate": 48.43
+          },
+          {
+            "id": "nocturne",
+            "winRate": 43.77
+          },
+          {
+            "id": "kassadin",
+            "winRate": 42.18
+          }
+        ]
+      }
     },
     "seraphine": {
       "augments": {
@@ -20886,7 +23790,51 @@
           "pickRate": 4.97,
           "games": 1515
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "evelynn",
+            "winRate": 58.44
+          },
+          {
+            "id": "kindred",
+            "winRate": 56.29
+          },
+          {
+            "id": "aatrox",
+            "winRate": 53.67
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "irelia",
+            "winRate": 56.64
+          },
+          {
+            "id": "chogath",
+            "winRate": 57.48
+          },
+          {
+            "id": "gwen",
+            "winRate": 48.44
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "evelynn",
+            "winRate": 42.91
+          },
+          {
+            "id": "kassadin",
+            "winRate": 42.32
+          },
+          {
+            "id": "talon",
+            "winRate": 45.02
+          }
+        ]
+      }
     },
     "zed": {
       "augments": {
@@ -21198,7 +24146,51 @@
           "pickRate": 2.56,
           "games": 669
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "camille",
+            "winRate": 55.92
+          },
+          {
+            "id": "ksante",
+            "winRate": 49.46
+          },
+          {
+            "id": "alistar",
+            "winRate": 58.76
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "cassiopeia",
+            "winRate": 59.04
+          },
+          {
+            "id": "yorick",
+            "winRate": 59.72
+          },
+          {
+            "id": "jarvaniv",
+            "winRate": 59.28
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "belveth",
+            "winRate": 34.46
+          },
+          {
+            "id": "riven",
+            "winRate": 44.11
+          },
+          {
+            "id": "elise",
+            "winRate": 44.98
+          }
+        ]
+      }
     },
     "bard": {
       "augments": {
@@ -21510,7 +24502,51 @@
           "pickRate": 4.67,
           "games": 910
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "ivern",
+            "winRate": 61.29
+          },
+          {
+            "id": "ksante",
+            "winRate": 51.7
+          },
+          {
+            "id": "shyvana",
+            "winRate": 61.92
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "kalista",
+            "winRate": 55.45
+          },
+          {
+            "id": "belveth",
+            "winRate": 48.53
+          },
+          {
+            "id": "kindred",
+            "winRate": 57.11
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "camille",
+            "winRate": 43.79
+          },
+          {
+            "id": "masteryi",
+            "winRate": 38.83
+          },
+          {
+            "id": "fiora",
+            "winRate": 40.1
+          }
+        ]
+      }
     },
     "olaf": {
       "augments": {
@@ -21822,7 +24858,51 @@
           "pickRate": 4.89,
           "games": 445
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "riven",
+            "winRate": 61.84
+          },
+          {
+            "id": "rumble",
+            "winRate": 60.89
+          },
+          {
+            "id": "renekton",
+            "winRate": 57.32
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "kled",
+            "winRate": 61.29
+          },
+          {
+            "id": "yasuo",
+            "winRate": 57.98
+          },
+          {
+            "id": "nocturne",
+            "winRate": 58.87
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "vladimir",
+            "winRate": 39.34
+          },
+          {
+            "id": "kalista",
+            "winRate": 40.61
+          },
+          {
+            "id": "skarner",
+            "winRate": 44.09
+          }
+        ]
+      }
     },
     "sivir": {
       "augments": {
@@ -22134,7 +25214,51 @@
           "pickRate": 3.65,
           "games": 890
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "braum",
+            "winRate": 56.23
+          },
+          {
+            "id": "leesin",
+            "winRate": 52.68
+          },
+          {
+            "id": "rammus",
+            "winRate": 55.72
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "olaf",
+            "winRate": 56.73
+          },
+          {
+            "id": "zyra",
+            "winRate": 55.68
+          },
+          {
+            "id": "soraka",
+            "winRate": 55.37
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "braum",
+            "winRate": 46.55
+          },
+          {
+            "id": "kled",
+            "winRate": 41.57
+          },
+          {
+            "id": "irelia",
+            "winRate": 46.97
+          }
+        ]
+      }
     },
     "evelynn": {
       "augments": {
@@ -22446,7 +25570,51 @@
           "pickRate": 6.11,
           "games": 468
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "corki",
+            "winRate": 61.7
+          },
+          {
+            "id": "qiyana",
+            "winRate": 56.99
+          },
+          {
+            "id": "pyke",
+            "winRate": 56.36
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "illaoi",
+            "winRate": 60
+          },
+          {
+            "id": "fiora",
+            "winRate": 52.38
+          },
+          {
+            "id": "seraphine",
+            "winRate": 57.09
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "aatrox",
+            "winRate": 38.33
+          },
+          {
+            "id": "riven",
+            "winRate": 41.84
+          },
+          {
+            "id": "sejuani",
+            "winRate": 43.44
+          }
+        ]
+      }
     },
     "reksai": {
       "augments": {
@@ -22748,7 +25916,51 @@
           "pickRate": 2.69,
           "games": 120
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "lux",
+            "winRate": 60.89
+          },
+          {
+            "id": "hwei",
+            "winRate": 59.82
+          },
+          {
+            "id": "hecarim",
+            "winRate": 57.33
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "rakan",
+            "winRate": 65.57
+          },
+          {
+            "id": "leona",
+            "winRate": 61.39
+          },
+          {
+            "id": "fizz",
+            "winRate": 60.78
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "vayne",
+            "winRate": 37.37
+          },
+          {
+            "id": "samira",
+            "winRate": 41.48
+          },
+          {
+            "id": "taliyah",
+            "winRate": 40.85
+          }
+        ]
+      }
     },
     "vladimir": {
       "augments": {
@@ -23060,7 +26272,51 @@
           "pickRate": 5.74,
           "games": 1129
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "yorick",
+            "winRate": 55.03
+          },
+          {
+            "id": "taric",
+            "winRate": 61.43
+          },
+          {
+            "id": "zeri",
+            "winRate": 54.06
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "olaf",
+            "winRate": 60.66
+          },
+          {
+            "id": "milio",
+            "winRate": 56.28
+          },
+          {
+            "id": "malphite",
+            "winRate": 59.69
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "rammus",
+            "winRate": 46.35
+          },
+          {
+            "id": "kennen",
+            "winRate": 49.51
+          },
+          {
+            "id": "urgot",
+            "winRate": 47.55
+          }
+        ]
+      }
     },
     "zilean": {
       "augments": {
@@ -23372,7 +26628,51 @@
           "pickRate": 3.3,
           "games": 752
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "olaf",
+            "winRate": 58.19
+          },
+          {
+            "id": "belveth",
+            "winRate": 64.77
+          },
+          {
+            "id": "trundle",
+            "winRate": 58.73
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "ksante",
+            "winRate": 62.15
+          },
+          {
+            "id": "rell",
+            "winRate": 50.53
+          },
+          {
+            "id": "galio",
+            "winRate": 51.04
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "azir",
+            "winRate": 43.95
+          },
+          {
+            "id": "reksai",
+            "winRate": 44.76
+          },
+          {
+            "id": "kassadin",
+            "winRate": 41.96
+          }
+        ]
+      }
     },
     "yone": {
       "augments": {
@@ -23684,7 +26984,51 @@
           "pickRate": 2.38,
           "games": 526
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "zyra",
+            "winRate": 57.72
+          },
+          {
+            "id": "leblanc",
+            "winRate": 50.12
+          },
+          {
+            "id": "diana",
+            "winRate": 53.5
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "zeri",
+            "winRate": 56.14
+          },
+          {
+            "id": "jarvaniv",
+            "winRate": 58.71
+          },
+          {
+            "id": "vi",
+            "winRate": 55.23
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "riven",
+            "winRate": 45.92
+          },
+          {
+            "id": "evelynn",
+            "winRate": 43.91
+          },
+          {
+            "id": "quinn",
+            "winRate": 46.69
+          }
+        ]
+      }
     },
     "singed": {
       "augments": {
@@ -23996,7 +27340,51 @@
           "pickRate": 3.54,
           "games": 821
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "vex",
+            "winRate": 58.82
+          },
+          {
+            "id": "lulu",
+            "winRate": 54.38
+          },
+          {
+            "id": "braum",
+            "winRate": 53.82
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "kled",
+            "winRate": 54.07
+          },
+          {
+            "id": "elise",
+            "winRate": 57.59
+          },
+          {
+            "id": "rammus",
+            "winRate": 58.84
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "aphelios",
+            "winRate": 40.51
+          },
+          {
+            "id": "nilah",
+            "winRate": 38.39
+          },
+          {
+            "id": "jhin",
+            "winRate": 45.17
+          }
+        ]
+      }
     },
     "rumble": {
       "augments": {
@@ -24308,7 +27696,51 @@
           "pickRate": 3.29,
           "games": 530
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "aphelios",
+            "winRate": 63.94
+          },
+          {
+            "id": "olaf",
+            "winRate": 60.89
+          },
+          {
+            "id": "rammus",
+            "winRate": 56.12
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "elise",
+            "winRate": 56.98
+          },
+          {
+            "id": "taric",
+            "winRate": 52.38
+          },
+          {
+            "id": "poppy",
+            "winRate": 52.3
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "vex",
+            "winRate": 40.34
+          },
+          {
+            "id": "heimerdinger",
+            "winRate": 43.89
+          },
+          {
+            "id": "kayn",
+            "winRate": 43.39
+          }
+        ]
+      }
     },
     "taliyah": {
       "augments": {
@@ -24620,7 +28052,51 @@
           "pickRate": 3.64,
           "games": 436
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "azir",
+            "winRate": 59.35
+          },
+          {
+            "id": "renata",
+            "winRate": 60.44
+          },
+          {
+            "id": "nunu",
+            "winRate": 54.12
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "reksai",
+            "winRate": 59.15
+          },
+          {
+            "id": "poppy",
+            "winRate": 55.5
+          },
+          {
+            "id": "samira",
+            "winRate": 58.62
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "kassadin",
+            "winRate": 38.16
+          },
+          {
+            "id": "ziggs",
+            "winRate": 42.93
+          },
+          {
+            "id": "olaf",
+            "winRate": 42.21
+          }
+        ]
+      }
     },
     "zyra": {
       "augments": {
@@ -24932,7 +28408,51 @@
           "pickRate": 2.48,
           "games": 598
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "camille",
+            "winRate": 57.34
+          },
+          {
+            "id": "nilah",
+            "winRate": 63.37
+          },
+          {
+            "id": "yone",
+            "winRate": 57.72
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "braum",
+            "winRate": 64.27
+          },
+          {
+            "id": "quinn",
+            "winRate": 56.98
+          },
+          {
+            "id": "ksante",
+            "winRate": 61.81
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "azir",
+            "winRate": 43.95
+          },
+          {
+            "id": "camille",
+            "winRate": 45.4
+          },
+          {
+            "id": "sivir",
+            "winRate": 44.32
+          }
+        ]
+      }
     },
     "sion": {
       "augments": {
@@ -25244,7 +28764,51 @@
           "pickRate": 3.03,
           "games": 689
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "gwen",
+            "winRate": 64.83
+          },
+          {
+            "id": "riven",
+            "winRate": 55.5
+          },
+          {
+            "id": "evelynn",
+            "winRate": 56.25
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "leblanc",
+            "winRate": 62.56
+          },
+          {
+            "id": "riven",
+            "winRate": 58.47
+          },
+          {
+            "id": "lissandra",
+            "winRate": 57.06
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "gwen",
+            "winRate": 34.29
+          },
+          {
+            "id": "illaoi",
+            "winRate": 41.65
+          },
+          {
+            "id": "gnar",
+            "winRate": 48.22
+          }
+        ]
+      }
     },
     "thresh": {
       "augments": {
@@ -25556,7 +29120,51 @@
           "pickRate": 1.38,
           "games": 456
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "kled",
+            "winRate": 60.23
+          },
+          {
+            "id": "aphelios",
+            "winRate": 58.78
+          },
+          {
+            "id": "taliyah",
+            "winRate": 55.81
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "naafiri",
+            "winRate": 60.32
+          },
+          {
+            "id": "camille",
+            "winRate": 56.49
+          },
+          {
+            "id": "malzahar",
+            "winRate": 55.27
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "yorick",
+            "winRate": 46.97
+          },
+          {
+            "id": "kogmaw",
+            "winRate": 45.1
+          },
+          {
+            "id": "ksante",
+            "winRate": 51.09
+          }
+        ]
+      }
     },
     "malzahar": {
       "augments": {
@@ -25868,7 +29476,51 @@
           "pickRate": 2.53,
           "games": 725
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "kled",
+            "winRate": 60.96
+          },
+          {
+            "id": "yorick",
+            "winRate": 51.6
+          },
+          {
+            "id": "katarina",
+            "winRate": 54.06
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "yorick",
+            "winRate": 60.43
+          },
+          {
+            "id": "fiora",
+            "winRate": 50.34
+          },
+          {
+            "id": "vladimir",
+            "winRate": 54.46
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "thresh",
+            "winRate": 44.73
+          },
+          {
+            "id": "senna",
+            "winRate": 47.47
+          },
+          {
+            "id": "hwei",
+            "winRate": 45.67
+          }
+        ]
+      }
     },
     "maokai": {
       "augments": {
@@ -26180,7 +29832,51 @@
           "pickRate": 3.44,
           "games": 892
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "gnar",
+            "winRate": 52.48
+          },
+          {
+            "id": "heimerdinger",
+            "winRate": 56.24
+          },
+          {
+            "id": "varus",
+            "winRate": 54.33
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "rakan",
+            "winRate": 57.61
+          },
+          {
+            "id": "leesin",
+            "winRate": 60.5
+          },
+          {
+            "id": "tryndamere",
+            "winRate": 51.18
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "gwen",
+            "winRate": 36.72
+          },
+          {
+            "id": "kayn",
+            "winRate": 43.41
+          },
+          {
+            "id": "kled",
+            "winRate": 40.86
+          }
+        ]
+      }
     },
     "briar": {
       "augments": {
@@ -26492,7 +30188,51 @@
           "pickRate": 6.66,
           "games": 793
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "velkoz",
+            "winRate": 59.73
+          },
+          {
+            "id": "azir",
+            "winRate": 56.95
+          },
+          {
+            "id": "teemo",
+            "winRate": 56.87
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "qiyana",
+            "winRate": 60.22
+          },
+          {
+            "id": "hecarim",
+            "winRate": 58.67
+          },
+          {
+            "id": "diana",
+            "winRate": 58.92
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "kled",
+            "winRate": 38.82
+          },
+          {
+            "id": "chogath",
+            "winRate": 45.19
+          },
+          {
+            "id": "xayah",
+            "winRate": 42.78
+          }
+        ]
+      }
     },
     "heimerdinger": {
       "augments": {
@@ -26804,7 +30544,51 @@
           "pickRate": 3.13,
           "games": 643
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "kled",
+            "winRate": 62.24
+          },
+          {
+            "id": "poppy",
+            "winRate": 60.42
+          },
+          {
+            "id": "nocturne",
+            "winRate": 57.73
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "elise",
+            "winRate": 59.11
+          },
+          {
+            "id": "taric",
+            "winRate": 54.15
+          },
+          {
+            "id": "rakan",
+            "winRate": 59.81
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "jhin",
+            "winRate": 44.76
+          },
+          {
+            "id": "kassadin",
+            "winRate": 41.78
+          },
+          {
+            "id": "vex",
+            "winRate": 44.99
+          }
+        ]
+      }
     },
     "soraka": {
       "augments": {
@@ -27116,7 +30900,51 @@
           "pickRate": 2.01,
           "games": 427
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "zeri",
+            "winRate": 54.33
+          },
+          {
+            "id": "smolder",
+            "winRate": 56.34
+          },
+          {
+            "id": "sivir",
+            "winRate": 55.44
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "yasuo",
+            "winRate": 55.03
+          },
+          {
+            "id": "warwick",
+            "winRate": 56.82
+          },
+          {
+            "id": "ksante",
+            "winRate": 62.66
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "neeko",
+            "winRate": 48.47
+          },
+          {
+            "id": "sivir",
+            "winRate": 44.63
+          },
+          {
+            "id": "zoe",
+            "winRate": 48.07
+          }
+        ]
+      }
     },
     "hwei": {
       "augments": {
@@ -27428,7 +31256,51 @@
           "pickRate": 3.54,
           "games": 771
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "reksai",
+            "winRate": 59.82
+          },
+          {
+            "id": "kled",
+            "winRate": 61.59
+          },
+          {
+            "id": "tryndamere",
+            "winRate": 61.27
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "ksante",
+            "winRate": 65.96
+          },
+          {
+            "id": "belveth",
+            "winRate": 50
+          },
+          {
+            "id": "camille",
+            "winRate": 57.79
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "heimerdinger",
+            "winRate": 44.79
+          },
+          {
+            "id": "irelia",
+            "winRate": 46.31
+          },
+          {
+            "id": "leblanc",
+            "winRate": 51.26
+          }
+        ]
+      }
     },
     "twitch": {
       "augments": {
@@ -27740,7 +31612,51 @@
           "pickRate": 9.2,
           "games": 3266
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "lulu",
+            "winRate": 53.07
+          },
+          {
+            "id": "gwen",
+            "winRate": 61.26
+          },
+          {
+            "id": "naafiri",
+            "winRate": 50.61
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "taliyah",
+            "winRate": 56.1
+          },
+          {
+            "id": "aphelios",
+            "winRate": 52.04
+          },
+          {
+            "id": "jayce",
+            "winRate": 57.16
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "nilah",
+            "winRate": 36.75
+          },
+          {
+            "id": "reksai",
+            "winRate": 43.86
+          },
+          {
+            "id": "vi",
+            "winRate": 46.05
+          }
+        ]
+      }
     },
     "xayah": {
       "augments": {
@@ -28052,7 +31968,51 @@
           "pickRate": 3.63,
           "games": 818
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "gnar",
+            "winRate": 52.86
+          },
+          {
+            "id": "pyke",
+            "winRate": 53.5
+          },
+          {
+            "id": "nocturne",
+            "winRate": 56.4
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "belveth",
+            "winRate": 50.11
+          },
+          {
+            "id": "briar",
+            "winRate": 57.22
+          },
+          {
+            "id": "nilah",
+            "winRate": 51.13
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "wukong",
+            "winRate": 43.51
+          },
+          {
+            "id": "rammus",
+            "winRate": 45.5
+          },
+          {
+            "id": "mel",
+            "winRate": 44.65
+          }
+        ]
+      }
     },
     "nautilus": {
       "augments": {
@@ -28364,7 +32324,51 @@
           "pickRate": 1.26,
           "games": 364
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "kled",
+            "winRate": 60.84
+          },
+          {
+            "id": "azir",
+            "winRate": 55.59
+          },
+          {
+            "id": "hwei",
+            "winRate": 54.94
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "rengar",
+            "winRate": 51.75
+          },
+          {
+            "id": "nami",
+            "winRate": 53.44
+          },
+          {
+            "id": "sona",
+            "winRate": 49.71
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "gwen",
+            "winRate": 36.71
+          },
+          {
+            "id": "ksante",
+            "winRate": 50.22
+          },
+          {
+            "id": "mordekaiser",
+            "winRate": 45.78
+          }
+        ]
+      }
     },
     "warwick": {
       "augments": {
@@ -28676,7 +32680,51 @@
           "pickRate": 6.54,
           "games": 854
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "velkoz",
+            "winRate": 57.98
+          },
+          {
+            "id": "camille",
+            "winRate": 56.16
+          },
+          {
+            "id": "jarvaniv",
+            "winRate": 53.08
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "elise",
+            "winRate": 60.99
+          },
+          {
+            "id": "locke",
+            "winRate": 60.12
+          },
+          {
+            "id": "ekko",
+            "winRate": 52.94
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "riven",
+            "winRate": 44.88
+          },
+          {
+            "id": "soraka",
+            "winRate": 43.18
+          },
+          {
+            "id": "illaoi",
+            "winRate": 44.75
+          }
+        ]
+      }
     },
     "mel": {
       "augments": {
@@ -28988,7 +33036,51 @@
           "pickRate": 3.47,
           "games": 1032
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "tryndamere",
+            "winRate": 61.31
+          },
+          {
+            "id": "masteryi",
+            "winRate": 61.37
+          },
+          {
+            "id": "shen",
+            "winRate": 55.86
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "xayah",
+            "winRate": 55.35
+          },
+          {
+            "id": "lulu",
+            "winRate": 56.35
+          },
+          {
+            "id": "quinn",
+            "winRate": 55.01
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "naafiri",
+            "winRate": 48.83
+          },
+          {
+            "id": "elise",
+            "winRate": 45.57
+          },
+          {
+            "id": "syndra",
+            "winRate": 44.38
+          }
+        ]
+      }
     },
     "elise": {
       "augments": {
@@ -29300,7 +33392,51 @@
           "pickRate": 4.19,
           "games": 313
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "velkoz",
+            "winRate": 59.79
+          },
+          {
+            "id": "chogath",
+            "winRate": 55.51
+          },
+          {
+            "id": "jarvaniv",
+            "winRate": 54.07
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "nocturne",
+            "winRate": 65
+          },
+          {
+            "id": "kled",
+            "winRate": 57.89
+          },
+          {
+            "id": "lissandra",
+            "winRate": 57.3
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "warwick",
+            "winRate": 39.01
+          },
+          {
+            "id": "irelia",
+            "winRate": 40.57
+          },
+          {
+            "id": "akali",
+            "winRate": 44.32
+          }
+        ]
+      }
     },
     "darius": {
       "augments": {
@@ -29612,7 +33748,51 @@
           "pickRate": 3.52,
           "games": 658
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "ivern",
+            "winRate": 58.89
+          },
+          {
+            "id": "orianna",
+            "winRate": 55.08
+          },
+          {
+            "id": "taric",
+            "winRate": 58.74
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "ksante",
+            "winRate": 62.11
+          },
+          {
+            "id": "trundle",
+            "winRate": 51.92
+          },
+          {
+            "id": "annie",
+            "winRate": 52.63
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "evelynn",
+            "winRate": 42.47
+          },
+          {
+            "id": "yorick",
+            "winRate": 46.99
+          },
+          {
+            "id": "zeri",
+            "winRate": 44.96
+          }
+        ]
+      }
     },
     "sylas": {
       "augments": {
@@ -29924,7 +34104,51 @@
           "pickRate": 5.87,
           "games": 1365
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "azir",
+            "winRate": 54.13
+          },
+          {
+            "id": "rakan",
+            "winRate": 51.9
+          },
+          {
+            "id": "jarvaniv",
+            "winRate": 49.88
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "evelynn",
+            "winRate": 56.68
+          },
+          {
+            "id": "diana",
+            "winRate": 56.82
+          },
+          {
+            "id": "shyvana",
+            "winRate": 50.1
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "nilah",
+            "winRate": 36.63
+          },
+          {
+            "id": "taric",
+            "winRate": 39.47
+          },
+          {
+            "id": "gwen",
+            "winRate": 37.58
+          }
+        ]
+      }
     },
     "azir": {
       "augments": {
@@ -30236,7 +34460,51 @@
           "pickRate": 2.92,
           "games": 294
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "skarner",
+            "winRate": 60.82
+          },
+          {
+            "id": "ksante",
+            "winRate": 53.23
+          },
+          {
+            "id": "ambessa",
+            "winRate": 62.5
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "naafiri",
+            "winRate": 63.64
+          },
+          {
+            "id": "camille",
+            "winRate": 59.76
+          },
+          {
+            "id": "xinzhao",
+            "winRate": 51
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "ivern",
+            "winRate": 38.37
+          },
+          {
+            "id": "urgot",
+            "winRate": 44.92
+          },
+          {
+            "id": "nasus",
+            "winRate": 40.89
+          }
+        ]
+      }
     },
     "caitlyn": {
       "augments": {
@@ -30548,7 +34816,51 @@
           "pickRate": 5.94,
           "games": 2590
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "skarner",
+            "winRate": 53.65
+          },
+          {
+            "id": "ksante",
+            "winRate": 47.89
+          },
+          {
+            "id": "nami",
+            "winRate": 55
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "kled",
+            "winRate": 52.6
+          },
+          {
+            "id": "ivern",
+            "winRate": 51.88
+          },
+          {
+            "id": "riven",
+            "winRate": 55.82
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "taric",
+            "winRate": 41.44
+          },
+          {
+            "id": "naafiri",
+            "winRate": 49.47
+          },
+          {
+            "id": "qiyana",
+            "winRate": 48.55
+          }
+        ]
+      }
     },
     "ziggs": {
       "augments": {
@@ -30860,7 +35172,51 @@
           "pickRate": 3.5,
           "games": 893
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "sejuani",
+            "winRate": 53.89
+          },
+          {
+            "id": "nilah",
+            "winRate": 61.11
+          },
+          {
+            "id": "warwick",
+            "winRate": 55.16
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "taliyah",
+            "winRate": 57.07
+          },
+          {
+            "id": "ksante",
+            "winRate": 61.08
+          },
+          {
+            "id": "aphelios",
+            "winRate": 51.92
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "locke",
+            "winRate": 47.73
+          },
+          {
+            "id": "ambessa",
+            "winRate": 41.48
+          },
+          {
+            "id": "warwick",
+            "winRate": 44.86
+          }
+        ]
+      }
     },
     "amumu": {
       "augments": {
@@ -31172,7 +35528,51 @@
           "pickRate": 4,
           "games": 792
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "kled",
+            "winRate": 58.99
+          },
+          {
+            "id": "azir",
+            "winRate": 54.78
+          },
+          {
+            "id": "kalista",
+            "winRate": 55.88
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "vi",
+            "winRate": 56.96
+          },
+          {
+            "id": "nocturne",
+            "winRate": 54.58
+          },
+          {
+            "id": "nunu",
+            "winRate": 59.63
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "aphelios",
+            "winRate": 42.19
+          },
+          {
+            "id": "azir",
+            "winRate": 45.04
+          },
+          {
+            "id": "ksante",
+            "winRate": 51.38
+          }
+        ]
+      }
     },
     "vi": {
       "augments": {
@@ -31484,7 +35884,51 @@
           "pickRate": 5.57,
           "games": 860
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "bard",
+            "winRate": 56.87
+          },
+          {
+            "id": "yorick",
+            "winRate": 52.48
+          },
+          {
+            "id": "ambessa",
+            "winRate": 58.92
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "camille",
+            "winRate": 59.83
+          },
+          {
+            "id": "gwen",
+            "winRate": 51.9
+          },
+          {
+            "id": "rengar",
+            "winRate": 51.43
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "ksante",
+            "winRate": 48.72
+          },
+          {
+            "id": "amumu",
+            "winRate": 43.04
+          },
+          {
+            "id": "belveth",
+            "winRate": 35.31
+          }
+        ]
+      }
     },
     "xerath": {
       "augments": {
@@ -31796,7 +36240,51 @@
           "pickRate": 3.77,
           "games": 1096
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "fiora",
+            "winRate": 63.64
+          },
+          {
+            "id": "hecarim",
+            "winRate": 53.4
+          },
+          {
+            "id": "tryndamere",
+            "winRate": 58.51
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "aatrox",
+            "winRate": 59.15
+          },
+          {
+            "id": "lissandra",
+            "winRate": 56.54
+          },
+          {
+            "id": "kled",
+            "winRate": 51.57
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "fizz",
+            "winRate": 44.22
+          },
+          {
+            "id": "xinzhao",
+            "winRate": 38.93
+          },
+          {
+            "id": "drmundo",
+            "winRate": 42.32
+          }
+        ]
+      }
     },
     "missfortune": {
       "augments": {
@@ -32108,7 +36596,51 @@
           "pickRate": 2.92,
           "games": 1269
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "fiora",
+            "winRate": 61.11
+          },
+          {
+            "id": "riven",
+            "winRate": 53.11
+          },
+          {
+            "id": "gwen",
+            "winRate": 60.54
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "urgot",
+            "winRate": 58.46
+          },
+          {
+            "id": "taric",
+            "winRate": 51.16
+          },
+          {
+            "id": "xayah",
+            "winRate": 53.4
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "evelynn",
+            "winRate": 45.22
+          },
+          {
+            "id": "camille",
+            "winRate": 46.99
+          },
+          {
+            "id": "zoe",
+            "winRate": 48.86
+          }
+        ]
+      }
     },
     "veigar": {
       "augments": {
@@ -32420,7 +36952,51 @@
           "pickRate": 4.38,
           "games": 1390
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "kassadin",
+            "winRate": 61.67
+          },
+          {
+            "id": "poppy",
+            "winRate": 59.83
+          },
+          {
+            "id": "reksai",
+            "winRate": 54.55
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "ksante",
+            "winRate": 64.32
+          },
+          {
+            "id": "yorick",
+            "winRate": 60.14
+          },
+          {
+            "id": "gnar",
+            "winRate": 57.69
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "xerath",
+            "winRate": 45.35
+          },
+          {
+            "id": "ziggs",
+            "winRate": 45.78
+          },
+          {
+            "id": "olaf",
+            "winRate": 45.04
+          }
+        ]
+      }
     },
     "ornn": {
       "augments": {
@@ -32732,7 +37308,51 @@
           "pickRate": 2.37,
           "games": 390
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "belveth",
+            "winRate": 64.21
+          },
+          {
+            "id": "cassiopeia",
+            "winRate": 52.97
+          },
+          {
+            "id": "xayah",
+            "winRate": 54.55
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "qiyana",
+            "winRate": 60.69
+          },
+          {
+            "id": "aphelios",
+            "winRate": 53.07
+          },
+          {
+            "id": "tryndamere",
+            "winRate": 50.89
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "camille",
+            "winRate": 43.59
+          },
+          {
+            "id": "smolder",
+            "winRate": 42.07
+          },
+          {
+            "id": "vex",
+            "winRate": 42.76
+          }
+        ]
+      }
     },
     "orianna": {
       "augments": {
@@ -33044,7 +37664,51 @@
           "pickRate": 6.07,
           "games": 1228
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "zaahen",
+            "winRate": 64.14
+          },
+          {
+            "id": "trundle",
+            "winRate": 59.7
+          },
+          {
+            "id": "reksai",
+            "winRate": 57.01
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "azir",
+            "winRate": 56.45
+          },
+          {
+            "id": "ambessa",
+            "winRate": 52.22
+          },
+          {
+            "id": "fiddlesticks",
+            "winRate": 58.33
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "ivern",
+            "winRate": 38.66
+          },
+          {
+            "id": "drmundo",
+            "winRate": 39.87
+          },
+          {
+            "id": "kled",
+            "winRate": 40.79
+          }
+        ]
+      }
     },
     "jhin": {
       "augments": {
@@ -33356,7 +38020,51 @@
           "pickRate": 2.75,
           "games": 1170
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "taliyah",
+            "winRate": 54.61
+          },
+          {
+            "id": "ambessa",
+            "winRate": 56.81
+          },
+          {
+            "id": "briar",
+            "winRate": 53.26
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "heimerdinger",
+            "winRate": 55.24
+          },
+          {
+            "id": "singed",
+            "winRate": 54.83
+          },
+          {
+            "id": "nilah",
+            "winRate": 48.61
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "braum",
+            "winRate": 46.48
+          },
+          {
+            "id": "sion",
+            "winRate": 44.42
+          },
+          {
+            "id": "evelynn",
+            "winRate": 44.42
+          }
+        ]
+      }
     },
     "kogmaw": {
       "augments": {
@@ -33668,7 +38376,51 @@
           "pickRate": 5.79,
           "games": 1567
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "reksai",
+            "winRate": 58.2
+          },
+          {
+            "id": "naafiri",
+            "winRate": 52.52
+          },
+          {
+            "id": "lulu",
+            "winRate": 52.98
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "ksante",
+            "winRate": 65.52
+          },
+          {
+            "id": "poppy",
+            "winRate": 54.17
+          },
+          {
+            "id": "illaoi",
+            "winRate": 57.01
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "rakan",
+            "winRate": 44.72
+          },
+          {
+            "id": "kassadin",
+            "winRate": 41.56
+          },
+          {
+            "id": "jax",
+            "winRate": 44.07
+          }
+        ]
+      }
     },
     "swain": {
       "augments": {
@@ -33980,7 +38732,51 @@
           "pickRate": 3.83,
           "games": 1254
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "camille",
+            "winRate": 54.76
+          },
+          {
+            "id": "skarner",
+            "winRate": 52.63
+          },
+          {
+            "id": "elise",
+            "winRate": 54.27
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "braum",
+            "winRate": 57.58
+          },
+          {
+            "id": "alistar",
+            "winRate": 50.73
+          },
+          {
+            "id": "milio",
+            "winRate": 52.54
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "ksante",
+            "winRate": 50.75
+          },
+          {
+            "id": "kled",
+            "winRate": 41.34
+          },
+          {
+            "id": "sivir",
+            "winRate": 44.16
+          }
+        ]
+      }
     },
     "illaoi": {
       "augments": {
@@ -34292,7 +39088,51 @@
           "pickRate": 2.24,
           "games": 327
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "aphelios",
+            "winRate": 58.76
+          },
+          {
+            "id": "sejuani",
+            "winRate": 54.39
+          },
+          {
+            "id": "kassadin",
+            "winRate": 59.17
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "nilah",
+            "winRate": 55.48
+          },
+          {
+            "id": "sion",
+            "winRate": 58.35
+          },
+          {
+            "id": "urgot",
+            "winRate": 61.7
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "evelynn",
+            "winRate": 40
+          },
+          {
+            "id": "taric",
+            "winRate": 37.86
+          },
+          {
+            "id": "akshan",
+            "winRate": 44.72
+          }
+        ]
+      }
     },
     "tristana": {
       "augments": {
@@ -34604,7 +39444,51 @@
           "pickRate": 5.01,
           "games": 1490
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "urgot",
+            "winRate": 52.22
+          },
+          {
+            "id": "poppy",
+            "winRate": 57.92
+          },
+          {
+            "id": "morgana",
+            "winRate": 55.79
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "aatrox",
+            "winRate": 59.43
+          },
+          {
+            "id": "zeri",
+            "winRate": 55.3
+          },
+          {
+            "id": "fiora",
+            "winRate": 48.63
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "cassiopeia",
+            "winRate": 47.35
+          },
+          {
+            "id": "bard",
+            "winRate": 44.25
+          },
+          {
+            "id": "akshan",
+            "winRate": 48.23
+          }
+        ]
+      }
     },
     "katarina": {
       "augments": {
@@ -34916,7 +39800,51 @@
           "pickRate": 5.79,
           "games": 1461
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "cassiopeia",
+            "winRate": 53.51
+          },
+          {
+            "id": "riven",
+            "winRate": 53.62
+          },
+          {
+            "id": "gnar",
+            "winRate": 50.57
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "riven",
+            "winRate": 57.26
+          },
+          {
+            "id": "elise",
+            "winRate": 54.42
+          },
+          {
+            "id": "irelia",
+            "winRate": 55.13
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "ksante",
+            "winRate": 46.05
+          },
+          {
+            "id": "kled",
+            "winRate": 39.06
+          },
+          {
+            "id": "rammus",
+            "winRate": 45.78
+          }
+        ]
+      }
     },
     "wukong": {
       "augments": {
@@ -35228,7 +40156,51 @@
           "pickRate": 4.96,
           "games": 645
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "tryndamere",
+            "winRate": 61.73
+          },
+          {
+            "id": "hecarim",
+            "winRate": 52.97
+          },
+          {
+            "id": "urgot",
+            "winRate": 51.4
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "xayah",
+            "winRate": 56.49
+          },
+          {
+            "id": "masteryi",
+            "winRate": 49.55
+          },
+          {
+            "id": "elise",
+            "winRate": 55.47
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "taric",
+            "winRate": 38.37
+          },
+          {
+            "id": "camille",
+            "winRate": 43.56
+          },
+          {
+            "id": "kennen",
+            "winRate": 48.6
+          }
+        ]
+      }
     },
     "gragas": {
       "augments": {
@@ -35540,7 +40512,51 @@
           "pickRate": 4.44,
           "games": 790
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "tryndamere",
+            "winRate": 60
+          },
+          {
+            "id": "elise",
+            "winRate": 54.36
+          },
+          {
+            "id": "nocturne",
+            "winRate": 55.66
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "kayn",
+            "winRate": 56.74
+          },
+          {
+            "id": "ksante",
+            "winRate": 61.33
+          },
+          {
+            "id": "belveth",
+            "winRate": 46.89
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "renekton",
+            "winRate": 45.16
+          },
+          {
+            "id": "illaoi",
+            "winRate": 43.48
+          },
+          {
+            "id": "poppy",
+            "winRate": 39.86
+          }
+        ]
+      }
     },
     "camille": {
       "augments": {
@@ -35852,7 +40868,51 @@
           "pickRate": 3.63,
           "games": 203
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "naafiri",
+            "winRate": 60.34
+          },
+          {
+            "id": "garen",
+            "winRate": 56.36
+          },
+          {
+            "id": "gwen",
+            "winRate": 66.67
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "gwen",
+            "winRate": 56.52
+          },
+          {
+            "id": "yorick",
+            "winRate": 66.04
+          },
+          {
+            "id": "nocturne",
+            "winRate": 56.67
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "renekton",
+            "winRate": 37.93
+          },
+          {
+            "id": "ambessa",
+            "winRate": 35
+          },
+          {
+            "id": "vi",
+            "winRate": 40.17
+          }
+        ]
+      }
     },
     "udyr": {
       "augments": {
@@ -36164,7 +41224,51 @@
           "pickRate": 3.45,
           "games": 511
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "nilah",
+            "winRate": 60.77
+          },
+          {
+            "id": "reksai",
+            "winRate": 55.22
+          },
+          {
+            "id": "renekton",
+            "winRate": 50.64
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "wukong",
+            "winRate": 55.11
+          },
+          {
+            "id": "fiddlesticks",
+            "winRate": 57.52
+          },
+          {
+            "id": "sylas",
+            "winRate": 54.15
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "olaf",
+            "winRate": 39.39
+          },
+          {
+            "id": "leblanc",
+            "winRate": 48.61
+          },
+          {
+            "id": "khazix",
+            "winRate": 44.7
+          }
+        ]
+      }
     },
     "brand": {
       "augments": {
@@ -36476,7 +41580,51 @@
           "pickRate": 2.5,
           "games": 1043
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "viego",
+            "winRate": 60.63
+          },
+          {
+            "id": "reksai",
+            "winRate": 55.15
+          },
+          {
+            "id": "irelia",
+            "winRate": 52.84
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "kled",
+            "winRate": 52.32
+          },
+          {
+            "id": "zac",
+            "winRate": 57.07
+          },
+          {
+            "id": "reksai",
+            "winRate": 53.61
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "kassadin",
+            "winRate": 40.19
+          },
+          {
+            "id": "locke",
+            "winRate": 48.28
+          },
+          {
+            "id": "rengar",
+            "winRate": 41.01
+          }
+        ]
+      }
     },
     "lissandra": {
       "augments": {
@@ -36788,7 +41936,51 @@
           "pickRate": 4.23,
           "games": 688
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "camille",
+            "winRate": 55.1
+          },
+          {
+            "id": "olaf",
+            "winRate": 56.48
+          },
+          {
+            "id": "yorick",
+            "winRate": 52.21
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "yorick",
+            "winRate": 61.48
+          },
+          {
+            "id": "naafiri",
+            "winRate": 59.32
+          },
+          {
+            "id": "leblanc",
+            "winRate": 59.94
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "ksante",
+            "winRate": 47.37
+          },
+          {
+            "id": "aatrox",
+            "winRate": 44.6
+          },
+          {
+            "id": "illaoi",
+            "winRate": 42.95
+          }
+        ]
+      }
     },
     "varus": {
       "augments": {
@@ -37100,7 +42292,51 @@
           "pickRate": 5.56,
           "games": 1897
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "kassadin",
+            "winRate": 58.27
+          },
+          {
+            "id": "renekton",
+            "winRate": 51.27
+          },
+          {
+            "id": "maokai",
+            "winRate": 54.33
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "renekton",
+            "winRate": 56.43
+          },
+          {
+            "id": "rell",
+            "winRate": 47.93
+          },
+          {
+            "id": "anivia",
+            "winRate": 56.79
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "akali",
+            "winRate": 45.62
+          },
+          {
+            "id": "yasuo",
+            "winRate": 40.9
+          },
+          {
+            "id": "zed",
+            "winRate": 44.36
+          }
+        ]
+      }
     },
     "zeri": {
       "augments": {
@@ -37412,7 +42648,51 @@
           "pickRate": 2.58,
           "games": 359
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "reksai",
+            "winRate": 56.94
+          },
+          {
+            "id": "kalista",
+            "winRate": 56.5
+          },
+          {
+            "id": "soraka",
+            "winRate": 54.33
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "shyvana",
+            "winRate": 51.68
+          },
+          {
+            "id": "olaf",
+            "winRate": 54.92
+          },
+          {
+            "id": "evelynn",
+            "winRate": 54.36
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "camille",
+            "winRate": 43.75
+          },
+          {
+            "id": "lulu",
+            "winRate": 45.72
+          },
+          {
+            "id": "fizz",
+            "winRate": 42.95
+          }
+        ]
+      }
     },
     "quinn": {
       "augments": {
@@ -37724,7 +43004,51 @@
           "pickRate": 4.14,
           "games": 440
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "azir",
+            "winRate": 56.46
+          },
+          {
+            "id": "vex",
+            "winRate": 57.32
+          },
+          {
+            "id": "gnar",
+            "winRate": 51.28
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "shyvana",
+            "winRate": 53.02
+          },
+          {
+            "id": "shen",
+            "winRate": 55
+          },
+          {
+            "id": "reksai",
+            "winRate": 55
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "skarner",
+            "winRate": 39.1
+          },
+          {
+            "id": "gnar",
+            "winRate": 45.08
+          },
+          {
+            "id": "zyra",
+            "winRate": 43.02
+          }
+        ]
+      }
     },
     "irelia": {
       "augments": {
@@ -38036,7 +43360,51 @@
           "pickRate": 4.28,
           "games": 420
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "ksante",
+            "winRate": 51.61
+          },
+          {
+            "id": "orianna",
+            "winRate": 54.81
+          },
+          {
+            "id": "kayn",
+            "winRate": 55.81
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "elise",
+            "winRate": 59.43
+          },
+          {
+            "id": "vex",
+            "winRate": 54.59
+          },
+          {
+            "id": "urgot",
+            "winRate": 57.63
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "cassiopeia",
+            "winRate": 42.42
+          },
+          {
+            "id": "milio",
+            "winRate": 40.31
+          },
+          {
+            "id": "renata",
+            "winRate": 39.66
+          }
+        ]
+      }
     },
     "lucian": {
       "augments": {
@@ -38348,7 +43716,51 @@
           "pickRate": 2.57,
           "games": 873
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "renekton",
+            "winRate": 51
+          },
+          {
+            "id": "elise",
+            "winRate": 53.87
+          },
+          {
+            "id": "orianna",
+            "winRate": 53.03
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "riven",
+            "winRate": 57.79
+          },
+          {
+            "id": "fiora",
+            "winRate": 48.96
+          },
+          {
+            "id": "gwen",
+            "winRate": 47.07
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "braum",
+            "winRate": 46.96
+          },
+          {
+            "id": "aphelios",
+            "winRate": 42.57
+          },
+          {
+            "id": "diana",
+            "winRate": 47.24
+          }
+        ]
+      }
     },
     "kindred": {
       "augments": {
@@ -38660,7 +44072,51 @@
           "pickRate": 7.34,
           "games": 1166
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "taric",
+            "winRate": 63.39
+          },
+          {
+            "id": "yorick",
+            "winRate": 54.55
+          },
+          {
+            "id": "renata",
+            "winRate": 58.66
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "fiora",
+            "winRate": 51.27
+          },
+          {
+            "id": "ivern",
+            "winRate": 52.59
+          },
+          {
+            "id": "nunu",
+            "winRate": 59.42
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "renekton",
+            "winRate": 41.97
+          },
+          {
+            "id": "poppy",
+            "winRate": 36.3
+          },
+          {
+            "id": "bard",
+            "winRate": 42.89
+          }
+        ]
+      }
     },
     "karma": {
       "augments": {
@@ -38972,7 +44428,51 @@
           "pickRate": 2.99,
           "games": 699
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "camille",
+            "winRate": 56.35
+          },
+          {
+            "id": "ksante",
+            "winRate": 50.68
+          },
+          {
+            "id": "zaahen",
+            "winRate": 62.36
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "ksante",
+            "winRate": 60.39
+          },
+          {
+            "id": "anivia",
+            "winRate": 58
+          },
+          {
+            "id": "sivir",
+            "winRate": 52.43
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "zac",
+            "winRate": 44.26
+          },
+          {
+            "id": "nasus",
+            "winRate": 41.09
+          },
+          {
+            "id": "kassadin",
+            "winRate": 39.29
+          }
+        ]
+      }
     },
     "lux": {
       "augments": {
@@ -39284,7 +44784,51 @@
           "pickRate": 4.03,
           "games": 1424
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "reksai",
+            "winRate": 60.89
+          },
+          {
+            "id": "camille",
+            "winRate": 53.95
+          },
+          {
+            "id": "draven",
+            "winRate": 56.5
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "aatrox",
+            "winRate": 57.3
+          },
+          {
+            "id": "shyvana",
+            "winRate": 49.46
+          },
+          {
+            "id": "fiddlesticks",
+            "winRate": 55.41
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "katarina",
+            "winRate": 45.27
+          },
+          {
+            "id": "kled",
+            "winRate": 41.53
+          },
+          {
+            "id": "camille",
+            "winRate": 46.07
+          }
+        ]
+      }
     },
     "samira": {
       "augments": {
@@ -39596,7 +45140,51 @@
           "pickRate": 2.83,
           "games": 625
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "ivern",
+            "winRate": 58.08
+          },
+          {
+            "id": "renekton",
+            "winRate": 51.8
+          },
+          {
+            "id": "braum",
+            "winRate": 51.92
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "reksai",
+            "winRate": 58.52
+          },
+          {
+            "id": "ksante",
+            "winRate": 58.97
+          },
+          {
+            "id": "akali",
+            "winRate": 56.61
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "taliyah",
+            "winRate": 41.38
+          },
+          {
+            "id": "zoe",
+            "winRate": 45.19
+          },
+          {
+            "id": "vex",
+            "winRate": 42.44
+          }
+        ]
+      }
     },
     "khazix": {
       "augments": {
@@ -39908,7 +45496,51 @@
           "pickRate": 2.95,
           "games": 512
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "kalista",
+            "winRate": 56.07
+          },
+          {
+            "id": "leblanc",
+            "winRate": 48.32
+          },
+          {
+            "id": "fiora",
+            "winRate": 59.44
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "viktor",
+            "winRate": 53.05
+          },
+          {
+            "id": "udyr",
+            "winRate": 55.3
+          },
+          {
+            "id": "leblanc",
+            "winRate": 59.74
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "reksai",
+            "winRate": 41.41
+          },
+          {
+            "id": "warwick",
+            "winRate": 41.97
+          },
+          {
+            "id": "rakan",
+            "winRate": 44.35
+          }
+        ]
+      }
     },
     "sejuani": {
       "augments": {
@@ -40220,7 +45852,51 @@
           "pickRate": 1.55,
           "games": 169
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "jarvaniv",
+            "winRate": 51.43
+          },
+          {
+            "id": "illaoi",
+            "winRate": 54.39
+          },
+          {
+            "id": "renata",
+            "winRate": 56.29
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "evelynn",
+            "winRate": 56.56
+          },
+          {
+            "id": "naafiri",
+            "winRate": 60.14
+          },
+          {
+            "id": "jax",
+            "winRate": 53.69
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "olaf",
+            "winRate": 39.31
+          },
+          {
+            "id": "cassiopeia",
+            "winRate": 42.62
+          },
+          {
+            "id": "riven",
+            "winRate": 42.98
+          }
+        ]
+      }
     },
     "mordekaiser": {
       "augments": {
@@ -40532,7 +46208,51 @@
           "pickRate": 2.7,
           "games": 550
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "kled",
+            "winRate": 60.55
+          },
+          {
+            "id": "evelynn",
+            "winRate": 54.25
+          },
+          {
+            "id": "shyvana",
+            "winRate": 57.87
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "kled",
+            "winRate": 54.32
+          },
+          {
+            "id": "braum",
+            "winRate": 59.14
+          },
+          {
+            "id": "poppy",
+            "winRate": 52.36
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "kayn",
+            "winRate": 40.77
+          },
+          {
+            "id": "jax",
+            "winRate": 41.61
+          },
+          {
+            "id": "graves",
+            "winRate": 41.29
+          }
+        ]
+      }
     },
     "senna": {
       "augments": {
@@ -40844,7 +46564,51 @@
           "pickRate": 4.05,
           "games": 1534
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "renekton",
+            "winRate": 52.94
+          },
+          {
+            "id": "fiora",
+            "winRate": 59.42
+          },
+          {
+            "id": "nautilus",
+            "winRate": 52.95
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "ksante",
+            "winRate": 60.07
+          },
+          {
+            "id": "cassiopeia",
+            "winRate": 55.45
+          },
+          {
+            "id": "darius",
+            "winRate": 53.01
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "locke",
+            "winRate": 45.01
+          },
+          {
+            "id": "jarvaniv",
+            "winRate": 47.5
+          },
+          {
+            "id": "urgot",
+            "winRate": 47.5
+          }
+        ]
+      }
     },
     "riven": {
       "augments": {
@@ -41156,7 +46920,51 @@
           "pickRate": 5.41,
           "games": 445
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "olaf",
+            "winRate": 61.84
+          },
+          {
+            "id": "nilah",
+            "winRate": 66.1
+          },
+          {
+            "id": "azir",
+            "winRate": 56.82
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "taric",
+            "winRate": 57.14
+          },
+          {
+            "id": "evelynn",
+            "winRate": 58.16
+          },
+          {
+            "id": "gwen",
+            "winRate": 50.44
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "cassiopeia",
+            "winRate": 40.24
+          },
+          {
+            "id": "urgot",
+            "winRate": 43.59
+          },
+          {
+            "id": "lucian",
+            "winRate": 42.21
+          }
+        ]
+      }
     },
     "skarner": {
       "augments": {
@@ -41468,7 +47276,51 @@
           "pickRate": 1.79,
           "games": 157
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "azir",
+            "winRate": 60.82
+          },
+          {
+            "id": "nocturne",
+            "winRate": 56.98
+          },
+          {
+            "id": "yuumi",
+            "winRate": 59.04
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "quinn",
+            "winRate": 60.9
+          },
+          {
+            "id": "draven",
+            "winRate": 53.66
+          },
+          {
+            "id": "olaf",
+            "winRate": 55.91
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "smolder",
+            "winRate": 36.5
+          },
+          {
+            "id": "diana",
+            "winRate": 40.65
+          },
+          {
+            "id": "kalista",
+            "winRate": 37.72
+          }
+        ]
+      }
     },
     "karthus": {
       "augments": {
@@ -41780,7 +47632,51 @@
           "pickRate": 3.4,
           "games": 1147
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "skarner",
+            "winRate": 52.63
+          },
+          {
+            "id": "rammus",
+            "winRate": 52.21
+          },
+          {
+            "id": "masteryi",
+            "winRate": 59.67
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "braum",
+            "winRate": 55.9
+          },
+          {
+            "id": "akshan",
+            "winRate": 56
+          },
+          {
+            "id": "xayah",
+            "winRate": 51.73
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "fiora",
+            "winRate": 36.7
+          },
+          {
+            "id": "soraka",
+            "winRate": 42.8
+          },
+          {
+            "id": "ksante",
+            "winRate": 49.13
+          }
+        ]
+      }
     },
     "lulu": {
       "augments": {
@@ -42092,7 +47988,51 @@
           "pickRate": 4.74,
           "games": 772
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "aphelios",
+            "winRate": 59.51
+          },
+          {
+            "id": "corki",
+            "winRate": 56.01
+          },
+          {
+            "id": "singed",
+            "winRate": 54.38
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "kled",
+            "winRate": 52.17
+          },
+          {
+            "id": "reksai",
+            "winRate": 54.9
+          },
+          {
+            "id": "talon",
+            "winRate": 53.49
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "rammus",
+            "winRate": 43.85
+          },
+          {
+            "id": "azir",
+            "winRate": 42.5
+          },
+          {
+            "id": "syndra",
+            "winRate": 41.32
+          }
+        ]
+      }
     },
     "hecarim": {
       "augments": {
@@ -42404,7 +48344,51 @@
           "pickRate": 5.39,
           "games": 805
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "reksai",
+            "winRate": 57.33
+          },
+          {
+            "id": "ksante",
+            "winRate": 50.54
+          },
+          {
+            "id": "azir",
+            "winRate": 56.11
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "aphelios",
+            "winRate": 54.46
+          },
+          {
+            "id": "locke",
+            "winRate": 57.91
+          },
+          {
+            "id": "sejuani",
+            "winRate": 55.66
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "briar",
+            "winRate": 41.33
+          },
+          {
+            "id": "olaf",
+            "winRate": 41.03
+          },
+          {
+            "id": "gwen",
+            "winRate": 35.38
+          }
+        ]
+      }
     },
     "rammus": {
       "augments": {
@@ -42716,7 +48700,51 @@
           "pickRate": 2.9,
           "games": 349
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "lillia",
+            "winRate": 61
+          },
+          {
+            "id": "cassiopeia",
+            "winRate": 53.6
+          },
+          {
+            "id": "rumble",
+            "winRate": 56.12
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "aphelios",
+            "winRate": 52.7
+          },
+          {
+            "id": "skarner",
+            "winRate": 56.77
+          },
+          {
+            "id": "xayah",
+            "winRate": 54.5
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "renekton",
+            "winRate": 38.51
+          },
+          {
+            "id": "gwen",
+            "winRate": 30.67
+          },
+          {
+            "id": "ambessa",
+            "winRate": 35.54
+          }
+        ]
+      }
     },
     "rakan": {
       "augments": {
@@ -43028,7 +49056,51 @@
           "pickRate": 3.09,
           "games": 304
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "aphelios",
+            "winRate": 62.5
+          },
+          {
+            "id": "renekton",
+            "winRate": 56.67
+          },
+          {
+            "id": "belveth",
+            "winRate": 64.9
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "masteryi",
+            "winRate": 53.09
+          },
+          {
+            "id": "leesin",
+            "winRate": 61.48
+          },
+          {
+            "id": "aatrox",
+            "winRate": 59.38
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "reksai",
+            "winRate": 34.43
+          },
+          {
+            "id": "zaahen",
+            "winRate": 32.75
+          },
+          {
+            "id": "alistar",
+            "winRate": 36.59
+          }
+        ]
+      }
     },
     "braum": {
       "augments": {
@@ -43340,7 +49412,51 @@
           "pickRate": 1.78,
           "games": 216
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "sivir",
+            "winRate": 56.23
+          },
+          {
+            "id": "yuumi",
+            "winRate": 59.74
+          },
+          {
+            "id": "singed",
+            "winRate": 53.82
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "viego",
+            "winRate": 51.48
+          },
+          {
+            "id": "briar",
+            "winRate": 54.12
+          },
+          {
+            "id": "sivir",
+            "winRate": 53.45
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "zyra",
+            "winRate": 35.73
+          },
+          {
+            "id": "mordekaiser",
+            "winRate": 40.86
+          },
+          {
+            "id": "rell",
+            "winRate": 36.39
+          }
+        ]
+      }
     },
     "diana": {
       "augments": {
@@ -43652,7 +49768,51 @@
           "pickRate": 6.09,
           "games": 788
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "nocturne",
+            "winRate": 56.88
+          },
+          {
+            "id": "rakan",
+            "winRate": 51.43
+          },
+          {
+            "id": "olaf",
+            "winRate": 54.17
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "skarner",
+            "winRate": 59.35
+          },
+          {
+            "id": "leblanc",
+            "winRate": 60.57
+          },
+          {
+            "id": "rell",
+            "winRate": 49.16
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "kled",
+            "winRate": 37.37
+          },
+          {
+            "id": "briar",
+            "winRate": 41.08
+          },
+          {
+            "id": "annie",
+            "winRate": 39.37
+          }
+        ]
+      }
     },
     "pyke": {
       "augments": {
@@ -43964,7 +50124,51 @@
           "pickRate": 2.63,
           "games": 690
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "evelynn",
+            "winRate": 56.36
+          },
+          {
+            "id": "xayah",
+            "winRate": 53.5
+          },
+          {
+            "id": "corki",
+            "winRate": 53.21
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "yorick",
+            "winRate": 58.49
+          },
+          {
+            "id": "ziggs",
+            "winRate": 52.43
+          },
+          {
+            "id": "pantheon",
+            "winRate": 48.97
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "skarner",
+            "winRate": 44.22
+          },
+          {
+            "id": "renekton",
+            "winRate": 45.09
+          },
+          {
+            "id": "poppy",
+            "winRate": 38.78
+          }
+        ]
+      }
     },
     "shaco": {
       "augments": {
@@ -44276,7 +50480,51 @@
           "pickRate": 4.69,
           "games": 1889
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "riven",
+            "winRate": 49.4
+          },
+          {
+            "id": "taliyah",
+            "winRate": 51.31
+          },
+          {
+            "id": "annie",
+            "winRate": 52.65
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "evelynn",
+            "winRate": 53.86
+          },
+          {
+            "id": "riven",
+            "winRate": 53.78
+          },
+          {
+            "id": "kennen",
+            "winRate": 56.41
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "reksai",
+            "winRate": 41.2
+          },
+          {
+            "id": "zeri",
+            "winRate": 43.1
+          },
+          {
+            "id": "briar",
+            "winRate": 42.47
+          }
+        ]
+      }
     },
     "zoe": {
       "augments": {
@@ -44588,7 +50836,51 @@
           "pickRate": 2.97,
           "games": 547
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "zaahen",
+            "winRate": 59.85
+          },
+          {
+            "id": "nocturne",
+            "winRate": 54.07
+          },
+          {
+            "id": "ambessa",
+            "winRate": 55.29
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "azir",
+            "winRate": 53.58
+          },
+          {
+            "id": "samira",
+            "winRate": 54.81
+          },
+          {
+            "id": "nilah",
+            "winRate": 47.13
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "drmundo",
+            "winRate": 38.25
+          },
+          {
+            "id": "urgot",
+            "winRate": 44.57
+          },
+          {
+            "id": "gwen",
+            "winRate": 35.48
+          }
+        ]
+      }
     },
     "zac": {
       "augments": {
@@ -44900,7 +51192,51 @@
           "pickRate": 1.68,
           "games": 242
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "skarner",
+            "winRate": 51.97
+          },
+          {
+            "id": "yunara",
+            "winRate": 55.04
+          },
+          {
+            "id": "qiyana",
+            "winRate": 49.46
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "elise",
+            "winRate": 55.19
+          },
+          {
+            "id": "karma",
+            "winRate": 55.74
+          },
+          {
+            "id": "tryndamere",
+            "winRate": 49.63
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "illaoi",
+            "winRate": 38.92
+          },
+          {
+            "id": "olaf",
+            "winRate": 38.43
+          },
+          {
+            "id": "kalista",
+            "winRate": 38.49
+          }
+        ]
+      }
     },
     "cassiopeia": {
       "augments": {
@@ -45212,7 +51548,51 @@
           "pickRate": 4.87,
           "games": 425
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "alistar",
+            "winRate": 59.41
+          },
+          {
+            "id": "rammus",
+            "winRate": 53.6
+          },
+          {
+            "id": "nocturne",
+            "winRate": 56.82
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "riven",
+            "winRate": 59.76
+          },
+          {
+            "id": "irelia",
+            "winRate": 57.58
+          },
+          {
+            "id": "sejuani",
+            "winRate": 57.38
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "gangplank",
+            "winRate": 37.31
+          },
+          {
+            "id": "ivern",
+            "winRate": 36.09
+          },
+          {
+            "id": "milio",
+            "winRate": 38.01
+          }
+        ]
+      }
     },
     "malphite": {
       "augments": {
@@ -45524,7 +51904,51 @@
           "pickRate": 3.52,
           "games": 1205
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "reksai",
+            "winRate": 56.33
+          },
+          {
+            "id": "camille",
+            "winRate": 51.85
+          },
+          {
+            "id": "briar",
+            "winRate": 52.19
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "qiyana",
+            "winRate": 56.68
+          },
+          {
+            "id": "fiora",
+            "winRate": 47.44
+          },
+          {
+            "id": "pantheon",
+            "winRate": 49.95
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "vladimir",
+            "winRate": 40.31
+          },
+          {
+            "id": "illaoi",
+            "winRate": 41.62
+          },
+          {
+            "id": "urgot",
+            "winRate": 44.26
+          }
+        ]
+      }
     },
     "qiyana": {
       "augments": {
@@ -45836,7 +52260,51 @@
           "pickRate": 2.67,
           "games": 304
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "evelynn",
+            "winRate": 56.99
+          },
+          {
+            "id": "hecarim",
+            "winRate": 51.15
+          },
+          {
+            "id": "gangplank",
+            "winRate": 54.02
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "zaahen",
+            "winRate": 49.75
+          },
+          {
+            "id": "ksante",
+            "winRate": 62.2
+          },
+          {
+            "id": "nilah",
+            "winRate": 49.48
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "ornn",
+            "winRate": 39.31
+          },
+          {
+            "id": "briar",
+            "winRate": 39.78
+          },
+          {
+            "id": "malphite",
+            "winRate": 43.32
+          }
+        ]
+      }
     },
     "locke": {
       "augments": {
@@ -46148,7 +52616,51 @@
           "pickRate": 8.16,
           "games": 1522
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "ksante",
+            "winRate": 47.79
+          },
+          {
+            "id": "taliyah",
+            "winRate": 53.64
+          },
+          {
+            "id": "rammus",
+            "winRate": 50.91
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "reksai",
+            "winRate": 54.55
+          },
+          {
+            "id": "senna",
+            "winRate": 54.99
+          },
+          {
+            "id": "ivern",
+            "winRate": 49.84
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "warwick",
+            "winRate": 39.88
+          },
+          {
+            "id": "hecarim",
+            "winRate": 42.09
+          },
+          {
+            "id": "ambessa",
+            "winRate": 37.6
+          }
+        ]
+      }
     },
     "renekton": {
       "augments": {
@@ -46460,7 +52972,51 @@
           "pickRate": 4.76,
           "games": 437
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "rakan",
+            "winRate": 56.67
+          },
+          {
+            "id": "olaf",
+            "winRate": 57.32
+          },
+          {
+            "id": "janna",
+            "winRate": 59.73
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "camille",
+            "winRate": 62.07
+          },
+          {
+            "id": "rammus",
+            "winRate": 61.49
+          },
+          {
+            "id": "kindred",
+            "winRate": 58.03
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "kayn",
+            "winRate": 35.36
+          },
+          {
+            "id": "olaf",
+            "winRate": 38.21
+          },
+          {
+            "id": "ryze",
+            "winRate": 33.59
+          }
+        ]
+      }
     },
     "urgot": {
       "augments": {
@@ -46772,7 +53328,51 @@
           "pickRate": 1.84,
           "games": 187
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "pantheon",
+            "winRate": 58
+          },
+          {
+            "id": "nilah",
+            "winRate": 59.72
+          },
+          {
+            "id": "aatrox",
+            "winRate": 50
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "nocturne",
+            "winRate": 57.04
+          },
+          {
+            "id": "kled",
+            "winRate": 52.56
+          },
+          {
+            "id": "evelynn",
+            "winRate": 54.55
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "kayn",
+            "winRate": 35.32
+          },
+          {
+            "id": "illaoi",
+            "winRate": 38.3
+          },
+          {
+            "id": "anivia",
+            "winRate": 42.29
+          }
+        ]
+      }
     },
     "akshan": {
       "augments": {
@@ -47084,7 +53684,51 @@
           "pickRate": 5.65,
           "games": 1183
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "ahri",
+            "winRate": 56.37
+          },
+          {
+            "id": "ryze",
+            "winRate": 57.84
+          },
+          {
+            "id": "zyra",
+            "winRate": 51.93
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "illaoi",
+            "winRate": 55.28
+          },
+          {
+            "id": "cassiopeia",
+            "winRate": 55.05
+          },
+          {
+            "id": "annie",
+            "winRate": 49.28
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "rakan",
+            "winRate": 42.07
+          },
+          {
+            "id": "anivia",
+            "winRate": 46.17
+          },
+          {
+            "id": "alistar",
+            "winRate": 38.49
+          }
+        ]
+      }
     },
     "jayce": {
       "augments": {
@@ -47396,7 +54040,51 @@
           "pickRate": 2.08,
           "games": 467
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "nasus",
+            "winRate": 55.5
+          },
+          {
+            "id": "riven",
+            "winRate": 51.61
+          },
+          {
+            "id": "akali",
+            "winRate": 49.23
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "nilah",
+            "winRate": 48.13
+          },
+          {
+            "id": "ambessa",
+            "winRate": 49.52
+          },
+          {
+            "id": "kled",
+            "winRate": 48.45
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "yorick",
+            "winRate": 37.36
+          },
+          {
+            "id": "braum",
+            "winRate": 42.74
+          },
+          {
+            "id": "rammus",
+            "winRate": 43.01
+          }
+        ]
+      }
     },
     "chogath": {
       "augments": {
@@ -47708,7 +54396,51 @@
           "pickRate": 2.08,
           "games": 638
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "elise",
+            "winRate": 55.51
+          },
+          {
+            "id": "camille",
+            "winRate": 53.49
+          },
+          {
+            "id": "anivia",
+            "winRate": 48.65
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "briar",
+            "winRate": 54.81
+          },
+          {
+            "id": "azir",
+            "winRate": 54.7
+          },
+          {
+            "id": "taric",
+            "winRate": 48.8
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "lillia",
+            "winRate": 37.06
+          },
+          {
+            "id": "sett",
+            "winRate": 38.2
+          },
+          {
+            "id": "ivern",
+            "winRate": 40.04
+          }
+        ]
+      }
     },
     "nidalee": {
       "augments": {
@@ -48020,7 +54752,51 @@
           "pickRate": 3.24,
           "games": 887
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "reksai",
+            "winRate": 55.93
+          },
+          {
+            "id": "annie",
+            "winRate": 54.95
+          },
+          {
+            "id": "aphelios",
+            "winRate": 54.96
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "hecarim",
+            "winRate": 53.53
+          },
+          {
+            "id": "morgana",
+            "winRate": 50
+          },
+          {
+            "id": "taliyah",
+            "winRate": 51.06
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "ksante",
+            "winRate": 43.64
+          },
+          {
+            "id": "urgot",
+            "winRate": 43.92
+          },
+          {
+            "id": "olaf",
+            "winRate": 41.12
+          }
+        ]
+      }
     },
     "kaisa": {
       "augments": {
@@ -48332,7 +55108,51 @@
           "pickRate": 3.94,
           "games": 1583
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "leona",
+            "winRate": 52.98
+          },
+          {
+            "id": "rell",
+            "winRate": 55.32
+          },
+          {
+            "id": "reksai",
+            "winRate": 51.1
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "zeri",
+            "winRate": 52.1
+          },
+          {
+            "id": "azir",
+            "winRate": 50.91
+          },
+          {
+            "id": "irelia",
+            "winRate": 51.43
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "naafiri",
+            "winRate": 45.5
+          },
+          {
+            "id": "reksai",
+            "winRate": 41.85
+          },
+          {
+            "id": "tryndamere",
+            "winRate": 38.55
+          }
+        ]
+      }
     },
     "aatrox": {
       "augments": {
@@ -48644,7 +55464,51 @@
           "pickRate": 5.85,
           "games": 556
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "neeko",
+            "winRate": 52.97
+          },
+          {
+            "id": "vex",
+            "winRate": 54.07
+          },
+          {
+            "id": "urgot",
+            "winRate": 50
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "evelynn",
+            "winRate": 61.67
+          },
+          {
+            "id": "shyvana",
+            "winRate": 53.57
+          },
+          {
+            "id": "aphelios",
+            "winRate": 53.05
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "kalista",
+            "winRate": 36.18
+          },
+          {
+            "id": "rakan",
+            "winRate": 40.63
+          },
+          {
+            "id": "belveth",
+            "winRate": 31.55
+          }
+        ]
+      }
     },
     "fiddlesticks": {
       "augments": {
@@ -48956,7 +55820,51 @@
           "pickRate": 2.64,
           "games": 516
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "reksai",
+            "winRate": 55.26
+          },
+          {
+            "id": "sivir",
+            "winRate": 54.29
+          },
+          {
+            "id": "kayle",
+            "winRate": 61.13
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "yorick",
+            "winRate": 56.57
+          },
+          {
+            "id": "nilah",
+            "winRate": 46.59
+          },
+          {
+            "id": "nasus",
+            "winRate": 50.79
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "orianna",
+            "winRate": 41.67
+          },
+          {
+            "id": "udyr",
+            "winRate": 42.48
+          },
+          {
+            "id": "xinzhao",
+            "winRate": 35.56
+          }
+        ]
+      }
     },
     "gnar": {
       "augments": {
@@ -49268,7 +56176,51 @@
           "pickRate": 2.98,
           "games": 366
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "olaf",
+            "winRate": 55.3
+          },
+          {
+            "id": "naafiri",
+            "winRate": 48.68
+          },
+          {
+            "id": "vex",
+            "winRate": 53.76
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "viego",
+            "winRate": 49.48
+          },
+          {
+            "id": "quinn",
+            "winRate": 54.92
+          },
+          {
+            "id": "briar",
+            "winRate": 53.3
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "kalista",
+            "winRate": 39.6
+          },
+          {
+            "id": "renata",
+            "winRate": 39.25
+          },
+          {
+            "id": "kled",
+            "winRate": 37.89
+          }
+        ]
+      }
     },
     "yorick": {
       "augments": {
@@ -49560,7 +56512,51 @@
           "pickRate": 4.38,
           "games": 290
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "naafiri",
+            "winRate": 56.06
+          },
+          {
+            "id": "pantheon",
+            "winRate": 61.24
+          },
+          {
+            "id": "leblanc",
+            "winRate": 50
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "jayce",
+            "winRate": 62.64
+          },
+          {
+            "id": "kassadin",
+            "winRate": 51.4
+          },
+          {
+            "id": "masteryi",
+            "winRate": 47.92
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "camille",
+            "winRate": 33.96
+          },
+          {
+            "id": "yunara",
+            "winRate": 32.77
+          },
+          {
+            "id": "lissandra",
+            "winRate": 38.52
+          }
+        ]
+      }
     },
     "nunu": {
       "augments": {
@@ -49872,7 +56868,51 @@
           "pickRate": 3.66,
           "games": 669
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "cassiopeia",
+            "winRate": 51.35
+          },
+          {
+            "id": "taliyah",
+            "winRate": 54.12
+          },
+          {
+            "id": "trundle",
+            "winRate": 55.25
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "reksai",
+            "winRate": 55
+          },
+          {
+            "id": "yuumi",
+            "winRate": 48.2
+          },
+          {
+            "id": "kennen",
+            "winRate": 57.52
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "kindred",
+            "winRate": 40.58
+          },
+          {
+            "id": "amumu",
+            "winRate": 40.37
+          },
+          {
+            "id": "corki",
+            "winRate": 39.29
+          }
+        ]
+      }
     },
     "ezreal": {
       "augments": {
@@ -50184,7 +57224,51 @@
           "pickRate": 6.76,
           "games": 2967
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "briar",
+            "winRate": 50.85
+          },
+          {
+            "id": "reksai",
+            "winRate": 51.03
+          },
+          {
+            "id": "akali",
+            "winRate": 46.14
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "renata",
+            "winRate": 48.81
+          },
+          {
+            "id": "kayle",
+            "winRate": 41.8
+          },
+          {
+            "id": "sejuani",
+            "winRate": 51.1
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "camille",
+            "winRate": 41
+          },
+          {
+            "id": "yorick",
+            "winRate": 44.64
+          },
+          {
+            "id": "naafiri",
+            "winRate": 45.76
+          }
+        ]
+      }
     },
     "jarvaniv": {
       "augments": {
@@ -50496,7 +57580,51 @@
           "pickRate": 3.98,
           "games": 642
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "elise",
+            "winRate": 54.07
+          },
+          {
+            "id": "camille",
+            "winRate": 52.94
+          },
+          {
+            "id": "kalista",
+            "winRate": 54.34
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "camille",
+            "winRate": 54.24
+          },
+          {
+            "id": "elise",
+            "winRate": 53.33
+          },
+          {
+            "id": "riven",
+            "winRate": 53.53
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "kled",
+            "winRate": 35.66
+          },
+          {
+            "id": "kalista",
+            "winRate": 37.94
+          },
+          {
+            "id": "zed",
+            "winRate": 40.72
+          }
+        ]
+      }
     },
     "akali": {
       "augments": {
@@ -50808,7 +57936,51 @@
           "pickRate": 9.03,
           "games": 1416
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "jayce",
+            "winRate": 49.23
+          },
+          {
+            "id": "amumu",
+            "winRate": 50.79
+          },
+          {
+            "id": "milio",
+            "winRate": 52.05
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "elise",
+            "winRate": 55.68
+          },
+          {
+            "id": "varus",
+            "winRate": 54.38
+          },
+          {
+            "id": "locke",
+            "winRate": 54.61
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "garen",
+            "winRate": 44.65
+          },
+          {
+            "id": "rakan",
+            "winRate": 41.46
+          },
+          {
+            "id": "azir",
+            "winRate": 40.78
+          }
+        ]
+      }
     },
     "blitzcrank": {
       "augments": {
@@ -51120,7 +58292,51 @@
           "pickRate": 3.31,
           "games": 1156
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "ambessa",
+            "winRate": 56.08
+          },
+          {
+            "id": "fiora",
+            "winRate": 57.24
+          },
+          {
+            "id": "kayn",
+            "winRate": 52.18
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "belveth",
+            "winRate": 43.69
+          },
+          {
+            "id": "riven",
+            "winRate": 53.27
+          },
+          {
+            "id": "vex",
+            "winRate": 49.58
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "fiora",
+            "winRate": 35.21
+          },
+          {
+            "id": "rell",
+            "winRate": 37.06
+          },
+          {
+            "id": "ornn",
+            "winRate": 42.38
+          }
+        ]
+      }
     },
     "neeko": {
       "augments": {
@@ -51432,7 +58648,51 @@
           "pickRate": 4.31,
           "games": 827
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "aatrox",
+            "winRate": 52.97
+          },
+          {
+            "id": "fiora",
+            "winRate": 59.64
+          },
+          {
+            "id": "elise",
+            "winRate": 52.87
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "fiora",
+            "winRate": 46.79
+          },
+          {
+            "id": "olaf",
+            "winRate": 51.57
+          },
+          {
+            "id": "soraka",
+            "winRate": 51.53
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "poppy",
+            "winRate": 36.9
+          },
+          {
+            "id": "vex",
+            "winRate": 40
+          },
+          {
+            "id": "taric",
+            "winRate": 37.97
+          }
+        ]
+      }
     },
     "naafiri": {
       "augments": {
@@ -51744,7 +59004,51 @@
           "pickRate": 3.13,
           "games": 343
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "camille",
+            "winRate": 60.34
+          },
+          {
+            "id": "yorick",
+            "winRate": 56.06
+          },
+          {
+            "id": "nilah",
+            "winRate": 61.45
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "renata",
+            "winRate": 50.45
+          },
+          {
+            "id": "velkoz",
+            "winRate": 51.57
+          },
+          {
+            "id": "ksante",
+            "winRate": 57.69
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "kled",
+            "winRate": 28.26
+          },
+          {
+            "id": "azir",
+            "winRate": 36.36
+          },
+          {
+            "id": "sejuani",
+            "winRate": 39.86
+          }
+        ]
+      }
     },
     "kennen": {
       "augments": {
@@ -52056,7 +59360,51 @@
           "pickRate": 7.03,
           "games": 816
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "nilah",
+            "winRate": 60.2
+          },
+          {
+            "id": "kassadin",
+            "winRate": 55.43
+          },
+          {
+            "id": "sivir",
+            "winRate": 52.38
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "taric",
+            "winRate": 52.33
+          },
+          {
+            "id": "nilah",
+            "winRate": 49.57
+          },
+          {
+            "id": "janna",
+            "winRate": 47.79
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "qiyana",
+            "winRate": 39.68
+          },
+          {
+            "id": "skarner",
+            "winRate": 40.71
+          },
+          {
+            "id": "drmundo",
+            "winRate": 35.47
+          }
+        ]
+      }
     },
     "ashe": {
       "augments": {
@@ -52368,7 +59716,51 @@
           "pickRate": 3.79,
           "games": 1757
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "fiora",
+            "winRate": 57.6
+          },
+          {
+            "id": "irelia",
+            "winRate": 49.14
+          },
+          {
+            "id": "azir",
+            "winRate": 49.91
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "aurelionsol",
+            "winRate": 46.87
+          },
+          {
+            "id": "kalista",
+            "winRate": 48.22
+          },
+          {
+            "id": "illaoi",
+            "winRate": 49.58
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "sejuani",
+            "winRate": 42.42
+          },
+          {
+            "id": "samira",
+            "winRate": 43.02
+          },
+          {
+            "id": "fiora",
+            "winRate": 36.24
+          }
+        ]
+      }
     },
     "anivia": {
       "augments": {
@@ -52680,7 +60072,51 @@
           "pickRate": 3.22,
           "games": 530
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "ksante",
+            "winRate": 47.19
+          },
+          {
+            "id": "xinzhao",
+            "winRate": 58.5
+          },
+          {
+            "id": "rengar",
+            "winRate": 56.44
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "urgot",
+            "winRate": 57.71
+          },
+          {
+            "id": "kled",
+            "winRate": 48.53
+          },
+          {
+            "id": "illaoi",
+            "winRate": 52.54
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "evelynn",
+            "winRate": 39.22
+          },
+          {
+            "id": "zeri",
+            "winRate": 41.38
+          },
+          {
+            "id": "karma",
+            "winRate": 42
+          }
+        ]
+      }
     },
     "leesin": {
       "augments": {
@@ -52992,7 +60428,51 @@
           "pickRate": 6.05,
           "games": 1278
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "sivir",
+            "winRate": 52.68
+          },
+          {
+            "id": "taliyah",
+            "winRate": 52.2
+          },
+          {
+            "id": "quinn",
+            "winRate": 49.4
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "riven",
+            "winRate": 53.28
+          },
+          {
+            "id": "naafiri",
+            "winRate": 53.66
+          },
+          {
+            "id": "sylas",
+            "winRate": 49.43
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "rakan",
+            "winRate": 38.52
+          },
+          {
+            "id": "annie",
+            "winRate": 34.48
+          },
+          {
+            "id": "taric",
+            "winRate": 33.59
+          }
+        ]
+      }
     },
     "leblanc": {
       "augments": {
@@ -53304,7 +60784,51 @@
           "pickRate": 3.59,
           "games": 552
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "yorick",
+            "winRate": 50
+          },
+          {
+            "id": "zaahen",
+            "winRate": 58.17
+          },
+          {
+            "id": "fiora",
+            "winRate": 56.86
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "azir",
+            "winRate": 51.96
+          },
+          {
+            "id": "udyr",
+            "winRate": 51.39
+          },
+          {
+            "id": "sona",
+            "winRate": 45.57
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "diana",
+            "winRate": 39.43
+          },
+          {
+            "id": "sion",
+            "winRate": 37.44
+          },
+          {
+            "id": "tahmkench",
+            "winRate": 35.86
+          }
+        ]
+      }
     },
     "ksante": {
       "augments": {
@@ -53616,7 +61140,51 @@
           "pickRate": 3.16,
           "games": 186
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "ryze",
+            "winRate": 60.9
+          },
+          {
+            "id": "azir",
+            "winRate": 53.23
+          },
+          {
+            "id": "olaf",
+            "winRate": 53.85
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "kled",
+            "winRate": 54
+          },
+          {
+            "id": "rell",
+            "winRate": 48.51
+          },
+          {
+            "id": "nidalee",
+            "winRate": 56.36
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "kogmaw",
+            "winRate": 34.48
+          },
+          {
+            "id": "hwei",
+            "winRate": 34.04
+          },
+          {
+            "id": "janna",
+            "winRate": 31.06
+          }
+        ]
+      }
     },
     "garen": {
       "augments": {
@@ -53928,7 +61496,51 @@
           "pickRate": 2.75,
           "games": 499
         }
-      ]
+      ],
+      "matchups": {
+        "bestTeammates": [
+          {
+            "id": "camille",
+            "winRate": 56.36
+          },
+          {
+            "id": "elise",
+            "winRate": 49.7
+          },
+          {
+            "id": "darius",
+            "winRate": 48.98
+          }
+        ],
+        "bestMatchups": [
+          {
+            "id": "akali",
+            "winRate": 55.35
+          },
+          {
+            "id": "riven",
+            "winRate": 53.16
+          },
+          {
+            "id": "urgot",
+            "winRate": 53.96
+          }
+        ],
+        "worstMatchups": [
+          {
+            "id": "kled",
+            "winRate": 34.67
+          },
+          {
+            "id": "rakan",
+            "winRate": 40.83
+          },
+          {
+            "id": "taric",
+            "winRate": 35.12
+          }
+        ]
+      }
     }
   }
 }

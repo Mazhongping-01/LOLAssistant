@@ -5,6 +5,7 @@ import { SEED_CHAMPIONS } from './champions';
 import { SEED_COMBOS } from './combos';
 import { SEED_ITEMS } from './items';
 import {
+  applyOfficialAugmentStats,
   applyOfficialLiveStats,
   getOfficialExtraAugments,
   getOfficialExtraChampions,
@@ -31,7 +32,7 @@ export const SEED_META_BUNDLE: MetaBundle = {
     ...getOfficialExtraChampions(curatedChampIds, curatedChampDdragonKeys),
   ],
   augments: [
-    ...SEED_AUGMENTS,
+    ...applyOfficialAugmentStats(SEED_AUGMENTS),
     ...getOfficialExtraAugments(curatedAugIds, curatedAugEnNames),
   ],
   combos: SEED_COMBOS,

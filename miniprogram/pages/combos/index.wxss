@@ -98,18 +98,47 @@
   margin-bottom: 14rpx;
 }
 
+.combo-title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.combo-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
 .combo-title {
-  display: block;
   font-size: 32rpx;
   font-weight: 800;
   color: #F5E6C4;
+}
+
+.combo-core-tag {
+  font-size: 21rpx;
+  font-weight: 700;
+  color: #F6D887;
+  background: rgba(200, 170, 110, 0.16);
+  border: 1rpx solid rgba(246, 216, 135, 0.44);
+  padding: 3rpx 12rpx;
+  border-radius: 8rpx;
 }
 
 .combo-desc {
   display: block;
   font-size: 23rpx;
   color: #9FB0C7;
-  margin-top: 4rpx;
+  margin-top: 6rpx;
+}
+
+.combo-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6rpx;
+  flex-shrink: 0;
 }
 
 .style-badge {
@@ -121,6 +150,49 @@
   padding: 4rpx 14rpx;
   border-radius: 999rpx;
   white-space: nowrap;
+}
+
+.diff-badge {
+  font-size: 19rpx;
+  font-weight: 700;
+  padding: 3rpx 12rpx;
+  border-radius: 999rpx;
+  white-space: nowrap;
+}
+
+.diff-easy {
+  color: #36F1A4;
+  background: rgba(54, 241, 164, 0.12);
+  border: 1rpx solid rgba(54, 241, 164, 0.36);
+}
+
+.diff-mid {
+  color: #E2C686;
+  background: rgba(226, 198, 134, 0.12);
+  border: 1rpx solid rgba(226, 198, 134, 0.36);
+}
+
+.diff-hard {
+  color: #FF9472;
+  background: rgba(255, 148, 114, 0.13);
+  border: 1rpx solid rgba(255, 148, 114, 0.38);
+}
+
+.bonus-aug-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin: -4rpx 0 14rpx;
+}
+
+.bonus-aug-chip {
+  font-size: 20rpx;
+  color: #C7D4E5;
+  background: rgba(20, 37, 66, 0.72);
+  border: 1rpx solid rgba(159, 176, 199, 0.28);
+  padding: 3rpx 12rpx;
+  border-radius: 8rpx;
 }
 
 .aug-chip-row {
@@ -174,6 +246,7 @@
 
 .items-strip {
   display: flex;
+  flex-wrap: wrap;
   gap: 14rpx;
   margin-bottom: 14rpx;
 }
